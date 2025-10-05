@@ -1,0 +1,52 @@
+import { NextResponse } from "next/server";
+import clientPromise from "@/lib/mongodb";
+import { OpenAIEmbeddings } from "@langchain/openai";
+
+// POST /api/search
+export async function POST(req: Request) {
+  try {
+    const { query } = await req.json();
+    if (!query) {
+      return NextResponse.json({ error: "Missing 'query' field" }, { status: 400 });
+    }
+
+    const client = await clientPromise;
+    const db = client.db("store");
+    const col = db.collection("products");
+
+    const embeddings = new OpenAIEmbeddings({
+      apiKey: process.env.OPENAI_API_KEY!,
+      model: "text-embedding-3-small",
+    });
+
+    const [queryVector] = await embeddings.embedDocuments([query]);
+
+    const results = await col
+      .aggregate([
+        {
+          $vectorSearch: {
+            index: "vector_index",
+            queryVector,
+            path: "embedding",
+            numCandidates: 100,
+            limit: 1,
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            title: 1,
+            price: 1,
+            description: 1,
+            score: { $meta: "vectorSearchScore" },
+          },
+        },
+      ])
+      .toArray();
+
+    return NextResponse.json({ results });
+  } catch (err: any) {
+    console.error("Error in /api/search:", err);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}
