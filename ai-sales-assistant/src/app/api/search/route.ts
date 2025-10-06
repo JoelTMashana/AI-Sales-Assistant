@@ -29,7 +29,7 @@ export async function POST(req: Request) {
             queryVector,
             path: "embedding",
             numCandidates: 100,
-            limit: 1,
+            limit: 5,
           },
         },
         {
