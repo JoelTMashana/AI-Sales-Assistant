@@ -41,16 +41,48 @@ export default function Home() {
   // );
 
   return (
-    <main className="flex h-screen">
+    <main className="flex h-screen overflow-hidden">
       {/* Left: Product Grid */}
-      <section className="w-3/4 border-r border-gray-300 flex items-center justify-center">
-        <div className="text-gray-500 text-xl">Product Grid Area</div>
+      <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
+        <div className="p-6 grid grid-cols-3 gap-4">
+          {Array.from({ length: 30 }).map((_, i) => (
+            <div
+              key={i}
+              className="aspect-square bg-gray-100 rounded-lg flex items-center justify-center text-gray-500"
+            >
+              Product {i + 1}
+            </div>
+          ))}
+        </div>
       </section>
 
+
       {/* Right: Chat Interface */}
-      <section className="w-1/4 flex items-center justify-center">
-        <div className="text-gray-500 text-xl">Chat Interface Area</div>
-      </section>
+      <section className="w-1/3 flex flex-col">
+  
+  {/* Scrollable message area */}
+  <div className="flex-1 overflow-y-auto p-6 space-y-4">
+    {Array.from({ length: 20 }).map((_, i) => (
+      <div
+        key={i}
+        className={`p-3 rounded-lg max-w-[80%] ${
+          i % 2 === 0 ? "bg-gray-100 self-start" : "bg-blue-100 self-end"
+        }`}
+      >
+        Message {i + 1}
+      </div>
+    ))}
+  </div>
+
+  {/* Input bar fixed at bottom */}
+  <div className="border-t border-gray-300 p-1">
+    <input
+      type="text"
+      placeholder="I need some winter clothes"
+      className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+    />
+  </div>
+</section>
     </main>
   );
 }
