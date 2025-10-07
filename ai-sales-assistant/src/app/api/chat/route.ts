@@ -1,11 +1,46 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
-import { OpenAIEmbeddings } from "@langchain/openai";
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts";
+import { RunnableSequence } from "@langchain/core/runnables";
+import { ChatMessageHistory } from "@langchain/community/stores/message/in_memory";
+import { RunnableWithMessageHistory } from "@langchain/core/runnables";
 
-// Need this is the main end point that will be called at all times
-// Need to think about how the applicaiton knows to make calls to other endpoints
-// like search
-// need to think about how RAG is going to have role in all this.
+const chatHistory = new ChatMessageHistory(); // in-memory for now
+
 export async function POST(req: Request) {
+  const { message } = await req.json();
 
+  const model = new ChatOpenAI({
+    modelName: "gpt-4o-mini",
+    temperature: 0.7,
+  });
+
+  const prompt = ChatPromptTemplate.fromMessages([
+    ["system", "You are a helpful assistant."],
+    new MessagesPlaceholder("history"),
+    ["human", "{input}"],
+  ]);
+
+  const chain = RunnableSequence.from([
+    prompt,
+    model
+  ]);
+
+  const withHistory = new RunnableWithMessageHistory({
+    runnable: chain,
+    getMessageHistory: async () => chatHistory,
+    inputMessagesKey: "input",
+    historyMessagesKey: "history",
+  });
+
+  const response = await withHistory.invoke(
+    { input: message },
+    { configurable: { sessionId: "test-session" } }
+  );
+
+  // Log to console (for your own test)
+  console.log("User:", message);
+  console.log("AI:", response.content);
+
+  return NextResponse.json({ reply: response.content });
 }
