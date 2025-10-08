@@ -5,7 +5,7 @@ import { RunnableSequence } from "@langchain/core/runnables";
 import { ChatMessageHistory } from "@langchain/community/stores/message/in_memory";
 import { RunnableWithMessageHistory } from "@langchain/core/runnables";
 
-const chatHistory = new ChatMessageHistory(); // in-memory for now
+const chatHistory = new ChatMessageHistory(); // in-memory for now use better memmory later
 
 export async function POST(req: Request) {
   const { message } = await req.json();
@@ -38,7 +38,6 @@ export async function POST(req: Request) {
     { configurable: { sessionId: "test-session" } }
   );
 
-  // Log to console (for your own test)
   console.log("User:", message);
   console.log("AI:", response.content);
 
