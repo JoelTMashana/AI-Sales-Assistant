@@ -10,40 +10,16 @@ import { z } from "zod";
 import { HumanMessage } from "@langchain/core/messages";
 
 export async function POST(req: Request) {
-//   const { message } = await req.json();
+  const { message } = await req.json();
+
+  console.log('User message as received by backend: ', message);
 
   const llm = new ChatOpenAI({
     modelName: "gpt-4o-mini",
     temperature: 0.7,
   });
 
-  const addTool = tool(
-    async ({ a, b }) => {
-      return a + b;
-    },
-    {
-      name: "add",
-      schema: z.object({
-        a: z.number(),
-        b: z.number(),
-      }),
-      description: "Adds a and b.",
-    }
-  );
-  
-  const multiplyTool = tool(
-    async ({ a, b }) => {
-      return a * b;
-    },
-    {
-      name: "multiply",
-      schema: z.object({
-        a: z.number(),
-        b: z.number(),
-      }),
-      description: "Multiplies a and b.",
-    }
-  );
+  let lastSearchResults: any[] = [];
 
   const searchProducts = tool(
     async ({ query }) => {
@@ -53,6 +29,8 @@ export async function POST(req: Request) {
         body: JSON.stringify({ query }),
       });
       const data = await res.json();
+    
+      lastSearchResults = data.results || [];
       return JSON.stringify(data); 
     },
     {
@@ -62,22 +40,19 @@ export async function POST(req: Request) {
     }
   );
   
-  const tools = [addTool, multiplyTool, searchProducts];
+  const tools = [searchProducts];
   
   const llmWithTools = llm.bindTools(tools);
 
-  const messages = [new HumanMessage("Do you have any summery clothes in store?")];
+  const messages = [new HumanMessage(message)];
   
   const aiMessage = await llmWithTools.invoke(messages);
   
-  console.log(aiMessage);
   
   messages.push(aiMessage);
 
 
   const toolsByName = {
-    add: addTool,
-    multiply: multiplyTool,
     searchProducts: searchProducts
   };
   
@@ -88,10 +63,10 @@ export async function POST(req: Request) {
   }
 
   const finalResult = await llmWithTools.invoke(messages);
+  
+  const reply = typeof finalResult.content === "string" ? finalResult.content : "OK";
 
-  console.log(finalResult);
-
-  return new Response(JSON.stringify({ reply: finalResult }), {
-    headers: { "Content-Type": "application/json" },
-  });
+  console.log('Messages: ', messages);
+ 
+  return NextResponse.json({ reply, results: lastSearchResults });
 }

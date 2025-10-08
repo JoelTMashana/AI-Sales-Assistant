@@ -29,7 +29,7 @@ export async function POST(req: Request) {
             queryVector,
             path: "embedding",
             numCandidates: 100,
-            limit: 5,
+            limit: 1,
           },
         },
         {
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
         },
       ])
       .toArray();
-
+  
     return NextResponse.json({ results });
   } catch (err: any) {
     console.error("Error in /api/search:", err);
