@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { useAppStore } from "@/lib/store";
-import { describe } from "node:test";
 
 export default function Home() {
   const [query, setQuery] = useState("");
