@@ -6,7 +6,8 @@ import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { ChatMessageHistory } from "@langchain/community/stores/message/in_memory";
 
 const histories = new Map<string, ChatMessageHistory>();
-function getHistory(threadId: string) {
+
+const getHistory = (threadId: string) => {
   if (!histories.has(threadId)) histories.set(threadId, new ChatMessageHistory());
   return histories.get(threadId)!;
 }
