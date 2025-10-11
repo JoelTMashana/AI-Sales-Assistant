@@ -40,7 +40,11 @@ export default function Home() {
         });
         
         const data = await res.json();
-        setResults(data.results || []);
+
+        if (data.results.length) {
+          setResults(data.results);
+        }
+
         console.log('Data AI: ', data);
 
         const aiMessage = {
@@ -114,6 +118,8 @@ export default function Home() {
                 value={query}
                 onChange={(val) => setQuery(val)}
                 onSend={sendChat}
+                attachButton={false}
+                sendButton={false}
               />
             </ChatContainer>
           </MainContainer>
