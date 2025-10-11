@@ -14,10 +14,12 @@
     "@langchain/community": "^0.3.57",
     "@langchain/langgraph": "^0.4.9",
     "@langchain/openai": "^0.6.14",
+    "marked": "^16.4.0",
     "mongodb": "^6.20.0",
     "next": "15.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "react-markdown": "^10.1.0",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
