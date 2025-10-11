@@ -93,8 +93,13 @@ const products = [
     const db = client.db("store");
     const col = db.collection("products");
 
+    console.log("Deleting old products...");
+    await col.deleteMany({}); // Deletes current db - remove if I dont want to delete
+
     for (const p of products) {
-      const [embedding] = await embeddings.embedDocuments([`${p.title} ${p.description}`]);
+      const [embedding] = await embeddings.embedDocuments([
+        `${p.title} ${p.description}`] // This is the embedding space
+      );
       await col.insertOne({ ...p, embedding });
     }
 

@@ -8,7 +8,6 @@ interface AppState {
 export const useAppStore = create<AppState>((set) => ({
   results: [],
   setResults: (results) => {
-    console.log('Results before setting: ', results);
     return set({ results })
   },
 }));

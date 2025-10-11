@@ -2,6 +2,10 @@
 import { useState } from "react";
 import { useAppStore } from "@/lib/store";
 
+/***
+ * DO NOT FORGET TO DELETE MONGO AND API KEYS AND REPLACE WITH NEW
+ */
+
 export default function Home() {
   const [query, setQuery] = useState("");
   const { results, setResults } = useAppStore();
@@ -30,10 +34,10 @@ export default function Home() {
   }
 
   const sendItemToBasket = async (productIn, quant) => {
-    console.log("🧺 sendItemToBasket called!");
+    console.log("sendItemToBasket called!");
   
     try { 
-      const res = await fetch("/api/addToClientCart", {
+      const res = await fetch("/api/cart/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

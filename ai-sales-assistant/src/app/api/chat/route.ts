@@ -14,6 +14,9 @@ const getHistory = (threadId: string) => {
 
 export async function POST(req: Request) {
     const { message, threadId = "default" } = await req.json();
+
+   console.log('Message');
+
     const history = getHistory(threadId);
   
     const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.7 });
@@ -60,6 +63,6 @@ export async function POST(req: Request) {
     const reply = typeof finalResult.content === "string" ? finalResult.content : "OK";
     await history.addAIMessage(reply); 
 
-    return NextResponse.json({ reply, results: lastSearchResults, threadId });
+    return NextResponse.json({ reply: reply, results: lastSearchResults, threadId: threadId });
   }
   
