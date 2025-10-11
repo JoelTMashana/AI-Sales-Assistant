@@ -40,10 +40,9 @@ export default function Home() {
         });
         
         const data = await res.json();
-
         setResults(data.results || []);
+        console.log('Data AI: ', data);
 
-        // Optionally add AI message to chat
         const aiMessage = {
           message: data.reply,
           sentTime: "a moment ago",
@@ -94,7 +93,7 @@ export default function Home() {
             className="aspect-square bg-gray-100 rounded-lg flex flex-col items-center justify-center text-gray-600 hover:bg-gray-200 cursor-pointer transition"
           >
             <p className="font-semibold">{r.title}</p>
-            <p className="text-sm text-gray-500">£{r.price}</p>
+            <p className="text-sm text-gray-500">{r.price}</p>
           </div>
         ))}
       </div>
