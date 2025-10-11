@@ -1,6 +1,14 @@
 "use client";
 import { useState } from "react";
 import { useAppStore } from "@/lib/store";
+import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
+import {
+  MainContainer,
+  ChatContainer,
+  MessageList,
+  Message,
+  MessageInput,
+} from "@chatscope/chat-ui-kit-react";
 
 /***
  * DO NOT FORGET TO DELETE MONGO AND API KEYS AND REPLACE WITH NEW
@@ -8,12 +16,22 @@ import { useAppStore } from "@/lib/store";
 
 export default function Home() {
   const [query, setQuery] = useState("");
+  const [messages, setMessages] = useState<any[]>([]);
   const { results, setResults } = useAppStore();
 
-  console.log('Results: ', results);
-
   const sendChat = async () => {
-    console.log('sendChat Called!!!!!!');
+    // Add user message to chat
+    const userMessage = {
+      message: query,
+      sentTime: "just now",
+      sender: "User",
+      direction: "outgoing",
+      position: "single",
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setQuery("");
+
     try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -22,20 +40,25 @@ export default function Home() {
         });
         
         const data = await res.json();
-        console.log('LLM response: ', data.reply);
-        console.log('Mongo DB Result: ', data.results);
-        
+
         setResults(data.results || []);
 
-    } catch (err: any) {
+        // Optionally add AI message to chat
+        const aiMessage = {
+          message: data.reply,
+          sentTime: "a moment ago",
+          sender: "AI Assistant",
+          direction: "incoming",
+          position: "single",
+        };
+        setMessages((prev) => [...prev, aiMessage]);
 
+    } catch (err: any) {
         console.log('Some error: ', err);
     }
   }
 
   const sendItemToBasket = async (productIn, quant) => {
-    console.log("sendItemToBasket called!");
-  
     try { 
       const res = await fetch("/api/cart/add", {
         method: "POST",
@@ -58,10 +81,10 @@ export default function Home() {
     }
   };
   
-
   return (
     <main className="flex h-screen overflow-hidden">
       {/* Left: Product Grid */}
+
       <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
       <div className="p-6 grid grid-cols-3 gap-4">
         {results.map((r, i) => (
@@ -78,18 +101,23 @@ export default function Home() {
     </section>
 
       {/* Right: Chat */}
-      <section className="w-1/3 flex flex-col">
-        <div className="flex-1 overflow-y-auto p-6 space-y-4" />
-        <div className="border-t border-gray-300 p-2">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ask for something..."
-            className="w-full border border-gray-300 rounded-lg p-2"
-          />
-          <button onClick={sendChat} className="bg-blue-600 text-white p-2 mt-2 rounded">
-            Send
-          </button>
+      <section className="w-1/3 flex flex-col h-screen">
+        <div style={{ position: "relative", height: "100%", width: "100%" }}>
+          <MainContainer>
+            <ChatContainer>
+              <MessageList>
+                {messages.map((m, i) => (
+                  <Message key={i} model={m} />
+                ))}
+              </MessageList>
+              <MessageInput
+                placeholder="Type message here"
+                value={query}
+                onChange={(val) => setQuery(val)}
+                onSend={sendChat}
+              />
+            </ChatContainer>
+          </MainContainer>
         </div>
       </section>
     </main>
