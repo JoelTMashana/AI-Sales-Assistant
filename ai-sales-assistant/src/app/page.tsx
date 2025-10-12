@@ -9,7 +9,7 @@ import {
   Message,
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
-import Image from "next/image";
+import { ShoppingBasket } from "lucide-react";
 
 
 /***
@@ -94,31 +94,41 @@ export default function Home() {
       {/* Left: Product Grid */}
 
       <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
-      <div className="p-6 grid grid-cols-3 gap-1">
+      <div className="p-6 grid grid-cols-3 gap-x-1 gap-y-8">
         {results.map((r, i) => (
           <div
             key={i}
-            onClick={() => sendItemToBasket(r, 1)}
             className="bg-white  overflow-hidden hover:shadow-md transition cursor-pointer"
           >
             {/* Product Image */}
-            <div className="aspect-square bg-gray-100 flex items-center justify-center">
+            <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
               <img
-                src={r.image || "/placeholder.png"}
+                src={r.image || "/placeholder.png"} // add placeholder image eventually
                 alt={r.title}
                 className="object-cover w-full h-full"
               />
             </div>
 
             {/* Info Row */}
-            <div className="flex items-center justify-between px-3 py-2">
-              <div className="flex flex-col">
+            <div className="flex items-center justify-between px-3 py-2 overflow-hidden">
+              {/* Text container */}
+              <div className="flex flex-col flex-grow overflow-hidden pr-2">
                 <p className="text-sm text-gray-800 truncate">{r.title}</p>
                 <p className="text-sm text-gray-500">{r.price}</p>
               </div>
-              {/* Right-side icon placeholder */}
-              <span className="text-gray-400 text-lg font-bold">✕</span>
+
+              {/* Basket button */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  sendItemToBasket(r, 1);
+                }}
+                className="cursor-pointer p-1 text-gray-500 hover:text-black transition flex-shrink-0"
+              >
+                <ShoppingBasket className="w-5 h-5" />
+              </button>
             </div>
+
           </div>
         ))}
       </div>
