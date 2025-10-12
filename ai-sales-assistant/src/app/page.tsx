@@ -54,6 +54,7 @@ export default function Home() {
           direction: "incoming",
           position: "single",
         };
+        
         setMessages((prev) => [...prev, aiMessage]);
 
     } catch (err: any) {
