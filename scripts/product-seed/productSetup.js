@@ -115,7 +115,7 @@ const products = [
       console.log(`Inserted: ${p.title}`);
     }
 
-    console.log('Done!')
+    console.log('Done!');
   } catch (err) {
     console.error("Error inserting products:", err);
   } finally {
