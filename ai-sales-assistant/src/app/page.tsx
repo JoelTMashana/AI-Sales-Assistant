@@ -9,7 +9,7 @@ import {
   Message,
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
-import { ShoppingBasket } from "lucide-react";
+import { ShoppingBasket , RefreshCcw, X } from "lucide-react";
 
 
 /***
@@ -91,6 +91,25 @@ export default function Home() {
 
   return (
     <main className="flex h-screen overflow-hidden">
+      {/* Navigation Bar */}
+      <nav className="fixed top-0 left-0 w-full flex justify-between items-center px-4 py-4 bg-white/70 backdrop-blur-sm border-b border-gray-200 z-50">
+        {/* Refresh button */}
+        <button
+          onClick={() => console.log('refresh pressed')}
+          className="text-gray-500 hover:text-black transition"
+        >
+          <RefreshCcw className="w-5 h-5" />
+        </button>
+
+        {/* Close button */}
+        <button
+          onClick={() => console.log('close pressed')}
+          className="text-gray-500 hover:text-black transition"
+        >
+          <X className="w-7 h-7" />
+        </button>
+      </nav>
+
       {/* Left: Product Grid */}
 
       <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
