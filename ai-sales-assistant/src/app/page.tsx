@@ -9,6 +9,8 @@ import {
   Message,
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
+import Image from "next/image";
+
 
 /***
  * DO NOT FORGET TO DELETE MONGO AND API KEYS AND REPLACE WITH NEW
@@ -84,21 +86,39 @@ export default function Home() {
       console.error("Error sending to basket:", err);
     }
   };
-  
+
+  console.log('Results: ', results);
+
   return (
     <main className="flex h-screen overflow-hidden">
       {/* Left: Product Grid */}
 
       <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
-      <div className="p-6 grid grid-cols-3 gap-4">
+      <div className="p-6 grid grid-cols-3 gap-1">
         {results.map((r, i) => (
           <div
             key={i}
-            onClick={() => sendItemToBasket(r, 1)} 
-            className="aspect-square bg-gray-100 rounded-lg flex flex-col items-center justify-center text-gray-600 hover:bg-gray-200 cursor-pointer transition"
+            onClick={() => sendItemToBasket(r, 1)}
+            className="bg-white  overflow-hidden hover:shadow-md transition cursor-pointer"
           >
-            <p className="font-semibold">{r.title}</p>
-            <p className="text-sm text-gray-500">{r.price}</p>
+            {/* Product Image */}
+            <div className="aspect-square bg-gray-100 flex items-center justify-center">
+              <img
+                src={r.image || "/placeholder.png"}
+                alt={r.title}
+                className="object-cover w-full h-full"
+              />
+            </div>
+
+            {/* Info Row */}
+            <div className="flex items-center justify-between px-3 py-2">
+              <div className="flex flex-col">
+                <p className="text-sm text-gray-800 truncate">{r.title}</p>
+                <p className="text-sm text-gray-500">{r.price}</p>
+              </div>
+              {/* Right-side icon placeholder */}
+              <span className="text-gray-400 text-lg font-bold">✕</span>
+            </div>
           </div>
         ))}
       </div>

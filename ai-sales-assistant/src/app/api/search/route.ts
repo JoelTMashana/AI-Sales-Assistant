@@ -35,12 +35,19 @@ export async function POST(req: Request) {
         {
           $project: {
             _id: 0,
+            slug: 1,
             title: 1,
-            price: 1,
             description: 1,
+            gender: 1,
+            category: 1,
+            price: 1,
+            stock: 1,
+            image: 1,
+            option1_name: 1,
+            option1_value: 1,
             score: { $meta: "vectorSearchScore" },
-          },
-        },
+          }
+        }
       ])
       .toArray();
   
