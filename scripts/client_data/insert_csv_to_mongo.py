@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from tqdm import tqdm
 
+## NEED TO WORK OUT WHATS BEING PUT INTO MY EMBEDDINGS SPACE
+# Need to ensure price, gender and color are in there
+
 # Load environment variables
 load_dotenv(".env.local")
 
