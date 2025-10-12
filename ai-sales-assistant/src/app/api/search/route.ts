@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import clientPromise from "@/lib/mongodb.js";
 import { OpenAIEmbeddings } from "@langchain/openai";
 
 // POST /api/search
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
             queryVector,
             path: "embedding",
             numCandidates: 100,
-            limit: 1,
+            limit: 30,
           },
         },
         {
