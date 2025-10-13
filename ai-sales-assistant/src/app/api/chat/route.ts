@@ -60,7 +60,8 @@ export async function POST(req: Request) {
       - Never include images, image URLs or long itemised lists.
       - Avoid repeating product descriptions verbatim.
       - Encourage the user to refine their search or show interest in specific items.
-      - Once user interest is clear, encourage adding that item to the basket.
+      - Once user interest is clear, encourage adding that item to the basket by clicking the basket icon.
+      - Use the message history to ensure your response are contextualised to the conversation.
       Keep your response under 40 words.
     `;
 
@@ -84,7 +85,7 @@ export async function POST(req: Request) {
       new SystemMessage(systemPrompt),
       ...await history.getMessages()
     ];
-    
+
     const finalResult = await llmWithTools.invoke(secondTurn);
   
     const reply = typeof finalResult.content === "string" ? finalResult.content : "OK";
