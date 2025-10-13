@@ -1,0 +1,19 @@
+.cs-message-list__scroll-wrapper > .cs-message, .cs-message-list__scroll-wrapper > .cs-message-group {
+    max-width: 100%;
+}
+  
+.cs-message--outgoing .cs-message__content {
+    background-color: #e7e7e8
+}
+
+.cs-message--incoming .cs-message__content,
+.cs-message-input__content-editor-wrapper,
+.cs-message-input__content-editor-container,
+.cs-message-input__content-editor {
+    background-color: #fff;
+}
+
+.cs-message.cs-message--outgoing.cs-message--single .cs-message__content {
+    border-radius: .7em
+}
+

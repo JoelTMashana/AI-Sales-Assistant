@@ -10,6 +10,8 @@ import {
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
 import { ShoppingBasket , RefreshCcw, X } from "lucide-react";
+import "./style.css";
+
 
 
 /***
@@ -165,7 +167,7 @@ export default function Home() {
         <div style={{ position: "relative", height: "100%", width: "100%" }}>
           <MainContainer>
             <ChatContainer>
-              <MessageList>
+              <MessageList scrollBehavior="smooth"  className="pt-10">
                 {messages.map((m, i) => (
                   <Message key={i} model={m} />
                 ))}
