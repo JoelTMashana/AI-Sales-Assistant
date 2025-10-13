@@ -11,6 +11,7 @@ import {
 } from "@chatscope/chat-ui-kit-react";
 import { ShoppingBasket , RefreshCcw, X } from "lucide-react";
 import "./style.css";
+import ReactMarkdown from "react-markdown";
 
 
 
@@ -167,9 +168,16 @@ export default function Home() {
         <div style={{ position: "relative", height: "100%", width: "100%" }}>
           <MainContainer>
             <ChatContainer>
-              <MessageList scrollBehavior="smooth"  className="pt-10">
+              <MessageList className="pt-10">
                 {messages.map((m, i) => (
-                  <Message key={i} model={m} />
+                  <Message key={i} model={m} className="">
+                  <Message.CustomContent>
+                    <div className="markdown-compact text-gray-800 leading-snug ">
+                      <ReactMarkdown>{m.message}</ReactMarkdown>
+                    </div>
+                  </Message.CustomContent>
+                </Message>
+                
                 ))}
               </MessageList>
               <MessageInput

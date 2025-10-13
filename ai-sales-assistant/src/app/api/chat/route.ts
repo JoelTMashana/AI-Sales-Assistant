@@ -4,6 +4,8 @@ import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { ChatMessageHistory } from "@langchain/community/stores/message/in_memory";
+import { SystemMessage } from "@langchain/core/messages";
+
 
 const histories = new Map<string, ChatMessageHistory>();
 
@@ -19,7 +21,7 @@ export async function POST(req: Request) {
 
     const history = getHistory(threadId);
   
-    const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.7 });
+    const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.5 });
   
     let lastSearchResults: any[] = [];
   
@@ -46,8 +48,29 @@ export async function POST(req: Request) {
   
     const prior = await history.getMessages();
     await history.addUserMessage(message);
-    const firstTurn = [...prior, new HumanMessage(message)];
-  
+
+    const systemPrompt = `
+      You are a concise conversational AI shopping assistant.
+
+      You have access to a tool named "searchProducts".
+
+      When you use this tool and receive results, your response should:
+      - Summarise briefly how well the results match the user’s request.
+      - Mention at most the top 2–3 products or a general category fit.
+      - Never include images, image URLs or long itemised lists.
+      - Avoid repeating product descriptions verbatim.
+      - Encourage the user to refine their search or show interest in specific items.
+      - Once user interest is clear, encourage adding that item to the basket.
+      Keep your response under 40 words.
+    `;
+
+    const firstTurn = [
+      new SystemMessage(systemPrompt),
+      ...prior,
+      new HumanMessage(message),
+    ];
+
+
     const llmWithTools = llm.bindTools([searchProducts]);
     const aiMessage = await llmWithTools.invoke(firstTurn);
     await history.addMessage(aiMessage as AIMessage);
@@ -57,11 +80,16 @@ export async function POST(req: Request) {
       await history.addMessage(toolMsg);        
     }
   
-    const secondTurn = await history.getMessages(); 
+    const secondTurn = [
+      new SystemMessage(systemPrompt),
+      ...await history.getMessages()
+    ];
+    
     const finalResult = await llmWithTools.invoke(secondTurn);
   
     const reply = typeof finalResult.content === "string" ? finalResult.content : "OK";
     await history.addAIMessage(reply); 
+
 
     return NextResponse.json({ reply: reply, results: lastSearchResults, threadId: threadId });
   }
