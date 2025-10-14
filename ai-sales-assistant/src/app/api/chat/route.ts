@@ -64,8 +64,7 @@ export async function POST(req: Request) {
 
     const llmWithTools = llm.bindTools([searchProducts]);
     const aiMessage = await llmWithTools.invoke(firstTurn);
-
-    // If no tools requested → return first reply directly
+    
     const toolCalls = aiMessage.tool_calls ?? [];
     if (toolCalls.length === 0) {
       const reply = typeof aiMessage.content === "string" ? aiMessage.content : "OK";
