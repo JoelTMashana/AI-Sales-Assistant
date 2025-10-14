@@ -41,7 +41,10 @@ export default function Home() {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: query }),
+          body: JSON.stringify({ 
+            message: query,
+            history: messages, 
+          }),
         });
         
         const data = await res.json();
@@ -90,7 +93,7 @@ export default function Home() {
     }
   };
 
-  console.log('Results: ', results);
+  console.log('Messages: ', messages);
 
   return (
     <main className="flex h-screen overflow-hidden">

@@ -1,5 +1,9 @@
 .cs-message-list__scroll-wrapper > .cs-message, .cs-message-list__scroll-wrapper > .cs-message-group {
-    max-width: 100%;
+    max-width: unset;
+}
+
+.cs-message--incoming {
+    max-width: 100%
 }
   
 .cs-message--outgoing .cs-message__content {
