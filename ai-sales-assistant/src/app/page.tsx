@@ -1,5 +1,5 @@
 "use client";
-import { useState} from "react";
+import { useState, useEffect} from "react";
 import { useAppStore } from "@/lib/store";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import {
@@ -12,7 +12,7 @@ import {
 import { ShoppingBasket , RefreshCcw, X } from "lucide-react";
 import "./style.css";
 import ReactMarkdown from "react-markdown";
-
+import { ProductCard } from "./components/product-card";
 
 
 /***
@@ -23,6 +23,27 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<any[]>([]);
   const { results, setResults } = useAppStore();
+  const [visibleResults, setVisibleResults] = useState(results);
+  const [incomingResults, setIncomingResults] = useState<any[]>([]);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+
+  useEffect(() => {
+    if (!results.length) return;
+
+    setIncomingResults(results);
+    setIsTransitioning(true);
+   
+    const timeout = setTimeout(() => {
+      setVisibleResults(results);
+      setIncomingResults([]);
+      setIsTransitioning(false);
+    }, 600);
+  
+    return () => clearTimeout(timeout);
+  }, [results]);
+
+
 
   const sendChat = async () => {
     // Add user message to chat
@@ -93,7 +114,7 @@ export default function Home() {
     }
   };
 
-  console.log('Messages: ', messages);
+
 
   return (
     <main className="flex h-screen overflow-hidden">
@@ -126,45 +147,35 @@ export default function Home() {
       {/* Left: Product Grid */}
 
       <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
-      <div className="p-6 grid grid-cols-3 gap-x-1 gap-y-8">
-        {results.map((r, i) => (
+        <div
+          className={`
+             p-6 grid grid-cols-3 gap-x-1 gap-y-8
+            transition-opacity duration-500 ease-in-out
+            ${isTransitioning ? "opacity-0" : "opacity-100"}
+          `}
+        >
+
+          {visibleResults.map((r, i) => (
+                <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+          ))}
+        </div>
+        
+        {/* Incoming new grid */}
+        {isTransitioning && (
           <div
-            key={i}
-            className="bg-white  overflow-hidden hover:shadow-md transition cursor-pointer"
+            className={`
+              p-6 grid grid-cols-3 gap-x-1 gap-y-8
+              transition-opacity duration-500 ease-in-out
+              opacity-0 animate-fadeIn
+            `}
+            style={{ animationDelay: "200ms" }} 
           >
-            {/* Product Image */}
-            <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
-              <img
-                src={r.image || "/placeholder.png"} // add placeholder image eventually
-                alt={r.title}
-                className="object-cover w-full h-full"
-              />
-            </div>
-
-            {/* Info Row */}
-            <div className="flex items-center justify-between px-3 py-2 overflow-hidden">
-              {/* Text container */}
-              <div className="flex flex-col flex-grow overflow-hidden pr-2">
-                <p className="text-sm text-gray-800 truncate">{r.title}</p>
-                <p className="text-sm text-gray-500">{r.price}</p>
-              </div>
-
-              {/* Basket button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  sendItemToBasket(r, 1);
-                }}
-                className="cursor-pointer p-1 text-gray-500 hover:text-black transition flex-shrink-0"
-              >
-                <ShoppingBasket className="w-5 h-5" />
-              </button>
-            </div>
-
+            {incomingResults.map((r, i) => (
+              <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+          )}    
+      </section>
 
       {/* Right: Chat */}
       <section className="w-1/3 flex flex-col h-screen">
