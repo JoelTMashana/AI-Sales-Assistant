@@ -10,7 +10,7 @@ import {
   Message,
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
-import { ShoppingBasket , RefreshCcw, X } from "lucide-react";
+import {RefreshCcw, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { ProductCard } from "./components/product-card";
 import "./style.css";
