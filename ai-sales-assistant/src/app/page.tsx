@@ -1,4 +1,5 @@
-"use client";
+"use client"
+
 import { useState, useEffect} from "react";
 import { useAppStore } from "@/lib/store";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
@@ -10,9 +11,9 @@ import {
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
 import { ShoppingBasket , RefreshCcw, X } from "lucide-react";
-import "./style.css";
 import ReactMarkdown from "react-markdown";
 import { ProductCard } from "./components/product-card";
+import "./style.css";
 
 
 /***
@@ -30,9 +31,11 @@ export default function Home() {
 
   useEffect(() => {
     if (!results.length) return;
-
+  
+    // Start fade transition
     setIncomingResults(results);
     setIsTransitioning(true);
+  
    
     const timeout = setTimeout(() => {
       setVisibleResults(results);
@@ -168,7 +171,7 @@ export default function Home() {
               transition-opacity duration-500 ease-in-out
               opacity-0 animate-fadeIn
             `}
-            style={{ animationDelay: "200ms" }} 
+            style={{ animationDelay: "200ms" }} // slight overlap
           >
             {incomingResults.map((r, i) => (
               <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
