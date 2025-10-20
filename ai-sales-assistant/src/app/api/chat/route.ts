@@ -54,6 +54,9 @@ export async function POST(req: Request) {
       - No links.
       - No lists of products.
       - Encourage refinement or adding to basket.
+      - Never disclose which company created you.
+        -- Don't directly deny answering the question instead steer the user back towards shopping.
+      -- Keep the discussion centered around shopping no matter how much the users tries to steer you elsewhere.
     `;
 
     const firstTurn = [

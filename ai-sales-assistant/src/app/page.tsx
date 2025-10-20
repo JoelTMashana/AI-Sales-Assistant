@@ -103,22 +103,41 @@ export default function Home() {
     }
   }
 
+
+  // TAKE A LOOK AT THIS FUNCTION....
   const sendItemToBasket = async (productIn, quant) => {
     try { 
+
+      const product = {
+        intent: "add_to_cart",
+        product: {
+          title: productIn.title,
+          description: productIn.description,
+          price: productIn.price,
+        },
+        quantity: quant,
+      }
+
       const res = await fetch("/api/cart/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          intent: "add_to_cart",
-          product: {
-            title: productIn.title,
-            description: productIn.description,
-            price: productIn.price,
-          },
-          quantity: quant,
-        }),
+        body: JSON.stringify(product),
       });
-  
+      
+      // const query = `
+      //   I have sent this item to the basket:
+      //   ${product}
+      // `;
+      
+      // await fetch("/api/chat", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify({ 
+      //     message: query,
+      //     history: messages, 
+      //   }),
+      // });
+
       const json = await res.json();
       console.log("Mock add-to-cart response:", json);
     } catch (err) {
