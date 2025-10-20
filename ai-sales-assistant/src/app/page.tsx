@@ -116,32 +116,58 @@ export default function Home() {
           price: productIn.price,
         },
         quantity: quant,
-      }
+      };
 
       const res = await fetch("/api/cart/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(product),
       });
-      
-      // const query = `
-      //   I have sent this item to the basket:
-      //   ${product}
-      // `;
-      
-      // await fetch("/api/chat", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ 
-      //     message: query,
-      //     history: messages, 
-      //   }),
-      // });
 
       const json = await res.json();
       console.log("Mock add-to-cart response:", json);
+      
+       // Add user message to chat
+      const userMessage = {
+        message: `Added "${productIn.title}" to basket.`,
+        sentTime: "just now",
+        sender: "User",
+        direction: "outgoing",
+        position: "single",
+      };
+
+      setMessages((prev) => [...prev, userMessage]);
+      // Show typing indicator
+      
+      setIsTyping(true);
+
+      const delay = 800 + Math.random() * 1000;
+      await sleep(delay);
+
+      const aiMessage = {
+        message: `Got it — "${productIn.title}" has been added to your basket 🛒`,
+        sentTime: "a moment ago",
+        sender: "Shopping Assistant",
+        direction: "incoming",
+        position: "single",
+      };
+
+      setMessages((prev) => [...prev, aiMessage]);
     } catch (err) {
       console.error("Error sending to basket:", err);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          message: "Hmm, something went wrong while adding that item. Try again?",
+          sentTime: "just now",
+          sender: "Shopping Assistant",
+          direction: "incoming",
+          position: "single",
+        },
+      ]);
+    } finally {
+      setIsTyping(false);
     }
   };
 
