@@ -9,6 +9,7 @@ import {
   MessageList,
   Message,
   MessageInput,
+  TypingIndicator 
 } from "@chatscope/chat-ui-kit-react";
 import {RefreshCcw, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -27,6 +28,8 @@ export default function Home() {
   const [visibleResults, setVisibleResults] = useState(results);
   const [incomingResults, setIncomingResults] = useState<any[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+
 
 
   useEffect(() => {
@@ -47,6 +50,7 @@ export default function Home() {
   }, [results]);
 
 
+  const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
   const sendChat = async () => {
     // Add user message to chat
@@ -62,6 +66,8 @@ export default function Home() {
     setQuery("");
 
     try {
+        setIsTyping(true);
+
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -77,7 +83,8 @@ export default function Home() {
           setResults(data.results);
         }
 
-        console.log('Data AI: ', data);
+        const delay = 600 + Math.random() * 900;
+        await sleep(delay);
 
         const aiMessage = {
           message: data.reply,
@@ -91,6 +98,8 @@ export default function Home() {
 
     } catch (err: any) {
         console.log('Some error: ', err);
+    } finally {
+      setIsTyping(false);
     }
   }
 
@@ -152,14 +161,14 @@ export default function Home() {
       <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
         <div
           className={`
-             p-6 grid grid-cols-3 gap-x-1 gap-y-8
+            p-6 grid grid-cols-3 gap-x-1 gap-y-8
             transition-opacity duration-500 ease-in-out
             ${isTransitioning ? "opacity-0" : "opacity-100"}
           `}
         >
 
           {visibleResults.map((r, i) => (
-                <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+              <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
           ))}
         </div>
         
@@ -194,8 +203,14 @@ export default function Home() {
                     </div>
                   </Message.CustomContent>
                 </Message>
-                
                 ))}
+
+
+                {isTyping && (
+                    <TypingIndicator
+                      content="Shopping Assistant is working..."
+                    />
+                )}
               </MessageList>
               <MessageInput
                 placeholder="Type message here"
