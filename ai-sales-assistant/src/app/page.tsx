@@ -76,7 +76,7 @@ export default function Home() {
   }; 
   
   const sendWelcomeMessage = async () => {
-    // small delay to make it feel natural
+
     await sleep(800);
   
     const welcome = {
