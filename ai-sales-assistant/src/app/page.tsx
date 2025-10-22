@@ -35,6 +35,7 @@ export default function Home() {
 
     if (!results.length) {
       loadInitialProducts();
+      sendWelcomeMessage();
     }
       
     // Start fade transition
@@ -51,13 +52,12 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [results]);
 
-  
+
   const loadInitialProducts = async () => {
     const queries = ["t-shirts", "jackets", "jeans", "shoes"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
     try {
-      // Use a broad generic query to fetch general items
       const res = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -74,6 +74,21 @@ export default function Home() {
       console.error("Error fetching initial products:", err);
     }
   }; 
+  
+  const sendWelcomeMessage = async () => {
+    // small delay to make it feel natural
+    await sleep(800);
+  
+    const welcome = {
+      message: "Hi, I’m your Shopping Assistant. I’ve loaded a few items to get us started. You can ask me things like *“show me blue jackets under £100”* or *“find me some winter clothes.”*",
+      sentTime: "just now",
+      sender: "Shopping Assistant",
+      direction: "incoming",
+      position: "single",
+    };
+  
+    setMessages((prev) => [...prev, welcome]);
+  };
   
   const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
