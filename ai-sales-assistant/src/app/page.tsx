@@ -145,7 +145,7 @@ export default function Home() {
       await sleep(delay);
 
       const aiMessage = {
-        message: `Got it — "${productIn.title}" has been added to your basket 🛒`,
+        message: `Got it — "${productIn.title}" has been added to your basket`,
         sentTime: "a moment ago",
         sender: "Shopping Assistant",
         direction: "incoming",
