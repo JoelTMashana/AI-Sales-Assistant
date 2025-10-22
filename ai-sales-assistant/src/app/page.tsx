@@ -240,7 +240,13 @@ export default function Home() {
         <div style={{ position: "relative", height: "100%", width: "100%" }}>
           <MainContainer>
             <ChatContainer>
-              <MessageList className="pt-10">
+            <MessageList
+              className="pt-10"
+              typingIndicator={
+                isTyping ? <TypingIndicator content="Shopping Assistant is working..." /> : null
+              }
+              autoScrollToBottom
+            >
                 {messages
                   .filter((m) => !m.hidden)
                   .map((m, i) => (
@@ -252,13 +258,6 @@ export default function Home() {
                       </Message.CustomContent>
                     </Message>
                 ))}
-
-
-                {isTyping && (
-                    <TypingIndicator
-                      content="Shopping Assistant is working..."
-                    />
-                )}
               </MessageList>
               <MessageInput
                 placeholder="Type message here"
