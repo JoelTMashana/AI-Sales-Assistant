@@ -134,6 +134,7 @@ export default function Home() {
         sender: "User",
         direction: "outgoing",
         position: "single",
+        hidden: true
       };
 
       setMessages((prev) => [...prev, userMessage]);
@@ -240,14 +241,16 @@ export default function Home() {
           <MainContainer>
             <ChatContainer>
               <MessageList className="pt-10">
-                {messages.map((m, i) => (
-                  <Message key={i} model={m} className="">
-                  <Message.CustomContent>
-                    <div className="markdown-compact text-gray-800 leading-snug ">
-                      <ReactMarkdown>{m.message}</ReactMarkdown>
-                    </div>
-                  </Message.CustomContent>
-                </Message>
+                {messages
+                  .filter((m) => !m.hidden)
+                  .map((m, i) => (
+                    <Message key={i} model={m} className="">
+                      <Message.CustomContent>
+                        <div className="markdown-compact text-gray-800 leading-snug ">
+                          <ReactMarkdown>{m.message}</ReactMarkdown>
+                        </div>
+                      </Message.CustomContent>
+                    </Message>
                 ))}
 
 
