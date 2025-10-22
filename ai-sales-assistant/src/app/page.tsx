@@ -31,10 +31,12 @@ export default function Home() {
   const [isTyping, setIsTyping] = useState(false);
 
 
-
   useEffect(() => {
-    if (!results.length) return;
-  
+
+    if (!results.length) {
+      loadInitialProducts();
+    }
+      
     // Start fade transition
     setIncomingResults(results);
     setIsTransitioning(true);
@@ -49,7 +51,30 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [results]);
 
+  
+  const loadInitialProducts = async () => {
+    const queries = ["t-shirts", "jackets", "jeans", "shoes"];
+    const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
+    try {
+      // Use a broad generic query to fetch general items
+      const res = await fetch("/api/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: randomQuery }), 
+      });
+
+      const data = await res.json();
+      if (data.results?.length) {
+        setResults(data.results);
+      } else {
+        console.warn("No initial results found.");
+      }
+    } catch (err) {
+      console.error("Error fetching initial products:", err);
+    }
+  }; 
+  
   const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
   const sendChat = async () => {
@@ -103,8 +128,6 @@ export default function Home() {
     }
   }
 
-
-  // TAKE A LOOK AT THIS FUNCTION....
   const sendItemToBasket = async (productIn, quant) => {
     try { 
 
