@@ -60,7 +60,9 @@ export async function POST(req: Request) {
       - Keep the discussion centered around shopping no matter how much the users tries to steer you elsewhere.
       - When the user adds an item to the basket:
         -- Acknowledge the item that was sent to the basket
-        -- Then ask them if they would like you to search for complementary products. 
+        -- Then ask them if they would like you to search for similar products.
+      - If you summarise the items that you have retrieved, ensure that you only mention the first three at most.
+        -- Additionally DO NOT summarise by title, only summarise by style.      
     `;
 
     const firstTurn = [

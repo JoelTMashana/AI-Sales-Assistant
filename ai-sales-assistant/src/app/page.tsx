@@ -54,7 +54,7 @@ export default function Home() {
 
 
   const loadInitialProducts = async () => {
-    const queries = ["t-shirts", "jackets", "jeans", "shoes"];
+    const queries = ["t-shirts", "jackets", "jeans", "shoes", "mixed-garment-categories"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
     try {
@@ -184,7 +184,7 @@ const sendItemToBasket = async (productIn, quant) => {
       await sleep(delay);
 
       const aiMessage = {
-        message: `"${productIn.title}" added to your basket. Want me to search for pieces which go well with it?`,
+        message: `"${productIn.title}" added to your basket. Want me to search for similar pieces?`,
         sentTime: "a moment ago",
         sender: "Shopping Assistant",
         direction: "incoming",
