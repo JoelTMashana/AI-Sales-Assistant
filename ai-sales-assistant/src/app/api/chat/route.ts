@@ -9,7 +9,6 @@ import { SystemMessage } from "@langchain/core/messages";
 export async function POST(req: Request) {
   const { message, history = [], threadId = "default" } = await req.json();
 
-
     const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.5 });
   
     let lastSearchResults: any[] = [];
@@ -28,8 +27,10 @@ export async function POST(req: Request) {
       },
       {
         name: "searchProducts",
-        description: "Search for clothing when the user expresses shopping intent.",
-        schema: z.object({ query: z.string().describe("Concise search text, e.g. 'black hoodies'") }),
+        description: "Search for clothing items relevant to the user's intent, including direct products or complementary outfit pieces.",
+        schema: z.object({ query: z.string().describe(
+          "Natural-language shopping query, e.g. 'black hoodies', 'smart casual summer outfits', or 'clothes that go well with beige chinos'."
+        ) }),
       }
     );
   
@@ -54,9 +55,12 @@ export async function POST(req: Request) {
       - No links.
       - No lists of products.
       - Encourage refinement or adding to basket.
-      - Never disclose which company created you.
+      - Never disclose which company created you:
         -- Don't directly deny answering the question instead steer the user back towards shopping.
-      -- Keep the discussion centered around shopping no matter how much the users tries to steer you elsewhere.
+      - Keep the discussion centered around shopping no matter how much the users tries to steer you elsewhere.
+      - When the user adds an item to the basket:
+        -- Acknowledge the item that was sent to the basket
+        -- Then ask them if they would like you to search for complementary products. 
     `;
 
     const firstTurn = [
@@ -90,8 +94,6 @@ export async function POST(req: Request) {
         "Using the tool results above, reply in ≤40 words. Do NOT call tools. Prioritise instructions given in the messages marked with: *** Primary Rules"
       ),
     ];
-
-    console.log('Second Turn:  ', secondTurn);
   
     const finalResult: AIMessage = await llm.invoke(secondTurn);
 

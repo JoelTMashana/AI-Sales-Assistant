@@ -143,7 +143,7 @@ export default function Home() {
     }
   }
 
-  const sendItemToBasket = async (productIn, quant) => {
+const sendItemToBasket = async (productIn, quant) => {
     try { 
 
       const product = {
@@ -184,7 +184,7 @@ export default function Home() {
       await sleep(delay);
 
       const aiMessage = {
-        message: `"${productIn.title}" has been added to your basket`,
+        message: `"${productIn.title}" added to your basket. Want me to search for pieces which go well with it?`,
         sentTime: "a moment ago",
         sender: "Shopping Assistant",
         direction: "incoming",
