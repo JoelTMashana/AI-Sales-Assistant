@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect} from "react";
+import { useRef, useState, useEffect } from "react";
 import { useAppStore } from "@/lib/store";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import {
@@ -21,6 +21,7 @@ import "./style.css";
  * DO NOT FORGET TO DELETE MONGO AND API KEYS AND REPLACE WITH NEW
  */
 
+
 export default function Home() {
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<any[]>([]);
@@ -30,6 +31,8 @@ export default function Home() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
 
+
+  const gridContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
 
@@ -47,8 +50,14 @@ export default function Home() {
       setVisibleResults(results);
       setIncomingResults([]);
       setIsTransitioning(false);
+      
+      if (gridContainerRef.current) {
+        gridContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }, 600);
+    
   
+
     return () => clearTimeout(timeout);
   }, [results]);
 
@@ -242,7 +251,9 @@ const sendItemToBasket = async (productIn, quant) => {
 
       {/* Left: Product Grid */}
 
-      <section className="w-2/3 border-r border-gray-300 overflow-y-auto">
+      <section className="w-2/3 border-r border-gray-300 overflow-y-auto" 
+          ref={gridContainerRef}
+        >
         <div
           className={`
             p-6 grid grid-cols-3 gap-x-1 gap-y-8
