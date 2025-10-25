@@ -50,7 +50,7 @@ export default function Home() {
       setVisibleResults(results);
       setIncomingResults([]);
       setIsTransitioning(false);
-      
+
       if (gridContainerRef.current) {
         gridContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -251,7 +251,7 @@ const sendItemToBasket = async (productIn, quant) => {
 
       {/* Left: Product Grid */}
 
-      <section className="w-2/3 border-r border-gray-300 overflow-y-auto" 
+      <section className="w-[80%] border-r border-gray-300 overflow-y-auto" 
           ref={gridContainerRef}
         >
         <div
@@ -285,7 +285,7 @@ const sendItemToBasket = async (productIn, quant) => {
       </section>
 
       {/* Right: Chat */}
-      <section className="w-1/3 flex flex-col h-screen">
+      <section className="w-[20%] flex flex-col h-screen">
         <div style={{ position: "relative", height: "100%", width: "100%" }}>
           <MainContainer>
             <ChatContainer>
