@@ -296,17 +296,24 @@ const sendItemToBasket = async (productIn, quant) => {
               }
               autoScrollToBottom
             >
-                {messages
-                  .filter((m) => !m.hidden)
-                  .map((m, i) => (
-                    <Message key={i} model={m} className="">
-                      <Message.CustomContent>
-                        <div className="markdown-compact text-gray-800 leading-snug ">
-                          <ReactMarkdown>{m.message}</ReactMarkdown>
-                        </div>
-                      </Message.CustomContent>
-                    </Message>
-                ))}
+              {messages
+              .filter((m) => !m.hidden)
+              .map((m, i) => {
+                const isLatest = i === messages.length - 1 && m.sender === "ai";
+                return (
+                  <Message key={i} model={m}>
+                    <Message.CustomContent>
+                      <div
+                        className={`markdown-compact text-gray-800 leading-snug ${
+                          isLatest ? "fade-in-up" : ""
+                        }`}
+                      >
+                        <ReactMarkdown>{m.message}</ReactMarkdown>
+                      </div>
+                    </Message.CustomContent>
+                  </Message>
+                );
+              })}
               </MessageList>
               <MessageInput
                 placeholder="Type message here"
