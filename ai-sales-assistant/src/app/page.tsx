@@ -13,7 +13,8 @@ import {
 } from "@chatscope/chat-ui-kit-react";
 import {RefreshCcw, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import { ProductCard } from "./components/product-card";
+import { ProductCard} from "./components/product-card";
+import  {LoadingCard }from "./components/loading-card"
 import "./style.css";
 
 
@@ -29,23 +30,28 @@ export default function Home() {
   const [visibleResults, setVisibleResults] = useState(results);
   const [incomingResults, setIncomingResults] = useState<any[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
 
 
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
+  // 1. Run ONCE on mount: load initial products + welcome message
   useEffect(() => {
+      if (results.length === 0) {
+        // show shimmer immediately
+        setIsLoading(true);
+        loadInitialProducts();
+        sendWelcomeMessage();
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); 
 
-    if (!results.length) {
-      loadInitialProducts();
-      sendWelcomeMessage();
-    }
-      
+  useEffect(() => {
     // Start fade transition
     setIncomingResults(results);
     setIsTransitioning(true);
   
-   
     const timeout = setTimeout(() => {
       setVisibleResults(results);
       setIncomingResults([]);
@@ -55,8 +61,6 @@ export default function Home() {
         gridContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
       }
     }, 600);
-    
-  
 
     return () => clearTimeout(timeout);
   }, [results]);
@@ -70,7 +74,7 @@ export default function Home() {
       const res = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: randomQuery }), 
+        body: JSON.stringify({ query: randomQuery }),
       });
 
       const data = await res.json();
@@ -81,6 +85,8 @@ export default function Home() {
       }
     } catch (err) {
       console.error("Error fetching initial products:", err);
+    } finally {
+      setIsLoading(false);
     }
   }; 
   
@@ -128,8 +134,12 @@ export default function Home() {
         
         const data = await res.json();
 
-        if (data.results.length) {
+        if (data.results && data.results.length > 0) {
+          setIsLoading(true);
+          await sleep(300);
+    
           setResults(data.results);
+          setIsLoading(false);
         }
 
         const delay = 600 + Math.random() * 900;
@@ -251,38 +261,53 @@ const sendItemToBasket = async (productIn, quant) => {
 
       {/* Left: Product Grid */}
 
-      <section className="w-[75%]  overflow-y-auto" 
-          ref={gridContainerRef}
-        >
+    <section className="w-[75%] overflow-y-auto" ref={gridContainerRef}>
+      {/* Loading state */}
+      {isLoading ? (
         <div
-          className={`
+          className="
             p-6 grid grid-cols-3 gap-x-1 gap-y-8
-            transition-opacity duration-500 ease-in-out
-            ${isTransitioning ? "opacity-0" : "opacity-100"}
-          `}
+            animate-fadeIn
+          "
         >
-
-          {visibleResults.map((r, i) => (
-              <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+          {Array.from({ length: 9 }).map((_, i) => (
+            <LoadingCard key={i} />
           ))}
         </div>
-        
-        {/* Incoming new grid */}
-        {isTransitioning && (
+      ) : (
+        <>
+          {/* Current visible grid */}
           <div
             className={`
               p-6 grid grid-cols-3 gap-x-1 gap-y-8
               transition-opacity duration-500 ease-in-out
-              opacity-0 animate-fadeIn
+              ${isTransitioning ? "opacity-0" : "opacity-100"}
             `}
-            style={{ animationDelay: "200ms" }} // slight overlap
           >
-            {incomingResults.map((r, i) => (
+            {visibleResults.map((r, i) => (
               <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
             ))}
           </div>
-          )}    
+
+          {/* Incoming new grid */}
+          {isTransitioning && (
+            <div
+              className={`
+                p-6 grid grid-cols-3 gap-x-1 gap-y-8
+                transition-opacity duration-500 ease-in-out
+                opacity-0 animate-fadeIn
+              `}
+              style={{ animationDelay: "200ms" }}
+            >
+              {incomingResults.map((r, i) => (
+                <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+              ))}
+            </div>
+          )}
+        </>
+        )}
       </section>
+
 
       {/* Right: Chat */}
       <section className="w-[25%] flex flex-col h-screen">
