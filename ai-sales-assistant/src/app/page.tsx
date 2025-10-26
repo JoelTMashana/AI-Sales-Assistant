@@ -17,12 +17,6 @@ import { ProductCard} from "./components/product-card";
 import  {LoadingCard }from "./components/loading-card"
 import "./style.css";
 
-
-/***
- * DO NOT FORGET TO DELETE MONGO AND API KEYS AND REPLACE WITH NEW
- */
-
-
 export default function Home() {
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<any[]>([]);
@@ -30,16 +24,14 @@ export default function Home() {
   const [visibleResults, setVisibleResults] = useState(results);
   const [incomingResults, setIncomingResults] = useState<any[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isTyping, setIsTyping] = useState(false);
-
+  const initialLoadRef = useRef(true);
 
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
-  // 1. Run ONCE on mount: load initial products + welcome message
   useEffect(() => {
       if (results.length === 0) {
-        // show shimmer immediately
         setIsLoading(true);
         loadInitialProducts();
         sendWelcomeMessage();
@@ -48,6 +40,25 @@ export default function Home() {
   }, []); 
 
   useEffect(() => {
+
+    if (results.length === 0) return;
+
+    if (initialLoadRef.current) {
+      // ---- FIRST LOAD BEHAVIOUR ----
+      setVisibleResults(results);
+      setIncomingResults([]);
+      setIsTransitioning(false);
+  
+      setIsLoading(false);
+  
+      if (gridContainerRef.current) {
+        gridContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      }
+  
+      initialLoadRef.current = false;
+      return;
+    }
+
     // Start fade transition
     setIncomingResults(results);
     setIsTransitioning(true);
@@ -69,30 +80,38 @@ export default function Home() {
   const loadInitialProducts = async () => {
     const queries = ["t-shirts", "jackets", "jeans", "shoes", "mixed-garment-categories"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
-
+  
     try {
       const res = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: randomQuery }),
       });
-
+  
       const data = await res.json();
+
       if (data.results?.length) {
         setResults(data.results);
       } else {
         console.warn("No initial results found.");
+        if (initialLoadRef.current) {
+          setIsLoading(false);
+          initialLoadRef.current = false;
+        }
       }
     } catch (err) {
       console.error("Error fetching initial products:", err);
-    } finally {
-      setIsLoading(false);
+      if (initialLoadRef.current) {
+        setIsLoading(false);
+        initialLoadRef.current = false;
+      }
     }
-  }; 
+  };
+  
   
   const sendWelcomeMessage = async () => {
 
-    await sleep(800);
+    await sleep(300);
   
     const welcome = {
       message: "Hi, I’m your Shopping Assistant. I’ve loaded a few items to get us started. You can ask me things like *“show me blue jackets under £100”* or *“find me some winter clothes.”*",
@@ -135,11 +154,7 @@ export default function Home() {
         const data = await res.json();
 
         if (data.results && data.results.length > 0) {
-          setIsLoading(true);
-          await sleep(300);
-    
           setResults(data.results);
-          setIsLoading(false);
         }
 
         const delay = 600 + Math.random() * 900;
@@ -324,7 +339,9 @@ const sendItemToBasket = async (productIn, quant) => {
               {messages
               .filter((m) => !m.hidden)
               .map((m, i) => {
-                const isLatest = i === messages.length - 1 && m.sender === "ai";
+                const isLatest =
+                i === messages.length - 1 &&
+                (m.sender === "Shopping Assistant" || m.sender === "AI Assistant");
                 return (
                   <Message key={i} model={m}>
                     <Message.CustomContent>
