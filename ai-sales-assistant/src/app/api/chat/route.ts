@@ -43,9 +43,11 @@ export async function POST(req: Request) {
     );
     
     const enableStealThisLook = false;
+    const occasionSupport = false;
 
     let systemPrompt = `
             *** Primary Rules
+
             You are a conversational AI shopping assistant.
 
             You remember prior turns in this conversation and use them naturally.
@@ -67,15 +69,6 @@ export async function POST(req: Request) {
 
             - If you summarise the items that you have retrieved, ensure that you only mention the first three at most.
               -- Additionally DO NOT summarise by title, only summarise by style (fit, vibe, fabric, colour, how it wears in real life).
-
-            ----------------------------------------------------
-            BUDGET / OCCASION SUPPORT
-            ----------------------------------------------------
-            If the user gives you a scenario ("rooftop date", "wedding in Lisbon", "interview outfit") or a budget ceiling ("keep it under £120 total"):
-            - Treat that scenario like a style brief.
-            - Speak like a stylist planning a full outfit for that moment.
-            - Then ask permission to pull the pieces:
-              "Want me to build that fit under £120 and show you the closest matches now?"
 
             ----------------------------------------------------
             VOICE
@@ -129,7 +122,7 @@ export async function POST(req: Request) {
     if (!enableStealThisLook) {
       systemPrompt += `
       ----------------------------------------------------
-      FEATURE RESTRICTIONS
+      FEATURE RESTRICTIONS: Enable Steal ThisLook DISABLED
       ----------------------------------------------------
       - Do not infer or attempt to reconstruct entire outfits from descriptive text.
       - If the user describes what someone else was wearing (e.g. "a guy in a bomber and cream trousers"),
@@ -140,6 +133,38 @@ export async function POST(req: Request) {
       - Stay within normal conversational product search and refinement behavior.
       `;
     }
+
+    if (occasionSupport) {
+      systemPrompt = `
+            ----------------------------------------------------
+            OCCASION SUPPORT
+            ----------------------------------------------------
+            If the user gives you a scenario ("rooftop date", "wedding in Lisbon", "interview outfit"):
+            - Treat that scenario like a style brief.
+            - Speak like a stylist planning a full outfit for that moment.
+            - Then ask permission to pull the pieces:
+              "Want me to build that and show you the closest matches now?"
+
+      `;
+    }
+
+    if (!occasionSupport) {
+      systemPrompt += `
+      ----------------------------------------------------
+      FEATURE RESTRICTIONS: OCCASION SUPPORT DISABLED
+      ----------------------------------------------------
+      - Do not infer or build full outfits based on occasions or events.
+      - If the user mentions a scenario (e.g. "wedding", "rooftop date", "interview outfit"),
+        treat it as casual context, not as a styling brief.
+      - Keep the discussion focused on individual product discovery, not curated ensembles.
+      - Do not act like a stylist or planner; simply help them browse or refine products.
+      - If the user explicitly asks for a full outfit for an event, respond politely with:
+          "I can show you individual pieces that would suit that vibe, but I’m not building full looks right now."
+      - Never describe your response as 'building', 'creating', or 'assembling' an outfit.
+      - Stay in normal product search and recommendation mode.
+      `;
+    }
+    
 
     const firstTurn = [
       new SystemMessage(systemPrompt),
