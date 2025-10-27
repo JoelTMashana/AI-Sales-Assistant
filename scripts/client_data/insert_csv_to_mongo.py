@@ -5,9 +5,6 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from tqdm import tqdm
 
-## NEED TO WORK OUT WHATS BEING PUT INTO MY EMBEDDINGS SPACE
-# Need to ensure price, gender and color are in there
-
 # Load environment variables
 load_dotenv(".env.local")
 
@@ -46,7 +43,18 @@ print(f"Deleted {delete_result.deleted_count} old records from MongoDB")
 
 # Generate embeddings + insert new data
 for product in tqdm(records, desc="Embedding & Inserting"):
-    text = f"{product.get('title', '')} {product.get('description', '')}".strip()
+    
+    text_parts = [
+        f"Title: {product.get('title', '')}",
+        f"Description: {product.get('description', '')}",
+        f"Category: {product.get('category', '')}",
+        f"Color: {product.get('option1_value', '')}",
+        f"Gender: {product.get('gender', '')}",
+        f"Price: £{product.get('price', '')}",
+        f"Stock: £{product.get('stock', '')}",
+    ]
+
+    text = " | ".join([p for p in text_parts if p and p != " | "]).strip()
 
     try:
         response = openai_client.embeddings.create(
