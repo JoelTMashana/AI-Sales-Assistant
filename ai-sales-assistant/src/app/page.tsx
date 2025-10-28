@@ -27,6 +27,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [isTyping, setIsTyping] = useState(false);
   const initialLoadRef = useRef(true);
+  const [mode, setMode] = useState("shop"); 
 
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
@@ -147,7 +148,8 @@ export default function Home() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ 
             message: query,
-            history: messages, 
+            history: messages,
+            mode: "recreate"  
           }),
         });
         
