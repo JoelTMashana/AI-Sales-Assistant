@@ -103,7 +103,6 @@ for product in tqdm(records, desc="Embedding & Inserting"):
     product["title"] = clean_title(product.get("title"))
     product["price"] = clean_price(product.get("price"))
     product["stock"] = clean_stock(product.get("stock"))
-    
     product["option1_value"] = clean_color(product.get("option1_value"))
 
     # build text for embedding using the cleaned values
