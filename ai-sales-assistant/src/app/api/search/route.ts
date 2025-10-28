@@ -23,17 +23,20 @@ export async function POST(req: Request) {
 
     const [queryVector] = await embeddings.embedDocuments([query]);
 
-    const { gender, color, maxPrice } = parseFilters(query); 
+    const { gender, color, maxPrice, categories } = parseFilters(query);
     const filter: any = {};
     
     console.log('filters: ');
     console.log('gender: ', gender);
     console.log('maxPrice: ', maxPrice);
     console.log('color: ', color);
+    console.log('category', categories);
 
     if (gender) filter.gender = gender;
     if (color) filter.option1_value = color;
-    if (maxPrice) filter.price = { $lte: maxPrice };
+    if (maxPrice !== null) filter.price = { $lte: maxPrice };
+    if (categories && categories.length > 0) filter.category = { $in: categories };
+  
 
     console.log('filter object w data: ', filter);
 
@@ -78,17 +81,27 @@ export async function POST(req: Request) {
 const parseFilters = (query) => {
   const lower = query.toLowerCase();
 
-  // gender
+  // --- gender ---
+  // use regex to avoid "men" matching "women"
   let gender = null;
-  if (lower.includes("men")) gender = "mens";
-  if (lower.includes("women") || lower.includes("woman") || lower.includes("female")) gender = "womens";
+  if (/\bmens?\b|\bmen's\b/.test(lower)) {
+    gender = "mens";
+  }
+  if (/\bwomens?\b|\bwomen's\b|\bfemale\b|\bwoman\b/.test(lower)) {
+    gender = "womens";
+  }
 
-  //colors
-  const colors = ["black", "white", "blue", "navy", "grey", "gray", "green", "cream", "beige", "brown", "red"];
+  // --- colors ---
+  // we COULD allow multiple, but for now let's grab first match
+  const colorVocab = [
+    "black","white","blue","navy","grey","gray","green",
+    "cream","beige","brown","red"
+  ];
+
   let color = null;
-  for (const c of colors) {
-    if (lower.includes(c)) {
-      console.log('Colour detected in the loop: ', c);
+  for (const c of colorVocab) {
+    const regex = new RegExp(`\\b${c}\\b`);
+    if (regex.test(lower)) {
       color = c;
       break;
     }
@@ -100,5 +113,41 @@ const parseFilters = (query) => {
     maxPrice = Number(priceMatch[1]);
   }
 
-  return { gender, color, maxPrice };
+    // --- categories ---
+  // Map lots of natural-language words to your canonical category strings
+  const categorySynonyms = {
+    // canonical : [synonyms/phrases the user might type]
+    "jackets": ["jacket", "jackets", "puffer", "bomber", "coat", "parka"],
+    "jeans":  ["jeans", "denim", "cargo jean", "baggy jean"],
+    "trousers": ["trouser", "trousers", "cargo", "cargos", "chinos", "pants"],
+    "t-shirt-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt"],
+    "footwear": ["shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers", "boot", "boots", "loafer", "loafers"],
+  };
+
+  const categoriesFound = new Set();
+
+  for (const [canonical, synList] of Object.entries(categorySynonyms)) {
+    for (const syn of synList) {
+      // escape regex special chars in syn
+      const escaped = syn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      // word boundary-ish match. For multi-word phrases ("t shirt") we don't use \b inside,
+      // but this is good enough for now.
+      const regex = new RegExp(`\\b${escaped}\\b`);
+      if (regex.test(lower)) {
+        categoriesFound.add(canonical);
+        break; // no need to keep checking other synonyms of this canonical term
+      }
+    }
+  }
+
+  // convert Set -> Array
+  const categories = Array.from(categoriesFound);
+
+  return {
+    gender,
+    color,
+    maxPrice,
+    categories,
+  };
+
 }
