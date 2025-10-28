@@ -86,6 +86,16 @@ def clean_stock(raw):
     except (ValueError, TypeError):
         return None
 
+def clean_color(raw):
+    """
+    Normalise color to lowercase for consistent filtering.
+    Example: 'Black' -> 'black', 'STONE GREY' -> 'stone grey'
+    """
+    if raw is None:
+        return None
+    return str(raw).strip().lower()
+
+
 # Generate embeddings + insert new data
 for product in tqdm(records, desc="Embedding & Inserting"):
 
@@ -93,6 +103,8 @@ for product in tqdm(records, desc="Embedding & Inserting"):
     product["title"] = clean_title(product.get("title"))
     product["price"] = clean_price(product.get("price"))
     product["stock"] = clean_stock(product.get("stock"))
+    
+    product["option1_value"] = clean_color(product.get("option1_value"))
 
     # build text for embedding using the cleaned values
     text_parts = [

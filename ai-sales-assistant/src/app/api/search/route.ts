@@ -26,9 +26,16 @@ export async function POST(req: Request) {
     const { gender, color, maxPrice } = parseFilters(query); 
     const filter: any = {};
     
+    console.log('filters: ');
+    console.log('gender: ', gender);
+    console.log('maxPrice: ', maxPrice);
+    console.log('color: ', color);
+
     if (gender) filter.gender = gender;
-    if (color) filter.color = color;
+    if (color) filter.option1_value = color;
     if (maxPrice) filter.price = { $lte: maxPrice };
+
+    console.log('filter object w data: ', filter);
 
     const results = await col
       .aggregate([
@@ -76,10 +83,12 @@ const parseFilters = (query) => {
   if (lower.includes("men")) gender = "mens";
   if (lower.includes("women") || lower.includes("woman") || lower.includes("female")) gender = "womens";
 
+  //colors
   const colors = ["black", "white", "blue", "navy", "grey", "gray", "green", "cream", "beige", "brown", "red"];
   let color = null;
   for (const c of colors) {
     if (lower.includes(c)) {
+      console.log('Colour detected in the loop: ', c);
       color = c;
       break;
     }
