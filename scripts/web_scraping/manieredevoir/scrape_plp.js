@@ -1,10 +1,12 @@
 import fs from "fs";
 import puppeteer from "puppeteer";
 
-// node scrape_plp.js
-// node scrape_pdp_descriptions.js
-// node merge_descriptions.js
+// Scrape again but change image to main_main 
+// and also add secondary_image
 
+// Everything else remains the same
+// Update the mongo py script to match the new fields
+// Update mongo inde
 const scrapeCategory = async (gender, category) => {
   const g = (gender || "mens").toLowerCase();
   const cat = (category || "jackets").toLowerCase();
