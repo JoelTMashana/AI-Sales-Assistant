@@ -13,7 +13,7 @@ export const ProductCard = ({ r, sendItemToBasket }) => {
         <div className="flex items-center justify-between px-3 py-2 overflow-hidden">
           <div className="flex flex-col flex-grow overflow-hidden pr-2">
             <p className="text-sm text-gray-800 truncate">{r.title}</p>
-            <p className="text-sm text-gray-500">{r.price}</p>
+            <p className="text-sm text-gray-500">£{r.price}</p>
           </div>
           <button
             onClick={(e) => {

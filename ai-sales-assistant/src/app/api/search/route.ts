@@ -4,7 +4,9 @@ import { OpenAIEmbeddings } from "@langchain/openai";
 
 // POST /api/search
 export async function POST(req: Request) {
+  
   try {
+
     const { query } = await req.json();
     if (!query) {
       return NextResponse.json({ error: "Missing 'query' field" }, { status: 400 });
@@ -21,6 +23,13 @@ export async function POST(req: Request) {
 
     const [queryVector] = await embeddings.embedDocuments([query]);
 
+    const { gender, color, maxPrice } = parseFilters(query); 
+    const filter: any = {};
+    
+    if (gender) filter.gender = gender;
+    if (color) filter.color = color;
+    if (maxPrice) filter.price = { $lte: maxPrice };
+
     const results = await col
       .aggregate([
         {
@@ -28,8 +37,9 @@ export async function POST(req: Request) {
             index: "vector_index",
             queryVector,
             path: "embedding",
-            numCandidates: 100,
+            numCandidates: 1000,
             limit: 30,
+            ...(Object.keys(filter).length > 0 && { filter })
           },
         },
         {
@@ -56,4 +66,30 @@ export async function POST(req: Request) {
     console.error("Error in /api/search:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
+}
+
+const parseFilters = (query) => {
+  const lower = query.toLowerCase();
+
+  // gender
+  let gender = null;
+  if (lower.includes("men")) gender = "mens";
+  if (lower.includes("women") || lower.includes("woman") || lower.includes("female")) gender = "womens";
+
+  const colors = ["black", "white", "blue", "navy", "grey", "gray", "green", "cream", "beige", "brown", "red"];
+  let color = null;
+  for (const c of colors) {
+    if (lower.includes(c)) {
+      color = c;
+      break;
+    }
+  }
+
+  let maxPrice = null;
+  const priceMatch = lower.match(/(?:under|below|less than|under £|below £|less than £)\s*£?(\d+)/);
+  if (priceMatch && priceMatch[1]) {
+    maxPrice = Number(priceMatch[1]);
+  }
+
+  return { gender, color, maxPrice };
 }
