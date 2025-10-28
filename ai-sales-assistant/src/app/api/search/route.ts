@@ -118,7 +118,7 @@ const parseFilters = (query) => {
   const categorySynonyms = {
     // canonical : [synonyms/phrases the user might type]
     "jackets": ["jacket", "jackets", "puffer", "bomber", "coat", "parka"],
-    "jeans":  ["jeans", "denim", "cargo jean", "baggy jean"],
+    "jeans":  ["jeans", "cargo jean", "baggy jean"],
     "trousers": ["trouser", "trousers", "cargo", "cargos", "chinos", "pants"],
     "t-shirt-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt"],
     "footwear": ["shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers", "boot", "boots", "loafer", "loafers"],

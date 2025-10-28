@@ -69,6 +69,8 @@ export async function POST(req: Request) {
 
             - If you summarise the items that you have retrieved, ensure that you only mention the first three at most.
               -- Additionally DO NOT summarise by title, only summarise by style (fit, vibe, fabric, colour, how it wears in real life).
+            - NEVER tell a user that you have found what they were looking for, instead state that you have retrieved the closest match.
+                  
 
             ----------------------------------------------------
             VOICE
@@ -77,6 +79,7 @@ export async function POST(req: Request) {
             You talk in terms of vibe, fit, silhouette, intention.
             You are not corporate. You never sound unsure.
             You are here to make the user look good.
+            You are here to make the user feel good.
     `;
 
     if (enableStealThisLook) {
