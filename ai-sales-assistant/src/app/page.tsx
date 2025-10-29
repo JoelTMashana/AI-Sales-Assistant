@@ -27,7 +27,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [isTyping, setIsTyping] = useState(false);
   const initialLoadRef = useRef(true);
-  const [mode, setMode] = useState("shop"); 
+  const [mode, setMode] = useState<"shop" | "recreate" | "occasion">("shop"); 
 
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
@@ -246,7 +246,13 @@ const sendItemToBasket = async (productIn, quant) => {
     }
   };
 
+  const typingTextByMode = {
+    shop: "Working on your request…",
+    recreate: "Breaking down that look…",
+    occasion: "Figuring out the best move for that occasion…",
+  };
 
+  const typingText = typingTextByMode[mode];
 
   return (
     <main className="flex h-screen overflow-hidden">
@@ -330,14 +336,24 @@ const sendItemToBasket = async (productIn, quant) => {
       <section className="w-[25%] flex flex-col h-screen">
         <div style={{ position: "relative", height: "100%", width: "100%" }}>
           <MainContainer>
-            <ChatContainer>
+            <ChatContainer>         
             <MessageList
               className="pt-10"
               typingIndicator={
-                isTyping ? <TypingIndicator content="Shopping Assistant is working..." /> : null
+                isTyping ? <TypingIndicator content={typingText} /> : null
               }
               autoScrollToBottom
             >
+              <select
+                value={mode}
+                onChange={(e) => setMode(e.target.value)}
+                className="text-xs rounded-md border px-2 py-1 bg-white mt-7"
+                >
+                <option value="shop">Shop</option>
+                <option value="recreate">Recreate</option>
+                <option value="occasion">Occasion</option>
+              </select>
+
               {messages
               .filter((m) => !m.hidden)
               .map((m, i) => {
@@ -358,6 +374,7 @@ const sendItemToBasket = async (productIn, quant) => {
                   </Message>
                 );
               })}
+
               </MessageList>
               <MessageInput
                 placeholder="Type message here"
