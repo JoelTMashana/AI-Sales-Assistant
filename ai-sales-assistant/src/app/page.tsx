@@ -149,7 +149,7 @@ export default function Home() {
           body: JSON.stringify({ 
             message: query,
             history: messages,
-            mode: "recreate"  
+            mode 
           }),
         });
         
@@ -254,6 +254,14 @@ const sendItemToBasket = async (productIn, quant) => {
 
   const typingText = typingTextByMode[mode];
 
+  const placeholderByMode = {
+    shop: "Tell me what you’re looking for…",
+    recreate: "Describe the fit you saw…",
+    occasion: "What’s the event / setting?",
+  };
+  
+  const placeholderText = placeholderByMode[mode];
+
   return (
     <main className="flex h-screen overflow-hidden">
       {/* Navigation Bar */}
@@ -334,26 +342,28 @@ const sendItemToBasket = async (productIn, quant) => {
 
       {/* Right: Chat */}
       <section className="w-[25%] flex flex-col h-screen">
+
+        <div className="z-10 ml-6 mt-17">
+          <select
+            value={mode}
+            onChange={(e) => setMode(e.target.value as "shop" | "recreate" | "occasion")}
+            className="text-xs rounded-md border px-2 py-1 bg-white"
+          >
+            <option value="shop">Shop</option>
+            <option value="recreate">Recreate</option>
+            <option value="occasion">Occasion</option>
+          </select>
+        </div>
+
         <div style={{ position: "relative", height: "100%", width: "100%" }}>
           <MainContainer>
             <ChatContainer>         
             <MessageList
-              className="pt-10"
               typingIndicator={
                 isTyping ? <TypingIndicator content={typingText} /> : null
               }
               autoScrollToBottom
             >
-              <select
-                value={mode}
-                onChange={(e) => setMode(e.target.value)}
-                className="text-xs rounded-md border px-2 py-1 bg-white mt-7"
-                >
-                <option value="shop">Shop</option>
-                <option value="recreate">Recreate</option>
-                <option value="occasion">Occasion</option>
-              </select>
-
               {messages
               .filter((m) => !m.hidden)
               .map((m, i) => {
@@ -377,7 +387,7 @@ const sendItemToBasket = async (productIn, quant) => {
 
               </MessageList>
               <MessageInput
-                placeholder="Type message here"
+                placeholder={placeholderText}
                 value={query}
                 onChange={(val) => setQuery(val)}
                 onSend={sendChat}
