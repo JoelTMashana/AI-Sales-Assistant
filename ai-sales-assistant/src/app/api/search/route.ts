@@ -26,20 +26,11 @@ export async function POST(req: Request) {
     const { gender, color, maxPrice, categories } = parseFilters(query);
     const filter: any = {};
     
-    console.log('filters: ');
-    console.log('gender: ', gender);
-    console.log('maxPrice: ', maxPrice);
-    console.log('color: ', color);
-    console.log('category', categories);
-
     if (gender) filter.gender = gender;
     if (color) filter.option1_value = color;
     if (maxPrice !== null) filter.price = { $lte: maxPrice };
     if (categories && categories.length > 0) filter.category = { $in: categories };
   
-
-    console.log('filter object w data: ', filter);
-
     const results = await col
       .aggregate([
         {
@@ -113,14 +104,14 @@ const parseFilters = (query) => {
     maxPrice = Number(priceMatch[1]);
   }
 
-    // --- categories ---
+  // --- categories ---
   // Map lots of natural-language words to your canonical category strings
   const categorySynonyms = {
     // canonical : [synonyms/phrases the user might type]
     "jackets": ["jacket", "jackets", "puffer", "bomber", "coat", "parka"],
     "jeans":  ["jeans", "cargo jean", "baggy jean"],
     "trousers": ["trouser", "trousers", "cargo", "cargos", "chinos", "pants"],
-    "t-shirt-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt"],
+    "t-shirt-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts"],
     "footwear": ["shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers", "boot", "boots", "loafer", "loafers"],
   };
 
