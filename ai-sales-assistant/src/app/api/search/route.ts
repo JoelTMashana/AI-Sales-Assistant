@@ -30,7 +30,9 @@ export async function POST(req: Request) {
     if (color) filter.option1_value = color;
     if (maxPrice !== null) filter.price = { $lte: maxPrice };
     if (categories && categories.length > 0) filter.category = { $in: categories };
-  
+    
+    console.log('Filter: ', filter);
+
     const results = await col
       .aggregate([
         {
@@ -111,7 +113,7 @@ const parseFilters = (query) => {
     "jackets": ["jacket", "jackets", "puffer", "bomber", "coat", "parka"],
     "jeans":  ["jeans", "cargo jean", "baggy jean"],
     "trousers": ["trouser", "trousers", "cargo", "cargos", "chinos", "pants"],
-    "t-shirt-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts"],
+    "t-shirts-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts"],
     "footwear": ["shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers", "boot", "boots", "loafer", "loafers"],
   };
 
@@ -133,6 +135,8 @@ const parseFilters = (query) => {
 
   // convert Set -> Array
   const categories = Array.from(categoriesFound);
+
+  console.log('Categories found after extraction: ', categories);
 
   return {
     gender,
