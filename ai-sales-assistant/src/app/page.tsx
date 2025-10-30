@@ -11,10 +11,12 @@ import {
   MessageInput,
   TypingIndicator 
 } from "@chatscope/chat-ui-kit-react";
-import {RefreshCcw, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { ProductCard} from "./components/product-card";
-import  {LoadingCard }from "./components/loading-card"
+import  {LoadingCard }from "./components/loading-card";
+import {MainNavigation} from "./components/main-nav"
+import { ProductListingGrid } from "./components/product-listing-grid";
+
 import "./style.css";
 
 export default function Home() {
@@ -265,80 +267,17 @@ const sendItemToBasket = async (productIn, quant) => {
   return (
     <main className="flex h-screen overflow-hidden">
       {/* Navigation Bar */}
-      <nav
-        className={`
-          fixed top-0 left-0 w-full flex justify-between items-center px-4 py-4 
-          bg-white/70 backdrop-blur-sm border-b border-gray-200 z-50 
-          transition-opacity duration-300
-          opacity-0 hover:opacity-100
-        `}
-      >
-        {/* Refresh */}
-        <button
-          onClick={() => window.location.reload()}
-          className="text-gray-500 hover:text-black transition"
-        >
-          <RefreshCcw className="w-5 h-5" />
-        </button>
-
-        {/* Close */}
-        <button
-          onClick={() => console.log("close pressed")}
-          className="text-gray-500 hover:text-black transition"
-        >
-          <X className="w-7 h-7" />
-        </button>
-      </nav>
-
+    <MainNavigation />
       {/* Left: Product Grid */}
 
-    <section className="w-[75%] overflow-y-auto" ref={gridContainerRef}>
-      {/* Loading state */}
-      {isLoading ? (
-        <div
-          className="
-            p-6 grid grid-cols-3 gap-x-1 gap-y-8
-            animate-fadeIn
-          "
-        >
-          {Array.from({ length: 9 }).map((_, i) => (
-            <LoadingCard key={i} />
-          ))}
-        </div>
-      ) : (
-        <>
-          {/* Current visible grid */}
-          <div
-            className={`
-              p-6 grid grid-cols-3 gap-x-1 gap-y-8
-              transition-opacity duration-500 ease-in-out
-              ${isTransitioning ? "opacity-0" : "opacity-100"}
-            `}
-          >
-            {visibleResults.map((r, i) => (
-              <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
-            ))}
-          </div>
-
-          {/* Incoming new grid */}
-          {isTransitioning && (
-            <div
-              className={`
-                p-6 grid grid-cols-3 gap-x-1 gap-y-8
-                transition-opacity duration-500 ease-in-out
-                opacity-0 animate-fadeIn
-              `}
-              style={{ animationDelay: "200ms" }}
-            >
-              {incomingResults.map((r, i) => (
-                <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
-              ))}
-            </div>
-          )}
-        </>
-        )}
-      </section>
-
+      <ProductListingGrid 
+          isLoading={isLoading} 
+          isTransitioning={isTransitioning} 
+          incomingResults={incomingResults} 
+          visibleResults={visibleResults} 
+          gridContainerRef={gridContainerRef} 
+          sendItemToBasket={sendItemToBasket}
+      />
 
       {/* Right: Chat */}
       <section className="w-[25%] flex flex-col h-screen">

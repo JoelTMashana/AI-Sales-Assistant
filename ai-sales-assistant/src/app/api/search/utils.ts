@@ -39,7 +39,6 @@ export const parseFilters = (query) => {
       // canonical : [synonyms/phrases the user might type]
       "jackets": ["jacket", "jackets", "puffer", "bomber", "coat", "parka"],
       "jeans":  ["jeans", "cargo jean", "baggy jean"],
-      "trousers": ["trouser", "trousers", "cargo", "cargos", "chinos", "pants"],
       "t-shirts-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts"],
       "footwear": ["shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers", "boot", "boots", "loafer", "loafers"],
     };

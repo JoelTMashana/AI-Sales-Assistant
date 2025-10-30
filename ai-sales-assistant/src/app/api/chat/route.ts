@@ -13,7 +13,6 @@ import { createSearchProductsTool } from "./tools/searchProducts";
 
 let systemPrompt = basePrompt;
 
-
 export async function POST(req: Request) {
   const { message, history = [], mode } = await req.json();
 

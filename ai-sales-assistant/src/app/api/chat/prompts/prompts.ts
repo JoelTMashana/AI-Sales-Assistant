@@ -109,4 +109,3 @@ export const occasionRestrictions =  `
         "I can show you individual pieces that would suit that vibe, but I’m not building full looks right now."
     - Never describe your response as 'building', 'creating', or 'assembling' an outfit.
 `;
-  
