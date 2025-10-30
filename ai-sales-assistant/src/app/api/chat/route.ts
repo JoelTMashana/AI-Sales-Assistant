@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { ChatOpenAI } from "@langchain/openai";
-import { tool } from "@langchain/core/tools";
-import { z } from "zod";
 import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { SystemMessage } from "@langchain/core/messages";
 import { 
@@ -11,6 +9,7 @@ import {
   recreateThisLookRestrictions,
   occasionRestrictions 
 } from "./prompts/prompts";
+import { createSearchProductsTool } from "./tools/searchProducts";
 
 let systemPrompt = basePrompt;
 
@@ -22,26 +21,7 @@ export async function POST(req: Request) {
   
     let lastSearchResults: any[] = [];
   
-    const searchProducts = tool(
-      async ({ query }) => {
-        // Better: call a shared function instead of HTTP - do that at some point
-        const res = await fetch("http://localhost:3000/api/search", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query }),
-        });
-        const data = await res.json();
-        lastSearchResults = data.results || [];
-        return JSON.stringify(data);
-      },
-      {
-        name: "searchProducts",
-        description: "Search for clothing items relevant to the user's intent, including direct products or complementary outfit pieces.",
-        schema: z.object({ query: z.string().describe(
-          "Natural-language shopping query, e.g. 'black hoodies', 'smart casual summer outfits', or 'clothes that go well with beige chinos'."
-        ) }),
-      }
-    );
+    const searchProducts = createSearchProductsTool(lastSearchResults, "http://localhost:3000/api/search")
   
     const toolsByName = { searchProducts };
   
