@@ -8,17 +8,19 @@ import { ChatSection } from "./components/chat-section"
 import "./style.css";
 
 export default function Home() {
-  const [query, setQuery] = useState("");
-  const [messages, setMessages] = useState<any[]>([]);
-  const { results, setResults } = useAppStore();
-  const [visibleResults, setVisibleResults] = useState(results);
-  const [incomingResults, setIncomingResults] = useState<any[]>([]);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isTyping, setIsTyping] = useState(false);
-  const initialLoadRef = useRef(true);
-  const [mode, setMode] = useState<"shop" | "recreate" | "occasion">("shop"); 
+  const {
+    results, setResults,
+    query, setQuery,
+    messages, setMessages,
+    visibleResults, setVisibleResults,
+    incomingResults, setIncomingResults,
+    isTransitioning, setIsTransitioning,
+    isLoading, setIsLoading,
+    isTyping, setIsTyping,
+    mode, setMode,
+  } = useAppStore();
 
+  const initialLoadRef = useRef(true);
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -252,6 +254,8 @@ const sendItemToBasket = async (productIn, quant) => {
   
   const placeholderText = placeholderByMode[mode];
 
+  console.log('Messages in pagetsx type: ', messages);
+
   return (
     <main className="flex h-screen overflow-hidden">
       <MainNavigation />
@@ -278,4 +282,4 @@ const sendItemToBasket = async (productIn, quant) => {
       /> 
     </main>
   )
-
+}

@@ -9,18 +9,32 @@ import {
 } from "@chatscope/chat-ui-kit-react";
 import ReactMarkdown from "react-markdown";
 
-export const ChatSection= ({
-    mode,
-    setMode,
-    isTyping,
-    typingText,
-    messages,
-    placeholderText,
-    query,
-    setQuery,
-    sendChat
 
-}) => {
+type ChatSectionProps = {
+  mode: "shop" | "recreate" | "occasion";
+  setMode: (mode: "shop" | "recreate" | "occasion") => void;
+  isTyping: boolean;
+  typingText: string;
+  messages: { message: string; sender: string; hidden?: boolean }[];
+  placeholderText: string;
+  query: string;
+  setQuery: (val: string) => void;
+  sendChat: () => void;
+};
+
+export const ChatSection = ({
+  mode,
+  setMode,
+  isTyping,
+  typingText,
+  messages,
+  placeholderText,
+  query,
+  setQuery,
+  sendChat,
+}: ChatSectionProps) => {
+
+    console.log('Messages type of ', typeof messages);
     return (
         <section className="w-[25%] flex flex-col h-screen">
 
@@ -45,9 +59,10 @@ export const ChatSection= ({
               }
               autoScrollToBottom
             >
-              {messages
-              .filter((m) => !m.hidden)
-              .map((m, i) => {
+              { Array.isArray(messages) &&
+                messages
+                .filter((m) => !m.hidden)
+                .map((m, i) => {
                 const isLatest =
                 i === messages.length - 1 &&
                 (m.sender === "Shopping Assistant" || m.sender === "AI Assistant");
