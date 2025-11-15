@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   
     const lastSearchResults: unknown[] = [];
   
-    const searchProducts = createSearchProductsTool(lastSearchResults, "http://localhost:3000/api/search")
+    const searchProducts = createSearchProductsTool(lastSearchResults, "/api/search")
   
     const toolsByName = { searchProducts };
 
@@ -31,7 +31,6 @@ export async function POST(req: Request) {
         : new AIMessage(m.message)
     );
     
-    console.log('Mode: ', mode);
 
     if (mode === "shop") {
       systemPrompt += recreateThisLookRestrictions;

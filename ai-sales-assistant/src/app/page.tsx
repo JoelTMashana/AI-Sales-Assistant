@@ -254,8 +254,6 @@ const sendItemToBasket = async (productIn, quant) => {
   
   const placeholderText = placeholderByMode[mode];
 
-  console.log('Messages in pagetsx type: ', messages);
-
   return (
     <main className="flex h-screen overflow-hidden">
       <MainNavigation />
