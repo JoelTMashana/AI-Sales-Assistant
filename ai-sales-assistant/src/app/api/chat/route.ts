@@ -18,13 +18,14 @@ export async function POST(req: Request) {
 
     const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.5 });
   
-    let lastSearchResults: any[] = [];
+    const lastSearchResults: unknown[] = [];
   
     const searchProducts = createSearchProductsTool(lastSearchResults, "http://localhost:3000/api/search")
   
     const toolsByName = { searchProducts };
-  
-    const prior = history.map((m: any) =>
+
+    // Ensure type is not inline in future
+    const prior = history.map((m) =>
       m.sender === "User"
         ? new HumanMessage(m.message)
         : new AIMessage(m.message)
@@ -62,10 +63,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ reply, results: lastSearchResults});
     }
     
-    const toolMessages: any[] = [];
+    const toolMessages = [];
     for (const tc of aiMessage.tool_calls ?? []) {
-      const toolMsg = await toolsByName[tc.name].invoke(tc); 
-      toolMessages.push(toolMsg); 
+      const name = tc.name as keyof typeof toolsByName;
+      const toolMsg = await toolsByName[name].invoke(tc);
+      toolMessages.push(toolMsg);
     }
     
     const secondTurn = [

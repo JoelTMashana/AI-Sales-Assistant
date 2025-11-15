@@ -107,12 +107,12 @@ export default function Home() {
     await sleep(300);
   
     const welcome = {
-      message: "Hi, I’m your Shopping Assistant. I’ve loaded a few items to get us started. You can ask me things like *“show me blue jackets under £100”* or *“find me some winter clothes.”*",
-      sentTime: "just now",
-      sender: "Shopping Assistant",
+      message: "Welcome",
+      sentTime: new Date().toISOString(),
+      sender: "AI Assistant",
       direction: "incoming",
       position: "single",
-    };
+    } as const;
   
     setMessages((prev) => [...prev, welcome]);
   };
@@ -127,7 +127,7 @@ export default function Home() {
       sender: "User",
       direction: "outgoing",
       position: "single",
-    };
+    } as const;
 
     setMessages((prev) => [...prev, userMessage]);
     setQuery("");
@@ -160,7 +160,7 @@ export default function Home() {
           sender: "AI Assistant",
           direction: "incoming",
           position: "single",
-        };
+        } as const;
         
         setMessages((prev) => [...prev, aiMessage]);
 
@@ -201,7 +201,7 @@ const sendItemToBasket = async (productIn, quant) => {
         direction: "outgoing",
         position: "single",
         hidden: true
-      };
+      } as const;
 
       setMessages((prev) => [...prev, userMessage]);
       // Show typing indicator
@@ -217,7 +217,7 @@ const sendItemToBasket = async (productIn, quant) => {
         sender: "Shopping Assistant",
         direction: "incoming",
         position: "single",
-      };
+      } as const;
 
       setMessages((prev) => [...prev, aiMessage]);
     } catch (err) {

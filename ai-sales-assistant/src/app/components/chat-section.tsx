@@ -67,7 +67,14 @@ export const ChatSection = ({
                 i === messages.length - 1 &&
                 (m.sender === "Shopping Assistant" || m.sender === "AI Assistant");
                 return (
-                  <Message key={i} model={m}>
+                  <Message key={i} 
+                    model={{
+                      direction: m.sender === "User" ? "outgoing" : "incoming",
+                      position: "single",
+                      message: m.message,
+                      sender: m.sender,
+                    }}
+                  >
                     <Message.CustomContent>
                       <div
                         className={`markdown-compact text-gray-800 leading-snug ${

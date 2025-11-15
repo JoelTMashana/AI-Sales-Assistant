@@ -1,9 +1,10 @@
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 
-export const createSearchProductsTool = (lastSearchResults: any[], url) => {
-    console.log('createSearchProductsTool called');
-
+export const createSearchProductsTool = (
+  lastSearchResults: unknown[],
+  url: string
+) => {
     return tool(
         async ({ query }) => {
           // Better: call a shared function instead of HTTP - do that at some point
@@ -14,7 +15,6 @@ export const createSearchProductsTool = (lastSearchResults: any[], url) => {
           });
           const data = await res.json();
           
-          // Mutate reference instead of reassigning
           lastSearchResults.splice(0, lastSearchResults.length, ...(data.results || []));
 
           return JSON.stringify(data);
