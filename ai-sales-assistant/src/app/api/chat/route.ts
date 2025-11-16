@@ -11,6 +11,7 @@ import {
 } from "./prompts/prompts";
 import { createSearchProductsTool } from "./tools/searchProducts";
 
+
 let systemPrompt = basePrompt;
 
 export async function POST(req: Request) {
@@ -19,12 +20,11 @@ export async function POST(req: Request) {
     const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.5 });
   
     const lastSearchResults: unknown[] = [];
-  
-    const searchProducts = createSearchProductsTool(lastSearchResults, "/api/search")
-  
+
+    const searchProducts = createSearchProductsTool(lastSearchResults);
+
     const toolsByName = { searchProducts };
 
-    // Ensure type is not inline in future
     const prior = history.map((m) =>
       m.sender === "User"
         ? new HumanMessage(m.message)
