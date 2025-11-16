@@ -17,14 +17,6 @@ export const MainNavigation = () => {
         >
             <RefreshCcw className="w-5 h-5" />
         </button>
-        
-        {/* Close */}
-        <button
-            onClick={() => console.log("close pressed")}
-            className="text-gray-500 hover:text-black transition"
-        >
-            <X className="w-7 h-7" />
-        </button>
         </nav>
     )
 }    
