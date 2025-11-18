@@ -172,6 +172,9 @@ export default function Home() {
   }
 
 const sendItemToBasket = async (productIn, quant) => {
+
+    console.log('product: ', productIn);
+
     try { 
 
       const product = {
@@ -180,6 +183,8 @@ const sendItemToBasket = async (productIn, quant) => {
           title: productIn.title,
           description: productIn.description,
           price: productIn.price,
+          sku: productIn.sku,
+          image: productIn.image
         },
         quantity: quant,
       };
