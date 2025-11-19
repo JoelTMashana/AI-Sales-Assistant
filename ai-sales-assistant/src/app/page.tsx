@@ -69,6 +69,33 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [results]);
 
+  useEffect(() => {
+    const handler = (event: MessageEvent) => {
+      if (event.origin !== "https://eccom-template-demos-5lpg83fcm-joeltmashanas-projects.vercel.app") {
+        return;
+      }
+
+      const data = event.data;
+
+      if (!data || data.type !== "CART_UPDATED") return;
+
+      console.log('Data: ', data);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          message: `${data.product.title} added to your basket.`,
+          sentTime: "just now",
+          sender: "AI Assistant",
+          direction: "incoming",
+          position: "single",
+        },
+      ]);
+    };
+
+    window.addEventListener("message", handler);
+    return () => window.removeEventListener("message", handler);
+  }, []);
 
   const loadInitialProducts = async () => {
     const queries = ["t-shirts", "jackets", "jeans", "shoes", "mixed-garment-categories"];
@@ -185,6 +212,7 @@ const sendItemToBasket = async (productIn, quant) => {
       );
 
 
+      // ** Mock Add to cart where endpoint is called
       const product = {
         intent: "add_to_cart",
         product: {
@@ -227,15 +255,6 @@ const sendItemToBasket = async (productIn, quant) => {
       const delay = 800 + Math.random() * 1000;
       await sleep(delay);
 
-      const aiMessage = {
-        message: `"${productIn.title}" added to your basket. Want me to search for similar pieces?`,
-        sentTime: "a moment ago",
-        sender: "Shopping Assistant",
-        direction: "incoming",
-        position: "single",
-      } as const;
-
-      setMessages((prev) => [...prev, aiMessage]);
     } catch (err) {
       console.error("Error sending to basket:", err);
 
