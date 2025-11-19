@@ -10,7 +10,9 @@
     "option1_value": "Beige",
     "stock": 42,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MANF027-060.jpg?v=1752862405",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/vienna-suede-contrast-stitch-sneaker-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/vienna-suede-contrast-stitch-sneaker-beige",
+    "sku": "SKU-00001",
+    "id": 1
   },
   {
     "slug": "vienna-suede-contrast-stitch-sneaker-in-black",
@@ -23,7 +25,9 @@
     "option1_value": "Black",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MANF027-010NEW.jpg?v=1752862476",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/vienna-suede-contrast-stitch-sneaker-black"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/vienna-suede-contrast-stitch-sneaker-black",
+    "sku": "SKU-00002",
+    "id": 2
   },
   {
     "slug": "monaco-suede-and-nylon-runner-in-cream",
@@ -36,7 +40,9 @@
     "option1_value": "Cream",
     "stock": 47,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MANF031-021.jpg?v=1752862530",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/monaco-suede-and-nylon-runner-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/monaco-suede-and-nylon-runner-cream",
+    "sku": "SKU-00003",
+    "id": 3
   },
   {
     "slug": "monaco-suede-and-nylon-runner-in-black",
@@ -49,7 +55,9 @@
     "option1_value": "Black",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MANF031-010.jpg?v=1752862508",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/monaco-suede-and-nylon-runner-black"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/monaco-suede-and-nylon-runner-black",
+    "sku": "SKU-00004",
+    "id": 4
   },
   {
     "slug": "lille-leather-lace-up-shoes-in-brown",
@@ -62,7 +70,9 @@
     "option1_value": "Brown",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MANF033-11_MANF033-01_3.jpg?v=1752863734",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/lille-leather-lace-up-shoes-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/lille-leather-lace-up-shoes-brown",
+    "sku": "SKU-00005",
+    "id": 5
   },
   {
     "slug": "lille-leather-lace-up-shoe-in-black",
@@ -75,7 +85,9 @@
     "option1_value": "Black",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0000_3.jpg?v=1752863741",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/lille-leather-lace-up-shoe-black"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/lille-leather-lace-up-shoe-black",
+    "sku": "SKU-00006",
+    "id": 6
   },
   {
     "slug": "l-atelier-nubuck-lace-up-shoe-in-brown",
@@ -88,7 +100,9 @@
     "option1_value": "Brown",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/latelier-nubuck-derby-shoe-brown2.jpg?v=1719326237",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/latelier-nubuck-lace-up-shoe-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/latelier-nubuck-lace-up-shoe-brown",
+    "sku": "SKU-00007",
+    "id": 7
   },
   {
     "slug": "l-atelier-suede-lace-up-shoe-in-black",
@@ -101,7 +115,9 @@
     "option1_value": "Black",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/latelier-suede-derby-shoe-black2.jpg?v=1719326247",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/latelier-suede-lace-up-shoe-black"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/latelier-suede-lace-up-shoe-black",
+    "sku": "SKU-00008",
+    "id": 8
   },
   {
     "slug": "l-artiste-runner-in-white-beige",
@@ -114,7 +130,9 @@
     "option1_value": "WhiteBeige",
     "stock": 41,
     "image": "https://www.manieredevoir.com/cdn/shop/files/l-artiste-runner-white-beige1_603b24e9-652a-4914-a4e6-8d002c0a4d24.jpg?v=1715598472",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/l-artiste-runner-white-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/l-artiste-runner-white-beige",
+    "sku": "SKU-00009",
+    "id": 9
   },
   {
     "slug": "l-artiste-runner-in-black-white",
@@ -127,7 +145,9 @@
     "option1_value": "BlackWhite",
     "stock": 47,
     "image": "https://www.manieredevoir.com/cdn/shop/files/l-artiste-runner-black-white1_9f23cb71-c0d0-46b7-9bb4-3d1aa0ccbad3.jpg?v=1715598435",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/l-artiste-runner-black-white"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/l-artiste-runner-black-white",
+    "sku": "SKU-00010",
+    "id": 10
   },
   {
     "slug": "cannes-suede-sneaker-in-graphite",
@@ -140,7 +160,9 @@
     "option1_value": "Graphite",
     "stock": 44,
     "image": "https://www.manieredevoir.com/cdn/shop/files/SUEDETRAINERS04.12.24_49.jpg?v=1739295424",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/cannes-suede-sneaker-graphite"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/cannes-suede-sneaker-graphite",
+    "sku": "SKU-00011",
+    "id": 11
   },
   {
     "slug": "cannes-suede-sneaker-in-espresso",
@@ -153,7 +175,9 @@
     "option1_value": "Espresso",
     "stock": 1,
     "image": "https://www.manieredevoir.com/cdn/shop/files/SUEDETRAINERS04.12.24_63.jpg?v=1739295561",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/cannes-suede-sneaker-espresso"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/cannes-suede-sneaker-espresso",
+    "sku": "SKU-00012",
+    "id": 12
   },
   {
     "slug": "cannes-suede-sneaker-in-midnight",
@@ -166,7 +190,9 @@
     "option1_value": "Midnight",
     "stock": 22,
     "image": "https://www.manieredevoir.com/cdn/shop/files/SUEDETRAINERS04.12.24_53.jpg?v=1739295218",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/cannes-suede-sneaker-midnight"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/cannes-suede-sneaker-midnight",
+    "sku": "SKU-00013",
+    "id": 13
   },
   {
     "slug": "rennes-pebbled-leather-derby-shoe-in-black",
@@ -179,7 +205,9 @@
     "option1_value": "Black",
     "stock": 24,
     "image": "https://www.manieredevoir.com/cdn/shop/files/PebbeledLeatherShoe.jpg?v=1739295985",
-    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/rennes-pebbled-leather-derby-shoe-black"
+    "url": "https://www.manieredevoir.com/collections/mens-footwear/products/rennes-pebbled-leather-derby-shoe-black",
+    "sku": "SKU-00014",
+    "id": 14
   },
   {
     "slug": "nassim-velvet-jacket-with-contrast-piping-in-black",
@@ -192,7 +220,9 @@
     "option1_value": "Black",
     "stock": 30,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0033_MDV1.jpg?v=1758730281",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/nassim-velvet-jacket-with-contrast-piping-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/nassim-velvet-jacket-with-contrast-piping-black",
+    "sku": "SKU-00015",
+    "id": 15
   },
   {
     "slug": "rami-suede-knit-jacket-in-black",
@@ -205,7 +235,9 @@
     "option1_value": "Black",
     "stock": 39,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0079_MDV5_97a209a0-f6ac-4b72-a39b-3d564339f334.jpg?v=1758730676",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rami-suede-knit-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rami-suede-knit-jacket-black",
+    "sku": "SKU-00016",
+    "id": 16
   },
   {
     "slug": "ugo-satin-embroidered-jacket-in-black",
@@ -218,7 +250,9 @@
     "option1_value": "Black",
     "stock": 27,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0093_MDV1_894ae158-c65e-408b-8725-98ff57dd4ddf.jpg?v=1758730352",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/ugo-satin-embroidered-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/ugo-satin-embroidered-jacket-black",
+    "sku": "SKU-00017",
+    "id": 17
   },
   {
     "slug": "tony-twill-contrast-jacket-in-black",
@@ -231,7 +265,9 @@
     "option1_value": "Black",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0128_MDV3.jpg?v=1758584808",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tony-twill-contrast-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tony-twill-contrast-jacket-black",
+    "sku": "SKU-00018",
+    "id": 18
   },
   {
     "slug": "darel-speckled-knit-bomber-jacket-in-brown",
@@ -244,7 +280,9 @@
     "option1_value": "Brown",
     "stock": 14,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MENS__0026_AWLOOKBOOKMENS25__503.jpg?v=1758729708",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/darel-speckled-knit-bomber-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/darel-speckled-knit-bomber-jacket-brown",
+    "sku": "SKU-00019",
+    "id": 19
   },
   {
     "slug": "ryan-fur-hooded-jacket-in-brown",
@@ -257,7 +295,9 @@
     "option1_value": "Brown",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0147_MDV3.jpg?v=1758584837",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/ryan-fur-hooded-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/ryan-fur-hooded-jacket-brown",
+    "sku": "SKU-00020",
+    "id": 20
   },
   {
     "slug": "david-plush-cable-embossed-jacket-in-brown",
@@ -270,7 +310,9 @@
     "option1_value": "Brown",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MENS__0004_AWLOOKBOOKMENS25__2373.jpg?v=1758741561",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/david-plush-cable-embossed-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/david-plush-cable-embossed-jacket-brown",
+    "sku": "SKU-00021",
+    "id": 21
   },
   {
     "slug": "rami-suede-knit-jacket-in-brown",
@@ -283,7 +325,9 @@
     "option1_value": "Brown",
     "stock": 50,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV1_ff0b1134-4caa-4613-9f19-680f485633dc.jpg?v=1758919983",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rami-suede-knit-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rami-suede-knit-jacket-brown",
+    "sku": "SKU-00022",
+    "id": 22
   },
   {
     "slug": "mika-unisex-tailored-double-breasted-jacket-with-contrast-stitch-in-black",
@@ -296,7 +340,9 @@
     "option1_value": "Black",
     "stock": 25,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV5_39e77ffa-dea5-423c-9f5f-27a93bc70ab2.jpg?v=1759408622",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/mika-unisex-tailored-double-breasted-jacket-with-contrast-stitch-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/mika-unisex-tailored-double-breasted-jacket-with-contrast-stitch-black",
+    "sku": "SKU-00023",
+    "id": 23
   },
   {
     "slug": "manu-velvet-puffer-gilet-in-black",
@@ -309,7 +355,9 @@
     "option1_value": "Black",
     "stock": 14,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0026_MDV3.jpg?v=1758730315",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/manu-velvet-puffer-gilet-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/manu-velvet-puffer-gilet-black",
+    "sku": "SKU-00024",
+    "id": 24
   },
   {
     "slug": "alain-tailored-cardigan-with-contrast-placket-in-black",
@@ -322,7 +370,9 @@
     "option1_value": "Black",
     "stock": 28,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0090_MDV3.jpg?v=1758584208",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/alain-tailored-cardigan-with-contrast-placket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/alain-tailored-cardigan-with-contrast-placket-black",
+    "sku": "SKU-00025",
+    "id": 25
   },
   {
     "slug": "robin-textured-kimono-wrap-jacket-in-black",
@@ -335,7 +385,9 @@
     "option1_value": "Black",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0041_MDV3_39b64f7f-9a2e-4342-b210-a1fa1d704f4c.jpg?v=1758584388",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/robin-textured-kimono-wrap-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/robin-textured-kimono-wrap-jacket-black",
+    "sku": "SKU-00026",
+    "id": 26
   },
   {
     "slug": "michel-suede-jacket-with-revere-collar-in-olive",
@@ -348,7 +400,9 @@
     "option1_value": "Olive",
     "stock": 11,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0050_MDV4_c1356753-9fc7-4ef8-ae9c-d9a7365ab1fa.jpg?v=1758729764",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/michel-suede-jacket-with-revere-collar-olive"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/michel-suede-jacket-with-revere-collar-olive",
+    "sku": "SKU-00027",
+    "id": 27
   },
   {
     "slug": "nino-clasp-detail-contrast-stitch-gabardine-jacket-in-olive",
@@ -361,7 +415,9 @@
     "option1_value": "Olive",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV1_603f4827-91c2-4e57-921e-1a0b8ec86054.jpg?v=1758919467",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/nino-clasp-detail-contrast-stitch-gabardine-jacket-olive"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/nino-clasp-detail-contrast-stitch-gabardine-jacket-olive",
+    "sku": "SKU-00028",
+    "id": 28
   },
   {
     "slug": "ars-ne-suede-bomber-jacket-in-olive",
@@ -374,7 +430,9 @@
     "option1_value": "Olive",
     "stock": 23,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_d4d69e6e-7ca2-4059-9d1d-ed70bb2e3bca.jpg?v=1758920102",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/arsene-suede-bomber-jacket-olive"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/arsene-suede-bomber-jacket-olive",
+    "sku": "SKU-00029",
+    "id": 29
   },
   {
     "slug": "aurel-wool-jacket-with-revere-collar-in-grey",
@@ -387,7 +445,9 @@
     "option1_value": "Grey",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MENS__0007_AWLOOKBOOKMENS25__2318.jpg?v=1758729671",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/aurel-wool-jacket-with-revere-collar-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/aurel-wool-jacket-with-revere-collar-grey",
+    "sku": "SKU-00030",
+    "id": 30
   },
   {
     "slug": "ars-ne-suede-bomber-jacket-in-fawn",
@@ -400,7 +460,9 @@
     "option1_value": "Fawn",
     "stock": 35,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_1f4fae7a-2858-455b-944b-d8c47e66f6c4.jpg?v=1758920038",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/arsene-suede-bomber-jacket-fawn"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/arsene-suede-bomber-jacket-fawn",
+    "sku": "SKU-00031",
+    "id": 31
   },
   {
     "slug": "michel-suede-jacket-with-revere-collar-in-taupe",
@@ -413,7 +475,9 @@
     "option1_value": "Taupe",
     "stock": 36,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0046_MDV3.jpg?v=1758584542",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/michel-suede-jacket-with-revere-collar-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/michel-suede-jacket-with-revere-collar-taupe",
+    "sku": "SKU-00032",
+    "id": 32
   },
   {
     "slug": "ariel-unisex-plush-collar-speckled-knit-jacket-in-brown",
@@ -426,7 +490,9 @@
     "option1_value": "Brown",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0128_MDV4_c6ea18b2-f296-4204-b372-e9b15a90036c.jpg?v=1758731509",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/ariel-unisex-plush-collar-speckled-knit-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/ariel-unisex-plush-collar-speckled-knit-jacket-brown",
+    "sku": "SKU-00033",
+    "id": 33
   },
   {
     "slug": "vince-suede-contrast-stitch-jacket-in-brown",
@@ -439,7 +505,9 @@
     "option1_value": "Brown",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0061_MDV3_ec06dc78-6c94-4d0c-bb6b-e58f84058939.jpg?v=1758584801",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vince-suede-contrast-stitch-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vince-suede-contrast-stitch-jacket-brown",
+    "sku": "SKU-00034",
+    "id": 34
   },
   {
     "slug": "loris-kimono-minimal-wool-jacket-in-beige",
@@ -452,7 +520,9 @@
     "option1_value": "Beige",
     "stock": 45,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0015_MDV3.jpg?v=1758584228",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/loris-kimono-minimal-wool-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/loris-kimono-minimal-wool-jacket-beige",
+    "sku": "SKU-00035",
+    "id": 35
   },
   {
     "slug": "damien-boucle-jacket-with-back-pleat-in-beige",
@@ -465,7 +535,9 @@
     "option1_value": "Beige",
     "stock": 30,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0167_MDV3.jpg?v=1749209009",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/boucle-jacket-with-back-pleat-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/boucle-jacket-with-back-pleat-beige",
+    "sku": "SKU-00036",
+    "id": 36
   },
   {
     "slug": "alex-whipstitch-twill-boxy-jacket-in-cream",
@@ -478,7 +550,9 @@
     "option1_value": "Cream",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0002_MDV4_jpg_b6ff8d3b-b809-4578-bd74-10ba3f1ff842.jpg?v=1749435413",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/alex-whipstitch-twill-boxy-jacket-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/alex-whipstitch-twill-boxy-jacket-cream",
+    "sku": "SKU-00037",
+    "id": 37
   },
   {
     "slug": "ren-colour-block-zip-through-cardigan-in-cream-beige",
@@ -491,7 +565,9 @@
     "option1_value": "CreamBeige",
     "stock": 18,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0133_MDV3_47b0a51d-085a-4b97-9c02-c3819f7f154c.jpg?v=1758584493",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rene-colour-block-zip-through-cardigan-cream-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rene-colour-block-zip-through-cardigan-cream-beige",
+    "sku": "SKU-00038",
+    "id": 38
   },
   {
     "slug": "michel-suede-jacket-with-revere-collar-in-black",
@@ -504,7 +580,9 @@
     "option1_value": "Black",
     "stock": 27,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0058_MDV1_6c2fbf23-b8d6-413a-b646-d03edf9e30c3.jpg?v=1758730215",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/michel-suede-jacket-with-revere-collar-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/michel-suede-jacket-with-revere-collar-black",
+    "sku": "SKU-00039",
+    "id": 39
   },
   {
     "slug": "savin-pinstripe-bomber-jacket-in-navy",
@@ -517,7 +595,9 @@
     "option1_value": "Navy",
     "stock": 39,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MENSECOM20.06.25_858fff.jpg?v=1758730412",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/savin-pinstripe-bomber-jacket-navy"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/savin-pinstripe-bomber-jacket-navy",
+    "sku": "SKU-00040",
+    "id": 40
   },
   {
     "slug": "suede-bomber-jacket-black",
@@ -530,7 +610,9 @@
     "option1_value": "Black",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/suede-bomber-jacket-black-23.jpg?v=1728476312",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-bomber-jacket-black-2"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-bomber-jacket-black-2",
+    "sku": "SKU-00041",
+    "id": 41
   },
   {
     "slug": "denis-tailored-varsity-jacket-in-black",
@@ -543,7 +625,9 @@
     "option1_value": "Black",
     "stock": 35,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0011_MDV3_jpg.jpg?v=1747855032",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-varsity-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-varsity-jacket-black",
+    "sku": "SKU-00042",
+    "id": 42
   },
   {
     "slug": "oscar-mona-lisa-wool-blend-varsity-jacket-in-grey",
@@ -556,7 +640,9 @@
     "option1_value": "Grey",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Wool-Blend-Mona-Lisa-Varsity-Jacket-Grey8.jpg?v=1714560590",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/patch-varsity-jacket-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/patch-varsity-jacket-grey",
+    "sku": "SKU-00043",
+    "id": 43
   },
   {
     "slug": "roger-tailored-harrington-jacket-in-grey",
@@ -569,7 +655,9 @@
     "option1_value": "Grey",
     "stock": 23,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Tailored-Trucker-Jacket-Grey6.jpg?v=1749208796",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-harrington-jacket-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-harrington-jacket-grey",
+    "sku": "SKU-00044",
+    "id": 44
   },
   {
     "slug": "denis-tailored-varsity-jacket-in-grey",
@@ -582,7 +670,9 @@
     "option1_value": "Grey",
     "stock": 4,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0007_MDV3_jpg_cd0d88f7-b16a-4f7d-ab8e-8ac4efcb230c.jpg?v=1747854147",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/denis-tailored-varsity-jacket-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/denis-tailored-varsity-jacket-grey",
+    "sku": "SKU-00045",
+    "id": 45
   },
   {
     "slug": "eli-harrington-jacket-in-grey",
@@ -595,7 +685,9 @@
     "option1_value": "Grey",
     "stock": 11,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_d0bbafc5-7a86-47c0-a73b-9d4a085c4318.jpg?v=1743439517",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/harrington-jacket-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/harrington-jacket-grey",
+    "sku": "SKU-00046",
+    "id": 46
   },
   {
     "slug": "maxime-suede-zip-jacket-with-contrast-stitch-in-beige",
@@ -608,7 +700,9 @@
     "option1_value": "Beige",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0020_MDV4_jpg.jpg?v=1752808995",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/maxime-suede-zip-jacket-with-contrast-stitch-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/maxime-suede-zip-jacket-with-contrast-stitch-beige",
+    "sku": "SKU-00047",
+    "id": 47
   },
   {
     "slug": "roger-tailored-harrington-jacket-in-beige",
@@ -621,7 +715,9 @@
     "option1_value": "Beige",
     "stock": 39,
     "image": "https://www.manieredevoir.com/cdn/shop/files/tailored-trucker-jacket-beige12.jpg?v=1743443871",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-harrington-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-harrington-jacket-beige",
+    "sku": "SKU-00048",
+    "id": 48
   },
   {
     "slug": "robin-textured-kimono-wrap-jacket-in-beige",
@@ -634,7 +730,9 @@
     "option1_value": "Beige",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_051b51fd-5f58-48c2-8264-319c7bf5e4dd.jpg?v=1749209049",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/textured-kimono-wrap-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/textured-kimono-wrap-jacket-beige",
+    "sku": "SKU-00049",
+    "id": 49
   },
   {
     "slug": "clovis-tailored-cardigan-with-contrast-placket-in-beige",
@@ -647,7 +745,9 @@
     "option1_value": "Beige",
     "stock": 22,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April__0158_MDV3.jpg?v=1745359357",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-cardigan-with-contrast-placket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-cardigan-with-contrast-placket-beige",
+    "sku": "SKU-00050",
+    "id": 50
   },
   {
     "slug": "damien-boucle-jacket-with-back-pleat-in-blue",
@@ -660,7 +760,9 @@
     "option1_value": "Blue",
     "stock": 25,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0174_MDV3.jpg?v=1749209053",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/boucle-jacket-with-back-pleat-blue"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/boucle-jacket-with-back-pleat-blue",
+    "sku": "SKU-00051",
+    "id": 51
   },
   {
     "slug": "clovis-tailored-cardigan-with-contrast-placket-in-navy-white",
@@ -673,7 +775,9 @@
     "option1_value": "NavyWhite",
     "stock": 41,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0029_MDV3_jpg.jpg?v=1751054026",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/clovis-tailored-cardigan-with-contrast-placket-navy-white"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/clovis-tailored-cardigan-with-contrast-placket-navy-white",
+    "sku": "SKU-00052",
+    "id": 52
   },
   {
     "slug": "sami-tailored-bomber-jacket-in-navy",
@@ -686,7 +790,9 @@
     "option1_value": "Navy",
     "stock": 34,
     "image": "https://www.manieredevoir.com/cdn/shop/files/1_jpg.jpg?v=1752767243",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/sami-tailored-bomber-jacket-navy"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/sami-tailored-bomber-jacket-navy",
+    "sku": "SKU-00053",
+    "id": 53
   },
   {
     "slug": "damien-denim-jacket-with-back-pleat-in-indigo",
@@ -699,7 +805,9 @@
     "option1_value": "Indigo",
     "stock": 32,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0182_MDV3_4c77879a-d483-4a9a-a51e-439e94fb0f81.jpg?v=1745423515",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/denim-jacket-with-back-pleat-indigo"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/denim-jacket-with-back-pleat-indigo",
+    "sku": "SKU-00054",
+    "id": 54
   },
   {
     "slug": "grained-leather-jacket-black",
@@ -712,7 +820,9 @@
     "option1_value": "Black",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/grained-leather-jacket-black3.jpg?v=1743441623",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/grained-leather-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/grained-leather-jacket-black",
+    "sku": "SKU-00055",
+    "id": 55
   },
   {
     "slug": "sami-tailored-bomber-jacket-in-black",
@@ -725,7 +835,9 @@
     "option1_value": "Black",
     "stock": 29,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0038_MDV3_jpg.jpg?v=1751054049",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/sami-tailored-bomber-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/sami-tailored-bomber-jacket-black",
+    "sku": "SKU-00056",
+    "id": 56
   },
   {
     "slug": "oscar-mona-lisa-wool-blend-varsity-jacket-in-black",
@@ -738,7 +850,9 @@
     "option1_value": "Black",
     "stock": 3,
     "image": "https://www.manieredevoir.com/cdn/shop/files/mona-lisa-wool-blend-varsity-jacket-black4.jpg?v=1728473481",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/mona-lisa-wool-blend-varsity-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/mona-lisa-wool-blend-varsity-jacket-black",
+    "sku": "SKU-00057",
+    "id": 57
   },
   {
     "slug": "alex-whipstitch-twill-boxy-jacket-in-black",
@@ -751,7 +865,9 @@
     "option1_value": "Black",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/whipstitch-twill-boxy-jacket-black3.jpg?v=1743441397",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/whipstitch-twill-boxy-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/whipstitch-twill-boxy-jacket-black",
+    "sku": "SKU-00058",
+    "id": 58
   },
   {
     "slug": "le-galerie-wool-blend-varsity-jacket-in-beige",
@@ -764,7 +880,9 @@
     "option1_value": "Beige",
     "stock": 30,
     "image": "https://www.manieredevoir.com/cdn/shop/files/09.jpg?v=1742393749",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/le-galerie-wool-blend-varsity-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/le-galerie-wool-blend-varsity-jacket-beige",
+    "sku": "SKU-00059",
+    "id": 59
   },
   {
     "slug": "michel-suede-jacket-with-revere-collar-in-sage",
@@ -777,7 +895,9 @@
     "option1_value": "Sage",
     "stock": 4,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_aab9347d-31f2-4268-a447-8c0271145754.jpg?v=1741196440",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-jacket-with-revere-collar-sage"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-jacket-with-revere-collar-sage",
+    "sku": "SKU-00060",
+    "id": 60
   },
   {
     "slug": "le-galerie-varsity-jacket-in-sage",
@@ -790,7 +910,9 @@
     "option1_value": "Sage",
     "stock": 41,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0099_MDV3_jpg.jpg?v=1751053472",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/le-galerie-varsity-jacket-sage"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/le-galerie-varsity-jacket-sage",
+    "sku": "SKU-00061",
+    "id": 61
   },
   {
     "slug": "michel-suede-jacket-with-revere-collar-in-fawn",
@@ -803,7 +925,9 @@
     "option1_value": "Fawn",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_ca51692c-ff81-49bb-842f-b709af92a2dd.jpg?v=1741184684",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-jacket-with-revere-collar-fawn"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-jacket-with-revere-collar-fawn",
+    "sku": "SKU-00062",
+    "id": 62
   },
   {
     "slug": "savin-tailored-bomber-jacket-in-beige",
@@ -816,7 +940,9 @@
     "option1_value": "Beige",
     "stock": 43,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_a3314807-738d-4294-a17e-2df0b45b2674.jpg?v=1741196584",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-bomber-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tailored-bomber-jacket-beige",
+    "sku": "SKU-00063",
+    "id": 63
   },
   {
     "slug": "andr-contrast-wool-blend-varsity-jacket-in-beige",
@@ -829,7 +955,9 @@
     "option1_value": "Beige",
     "stock": 36,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_75d63c57-ab4c-429c-b058-288e5864e377.jpg?v=1747839186",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/andre-contrast-wool-blend-varsity-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/andre-contrast-wool-blend-varsity-jacket-beige",
+    "sku": "SKU-00064",
+    "id": 64
   },
   {
     "slug": "savin-pinstripe-bomber-jacket-in-taupe",
@@ -842,7 +970,9 @@
     "option1_value": "Taupe",
     "stock": 14,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April__0112_MDV3.jpg?v=1749208922",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/pinstripe-bomber-jacket-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/pinstripe-bomber-jacket-taupe",
+    "sku": "SKU-00065",
+    "id": 65
   },
   {
     "slug": "melvin-textured-jacket-in-taupe",
@@ -855,7 +985,9 @@
     "option1_value": "Taupe",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0026_MDV4_jpg_88627501-c5a0-4dc1-9090-0c8f0d4b56cd.jpg?v=1752809051",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/melvin-textured-jacket-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/melvin-textured-jacket-taupe",
+    "sku": "SKU-00066",
+    "id": 66
   },
   {
     "slug": "suede-bomber-jacket-brown",
@@ -868,7 +1000,9 @@
     "option1_value": "Brown",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/suede-bomber-jacket-brown3.jpg?v=1743441453",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-bomber-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-bomber-jacket-brown",
+    "sku": "SKU-00067",
+    "id": 67
   },
   {
     "slug": "robin-textured-kimono-wrap-jacket-in-brown",
@@ -881,7 +1015,9 @@
     "option1_value": "Brown",
     "stock": 23,
     "image": "https://www.manieredevoir.com/cdn/shop/files/textured-kimono-wrap-jacket-brown3.jpg?v=1725439224",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/textured-kimono-wrap-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/textured-kimono-wrap-jacket-brown",
+    "sku": "SKU-00068",
+    "id": 68
   },
   {
     "slug": "laurent-vintage-leather-jacket-in-brown",
@@ -894,7 +1030,9 @@
     "option1_value": "Brown",
     "stock": 30,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vintage-leather-jacket-brown3.jpg?v=1731070851",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vintage-leather-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vintage-leather-jacket-brown",
+    "sku": "SKU-00069",
+    "id": 69
   },
   {
     "slug": "guy-contrast-leather-bomber-jacket-in-cream-brown",
@@ -907,7 +1045,9 @@
     "option1_value": "CreamBrown",
     "stock": 15,
     "image": "https://www.manieredevoir.com/cdn/shop/files/08_e4314eb6-b057-463d-939e-6531ff121ac3.jpg?v=1742393780",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/contrast-leather-bomber-jacket-cream-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/contrast-leather-bomber-jacket-cream-brown",
+    "sku": "SKU-00070",
+    "id": 70
   },
   {
     "slug": "velvet-contrast-stitch-trucker-jacket-black",
@@ -920,7 +1060,9 @@
     "option1_value": "Black",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/kimono-wool-blend-whisp-jacket-taupe4_94c58f1e-e95c-46e3-94e5-206d5440e0d9.jpg?v=1743441120",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-contrast-stitch-trucker-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-contrast-stitch-trucker-jacket-black",
+    "sku": "SKU-00071",
+    "id": 71
   },
   {
     "slug": "leather-contrast-stitch-jacket-black",
@@ -933,7 +1075,9 @@
     "option1_value": "Black",
     "stock": 16,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vegan-leather-contrast-stitch-jacket-black-13.jpg?v=1743443205",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vegan-leather-contrast-stitch-jacket-black-1"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vegan-leather-contrast-stitch-jacket-black-1",
+    "sku": "SKU-00072",
+    "id": 72
   },
   {
     "slug": "velvet-trucker-jacket-black",
@@ -946,7 +1090,9 @@
     "option1_value": "Black",
     "stock": 3,
     "image": "https://www.manieredevoir.com/cdn/shop/files/velvet-trucker-jacket-black4.jpg?v=1743442670",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-trucker-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-trucker-jacket-black",
+    "sku": "SKU-00073",
+    "id": 73
   },
   {
     "slug": "bernard-leather-minimal-boxy-jacket-in-black",
@@ -959,7 +1105,9 @@
     "option1_value": "Black",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Vegan-Leather-Minimal-Boxy-Jacket-Black5.jpg?v=1714560277",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vegan-leather-minimal-boxy-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vegan-leather-minimal-boxy-jacket-black",
+    "sku": "SKU-00074",
+    "id": 74
   },
   {
     "slug": "cropped-suede-hoodie-brown",
@@ -972,7 +1120,9 @@
     "option1_value": "Brown",
     "stock": 23,
     "image": "https://www.manieredevoir.com/cdn/shop/files/cropped-suede-hoodie-brown3.jpg?v=1743440944",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/cropped-suede-hoodie-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/cropped-suede-hoodie-brown",
+    "sku": "SKU-00075",
+    "id": 75
   },
   {
     "slug": "corduroy-trucker-jacket-brown",
@@ -985,7 +1135,9 @@
     "option1_value": "Brown",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/corduory-trucker-jacket-brown3.jpg?v=1731071105",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/corduroy-trucker-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/corduroy-trucker-jacket-brown",
+    "sku": "SKU-00076",
+    "id": 76
   },
   {
     "slug": "tweed-leather-varsity-jacket-cream-brown",
@@ -998,7 +1150,9 @@
     "option1_value": "CreamBrown",
     "stock": 50,
     "image": "https://www.manieredevoir.com/cdn/shop/files/tweed-leather-varsity-jacket-cream-brown-13.jpg?v=1743439682",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tweed-leather-varsity-jacket-cream-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/tweed-leather-varsity-jacket-cream-brown",
+    "sku": "SKU-00077",
+    "id": 77
   },
   {
     "slug": "leather-bomber-jacket-black",
@@ -1011,7 +1165,9 @@
     "option1_value": "Black",
     "stock": 36,
     "image": "https://www.manieredevoir.com/cdn/shop/files/leather-bomber-jacket-black3.jpg?v=1743439660",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/leather-bomber-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/leather-bomber-jacket-black",
+    "sku": "SKU-00078",
+    "id": 78
   },
   {
     "slug": "olivier-leather-raglan-varsity-jacket-in-black",
@@ -1024,7 +1180,9 @@
     "option1_value": "Black",
     "stock": 49,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vegan-leather-raglan-varsity-jacket-black3.jpg?v=1743441445",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/leather-raglan-varsity-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/leather-raglan-varsity-jacket-black",
+    "sku": "SKU-00079",
+    "id": 79
   },
   {
     "slug": "pebbled-leather-cardigan-black",
@@ -1037,7 +1195,9 @@
     "option1_value": "Black",
     "stock": 8,
     "image": "https://www.manieredevoir.com/cdn/shop/files/pebbled-leather-cardigan-black3.jpg?v=1743441429",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/pebbled-leather-cardigan-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/pebbled-leather-cardigan-black",
+    "sku": "SKU-00080",
+    "id": 80
   },
   {
     "slug": "nino-clasp-detail-contrast-stitch-gabardine-jacket-in-black",
@@ -1050,7 +1210,9 @@
     "option1_value": "Black",
     "stock": 34,
     "image": "https://www.manieredevoir.com/cdn/shop/files/clasp-detail-contrast-stitch-gabardine-jacket-black3.jpg?v=1743441274",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/clasp-detail-contrast-stitch-gabardine-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/clasp-detail-contrast-stitch-gabardine-jacket-black",
+    "sku": "SKU-00081",
+    "id": 81
   },
   {
     "slug": "damien-boucle-jacket-with-back-pleat-in-brown",
@@ -1063,7 +1225,9 @@
     "option1_value": "Brown",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0082_MDV3_jpg_b268b3b3-15af-4dde-877a-858ee48dc43e.jpg?v=1752768789",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/damien-boucle-jacket-with-back-pleat-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/damien-boucle-jacket-with-back-pleat-brown",
+    "sku": "SKU-00082",
+    "id": 82
   },
   {
     "slug": "houndstooth-wool-blend-jacket-brown",
@@ -1076,7 +1240,9 @@
     "option1_value": "Brown",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/houndstooth-wool-blend-jacket-brown2.jpg?v=1743441544",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/houndstooth-wool-blend-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/houndstooth-wool-blend-jacket-brown",
+    "sku": "SKU-00083",
+    "id": 83
   },
   {
     "slug": "leather-bomber-jacket-brown",
@@ -1089,7 +1255,9 @@
     "option1_value": "Brown",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/leather-bomber-jacket-brown3.jpg?v=1743439654",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/leather-bomber-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/leather-bomber-jacket-brown",
+    "sku": "SKU-00084",
+    "id": 84
   },
   {
     "slug": "limited-edition-fur-jacket-brown",
@@ -1102,7 +1270,9 @@
     "option1_value": "Brown",
     "stock": 32,
     "image": "https://www.manieredevoir.com/cdn/shop/files/limited-edition-fur-jacket-brown4.jpg?v=1743442166",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/limited-edition-fur-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/limited-edition-fur-jacket-brown",
+    "sku": "SKU-00085",
+    "id": 85
   },
   {
     "slug": "suede-padded-jacket-black",
@@ -1115,7 +1285,9 @@
     "option1_value": "Black",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vegan-suede-heat-seal-jacket-black3.jpg?v=1743442157",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-padded-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-padded-jacket-black",
+    "sku": "SKU-00086",
+    "id": 86
   },
   {
     "slug": "colin-collarless-double-breasted-minimal-blazer-in-black",
@@ -1128,7 +1300,9 @@
     "option1_value": "Black",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_0e2712ef-38f8-4022-9412-4f0bc3dd84a9.jpg?v=1743439108",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/collarless-double-breasted-minimal-blazer-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/collarless-double-breasted-minimal-blazer-black",
+    "sku": "SKU-00087",
+    "id": 87
   },
   {
     "slug": "corduroy-trucker-jacket-navy",
@@ -1141,7 +1315,9 @@
     "option1_value": "Navy",
     "stock": 1,
     "image": "https://www.manieredevoir.com/cdn/shop/files/corduory-trucker-jacket-navy3.jpg?v=1743441459",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/corduroy-trucker-jacket-navy"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/corduroy-trucker-jacket-navy",
+    "sku": "SKU-00088",
+    "id": 88
   },
   {
     "slug": "suede-padded-jacket-brown",
@@ -1154,7 +1330,9 @@
     "option1_value": "Brown",
     "stock": 43,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vegan-suede-heat-seal-jacket-brown3.jpg?v=1743442159",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-padded-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/suede-padded-jacket-brown",
+    "sku": "SKU-00089",
+    "id": 89
   },
   {
     "slug": "sami-tailored-bomber-jacket-in-brown",
@@ -1167,7 +1345,9 @@
     "option1_value": "Brown",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0034_MDV3_jpg.jpg?v=1751054054",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/sami-tailored-bomber-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/sami-tailored-bomber-jacket-brown",
+    "sku": "SKU-00090",
+    "id": 90
   },
   {
     "slug": "leather-contrast-stitch-jacket-brown",
@@ -1180,7 +1360,9 @@
     "option1_value": "Brown",
     "stock": 44,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vegan-leather-contrast-stitch-jacket-brown3.jpg?v=1743443179",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vegan-leather-contrast-stitch-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/vegan-leather-contrast-stitch-jacket-brown",
+    "sku": "SKU-00091",
+    "id": 91
   },
   {
     "slug": "velvet-satin-varsity-jacket-brown",
@@ -1193,7 +1375,9 @@
     "option1_value": "Brown",
     "stock": 20,
     "image": "https://www.manieredevoir.com/cdn/shop/files/velvet-satin-varsity-jacket-brown3.jpg?v=1743441502",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-satin-varsity-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-satin-varsity-jacket-brown",
+    "sku": "SKU-00092",
+    "id": 92
   },
   {
     "slug": "ren-colour-block-zip-through-cardigan-in-black-brown",
@@ -1206,7 +1390,9 @@
     "option1_value": "BlackBrown",
     "stock": 49,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0136_MDV5_4923c69b-2f16-4a9d-b473-a7aee96da4c3.jpg?v=1758729959",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rene-colour-block-zip-through-cardigan-black-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/rene-colour-block-zip-through-cardigan-black-brown",
+    "sku": "SKU-00093",
+    "id": 93
   },
   {
     "slug": "velvet-trucker-jacket-brown",
@@ -1219,7 +1405,9 @@
     "option1_value": "Brown",
     "stock": 1,
     "image": "https://www.manieredevoir.com/cdn/shop/files/velvet-trucker-jacket-brown4.jpg?v=1743442783",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-trucker-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-trucker-jacket-brown",
+    "sku": "SKU-00094",
+    "id": 94
   },
   {
     "slug": "arman-leather-bomber-jacket-in-wine-red",
@@ -1232,7 +1420,9 @@
     "option1_value": "Red",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0120_MDV1.jpg?v=1758730233",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/arman-leather-bomber-jacket-wine-red"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/arman-leather-bomber-jacket-wine-red",
+    "sku": "SKU-00095",
+    "id": 95
   },
   {
     "slug": "velvet-satin-varsity-jacket-wine-red",
@@ -1245,7 +1435,9 @@
     "option1_value": "Red",
     "stock": 17,
     "image": "https://www.manieredevoir.com/cdn/shop/files/velvet-satin-varsity-jacket-wine-red3.jpg?v=1731071685",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-satin-varsity-jacket-wine-red"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/velvet-satin-varsity-jacket-wine-red",
+    "sku": "SKU-00096",
+    "id": 96
   },
   {
     "slug": "darel-speckled-knit-bomber-jacket-in-navy",
@@ -1258,7 +1450,9 @@
     "option1_value": "Navy",
     "stock": 25,
     "image": "https://www.manieredevoir.com/cdn/shop/files/speckled-knit-zip-up-bomber-jacket-navy3.jpg?v=1743440935",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/darel-speckled-knit-bomber-jacket-navy"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/darel-speckled-knit-bomber-jacket-navy",
+    "sku": "SKU-00097",
+    "id": 97
   },
   {
     "slug": "brushed-checked-jacket-navy",
@@ -1271,7 +1465,9 @@
     "option1_value": "Navy",
     "stock": 3,
     "image": "https://www.manieredevoir.com/cdn/shop/files/brushed-checked-jacket-navy3.jpg?v=1728473436",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/brushed-checked-jacket-navy"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/brushed-checked-jacket-navy",
+    "sku": "SKU-00098",
+    "id": 98
   },
   {
     "slug": "damien-denim-jacket-with-back-pleat-in-cream",
@@ -1284,7 +1480,9 @@
     "option1_value": "Cream",
     "stock": 32,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0187_MDV3-Leftcreaseisnolongervisible.jpg?v=1749208943",
-    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/denim-jacket-with-back-pleat-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-jackets/products/denim-jacket-with-back-pleat-cream",
+    "sku": "SKU-00099",
+    "id": 99
   },
   {
     "slug": "lazare-wide-leg-twill-jeans-in-black",
@@ -1297,7 +1495,9 @@
     "option1_value": "Black",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV1_f188525e-9425-4b66-83d5-8ec1cfc8c328.jpg?v=1758919838",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/lazare-wide-leg-twill-jeans-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/lazare-wide-leg-twill-jeans-black",
+    "sku": "SKU-00100",
+    "id": 100
   },
   {
     "slug": "arnault-pleated-jeans-in-washed-black",
@@ -1310,7 +1510,9 @@
     "option1_value": "Black",
     "stock": 32,
     "image": "https://www.manieredevoir.com/cdn/shop/files/PleatedJeans-WashedBlack1.jpg?v=1752010587",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-pleated-jeans-washed-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-pleated-jeans-washed-black",
+    "sku": "SKU-00101",
+    "id": 101
   },
   {
     "slug": "relaxed-fit-jean-washed-black",
@@ -1323,7 +1525,9 @@
     "option1_value": "Black",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/relaxed-fit-jean-washed-black1.jpg?v=1714550789",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/relaxed-fit-jean-washed-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/relaxed-fit-jean-washed-black",
+    "sku": "SKU-00102",
+    "id": 102
   },
   {
     "slug": "regular-fit-jeans-black",
@@ -1336,7 +1540,9 @@
     "option1_value": "Black",
     "stock": 49,
     "image": "https://www.manieredevoir.com/cdn/shop/files/tapered-fit-jeans-black4.jpg?v=1752010616",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-black"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-black",
+    "sku": "SKU-00103",
+    "id": 103
   },
   {
     "slug": "adam-wide-leg-belted-jeans-in-blue-wash",
@@ -1349,7 +1555,9 @@
     "option1_value": "Wash",
     "stock": 1,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April__0046_MDV1.jpg?v=1758729934",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/wide-leg-belted-jeans-blue-wash"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/wide-leg-belted-jeans-blue-wash",
+    "sku": "SKU-00104",
+    "id": 104
   },
   {
     "slug": "regular-fit-jeans-mid-blue",
@@ -1362,7 +1570,9 @@
     "option1_value": "Blue",
     "stock": 48,
     "image": "https://www.manieredevoir.com/cdn/shop/files/tapered-fit-jeans-mid-blue4.jpg?v=1752010529",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-mid-blue"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-mid-blue",
+    "sku": "SKU-00105",
+    "id": 105
   },
   {
     "slug": "regular-fit-jeans-indigo",
@@ -1375,7 +1585,9 @@
     "option1_value": "Indigo",
     "stock": 20,
     "image": "https://www.manieredevoir.com/cdn/shop/files/tapered-fit-jeans-indigo4.jpg?v=1752010544",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-indigo"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-indigo",
+    "sku": "SKU-00106",
+    "id": 106
   },
   {
     "slug": "arnault-pleated-denim-jeans-in-indigo",
@@ -1388,7 +1600,9 @@
     "option1_value": "Indigo",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0158_MDV1.jpg?v=1745423534",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-pleated-denim-jeans-indigo"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-pleated-denim-jeans-indigo",
+    "sku": "SKU-00107",
+    "id": 107
   },
   {
     "slug": "arnault-boucle-pleated-jeans-in-brown",
@@ -1401,7 +1615,9 @@
     "option1_value": "Brown",
     "stock": 42,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0091_MDV5_jpg_b27a2f1b-8480-46da-bfd7-d71480b61141.jpg?v=1752768806",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-boucle-pleated-jeans-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-boucle-pleated-jeans-brown",
+    "sku": "SKU-00108",
+    "id": 108
   },
   {
     "slug": "regular-fit-jeans-washed-grey",
@@ -1414,7 +1630,9 @@
     "option1_value": "Grey",
     "stock": 47,
     "image": "https://www.manieredevoir.com/cdn/shop/files/tapered-fit-jeans-washed-grey4.jpg?v=1752010557",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-washed-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/regular-fit-jeans-washed-grey",
+    "sku": "SKU-00109",
+    "id": 109
   },
   {
     "slug": "relaxed-fit-jean-washed-grey",
@@ -1427,7 +1645,9 @@
     "option1_value": "Grey",
     "stock": 42,
     "image": "https://www.manieredevoir.com/cdn/shop/files/relaxed-fit-jean-washed-grey1.jpg?v=1714550787",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/relaxed-fit-jean-washed-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/relaxed-fit-jean-washed-grey",
+    "sku": "SKU-00110",
+    "id": 110
   },
   {
     "slug": "adam-wide-leg-belted-jeans-in-black-wash",
@@ -1440,7 +1660,9 @@
     "option1_value": "Wash",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April__0051_MDV1.jpg?v=1758730139",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/wide-leg-belted-jeans-black-wash"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/wide-leg-belted-jeans-black-wash",
+    "sku": "SKU-00111",
+    "id": 111
   },
   {
     "slug": "lazare-wide-leg-twill-jeans-in-cream",
@@ -1453,7 +1675,9 @@
     "option1_value": "Cream",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0044_MDV4.jpg?v=1745423651",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/wide-leg-twill-jeans-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/wide-leg-twill-jeans-cream",
+    "sku": "SKU-00112",
+    "id": 112
   },
   {
     "slug": "arnault-pleated-denim-jeans-in-cream",
@@ -1466,7 +1690,9 @@
     "option1_value": "Cream",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0160_MDV5_8885a32a-eb15-48b7-aa78-ce1310e243e2.jpg?v=1749208948",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-pleated-denim-jeans-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-pleated-denim-jeans-cream",
+    "sku": "SKU-00113",
+    "id": 113
   },
   {
     "slug": "arnault-boucle-pleated-jeans-in-beige",
@@ -1479,7 +1705,9 @@
     "option1_value": "Beige",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0143_MDV4.jpg?v=1749209013",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-boucle-pleated-jeans-beige"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-boucle-pleated-jeans-beige",
+    "sku": "SKU-00114",
+    "id": 114
   },
   {
     "slug": "arnault-boucle-pleated-jeans-in-blue",
@@ -1492,7 +1720,9 @@
     "option1_value": "Blue",
     "stock": 47,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April_2__0149_MDV4.jpg?v=1749209057",
-    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-boucle-pleated-jeans-blue"
+    "url": "https://www.manieredevoir.com/collections/mens-jeans/products/arnault-boucle-pleated-jeans-blue",
+    "sku": "SKU-00115",
+    "id": 115
   },
   {
     "slug": "paul-relaxed-fit-t-shirt-in-white",
@@ -1505,7 +1735,9 @@
     "option1_value": "White",
     "stock": 46,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0032_MDV4.jpg?v=1749435588",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-white",
+    "sku": "SKU-00116",
+    "id": 116
   },
   {
     "slug": "armand-fitted-luxe-t-shirt-in-white",
@@ -1518,7 +1750,9 @@
     "option1_value": "White",
     "stock": 6,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MAN2274-EternalSlimFitLuxeT-Shirt-White3.jpg?v=1714550764",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-tshirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-tshirt-white",
+    "sku": "SKU-00117",
+    "id": 117
   },
   {
     "slug": "l-on-boxy-cropped-t-shirt-in-white",
@@ -1531,7 +1765,9 @@
     "option1_value": "White",
     "stock": 4,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0135_MDV3_jpg_2754927e-43d9-4ff4-870e-418af074c640.jpg?v=1751039670",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/leon-boxy-cropped-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/leon-boxy-cropped-t-shirt-white",
+    "sku": "SKU-00118",
+    "id": 118
   },
   {
     "slug": "whipstitch-pocket-t-shirt-white",
@@ -1544,7 +1780,9 @@
     "option1_value": "White",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV4_8fc3cb96-42f7-46b5-b158-078309375a84.jpg?v=1743450838",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/whipstitch-pocket-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/whipstitch-pocket-t-shirt-white",
+    "sku": "SKU-00119",
+    "id": 119
   },
   {
     "slug": "thierry-floral-eiffel-cotton-t-shirt-in-taupe",
@@ -1557,7 +1795,9 @@
     "option1_value": "Taupe",
     "stock": 5,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Mens_E-com_April__0025_MDV4.jpg?v=1745423687",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/floral-eiffel-cotton-t-shirt-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/floral-eiffel-cotton-t-shirt-taupe",
+    "sku": "SKU-00120",
+    "id": 120
   },
   {
     "slug": "satin-boxy-fit-t-shirt-taupe",
@@ -1570,7 +1810,9 @@
     "option1_value": "Taupe",
     "stock": 27,
     "image": "https://www.manieredevoir.com/cdn/shop/files/satin-boxy-fit-t-shirt-taupe12.jpg?v=1717000835",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/satin-boxy-fit-t-shirt-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/satin-boxy-fit-t-shirt-taupe",
+    "sku": "SKU-00121",
+    "id": 121
   },
   {
     "slug": "paul-relaxed-fit-t-shirt-in-taupe",
@@ -1583,7 +1825,9 @@
     "option1_value": "Taupe",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0037_MDV4.jpg?v=1749435577",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-taupe",
+    "sku": "SKU-00122",
+    "id": 122
   },
   {
     "slug": "the-scream-t-shirt-in-brown",
@@ -1596,7 +1840,9 @@
     "option1_value": "Brown",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_643de55e-98bf-4668-b94b-4314e7c2eb9d.jpg?v=1741185691",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/the-scream-t-shirt-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/the-scream-t-shirt-brown",
+    "sku": "SKU-00123",
+    "id": 123
   },
   {
     "slug": "piece-de-resistance-van-gogh-t-shirt-in-white",
@@ -1609,7 +1855,9 @@
     "option1_value": "White",
     "stock": 7,
     "image": "https://www.manieredevoir.com/cdn/shop/files/van-gogh-graphic-t-shirt-white13.jpg?v=1743448040",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-graphic-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-graphic-t-shirt-white",
+    "sku": "SKU-00124",
+    "id": 124
   },
   {
     "slug": "self-portrait-van-gogh-t-shirt-in-white",
@@ -1622,7 +1870,9 @@
     "option1_value": "White",
     "stock": 20,
     "image": "https://www.manieredevoir.com/cdn/shop/files/van-gogh-t-shirt-white8.jpg?v=1743445066",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-t-shirt-white",
+    "sku": "SKU-00125",
+    "id": 125
   },
   {
     "slug": "art-nouveau-t-shirt-in-white",
@@ -1635,7 +1885,9 @@
     "option1_value": "White",
     "stock": 14,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV2_5c0c6e71-3425-4980-a7b8-df79e92ff0dc.jpg?v=1741187476",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/art-nouveau-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/art-nouveau-t-shirt-white",
+    "sku": "SKU-00126",
+    "id": 126
   },
   {
     "slug": "l-art-t-shirt-in-cream",
@@ -1648,7 +1900,9 @@
     "option1_value": "Cream",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/lart-t-shirt-cream7.jpg?v=1714490194",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/lart-t-shirt-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/lart-t-shirt-cream",
+    "sku": "SKU-00127",
+    "id": 127
   },
   {
     "slug": "paul-relaxed-fit-t-shirt-in-black",
@@ -1661,7 +1915,9 @@
     "option1_value": "Black",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV1_cff07d0f-da09-409a-b4dd-0bde5ee03627.jpg?v=1749435583",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-black",
+    "sku": "SKU-00128",
+    "id": 128
   },
   {
     "slug": "bruno-regular-fit-cotton-t-shirt-with-pintuck-in-black",
@@ -1674,7 +1930,9 @@
     "option1_value": "Black",
     "stock": 45,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-cotton-tshirt-with-pintuck-black5.jpg?v=1728476988",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-regular-fit-cotton-t-shirt-with-pintuck-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-regular-fit-cotton-t-shirt-with-pintuck-black",
+    "sku": "SKU-00129",
+    "id": 129
   },
   {
     "slug": "armand-fitted-luxe-t-shirt-in-black",
@@ -1687,7 +1945,9 @@
     "option1_value": "Black",
     "stock": 44,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-luxe-tshirt-black1.jpg?v=1728472988",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-tshirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-tshirt-black",
+    "sku": "SKU-00130",
+    "id": 130
   },
   {
     "slug": "pi-ce-de-r-sistance-van-gogh-t-shirt-in-black",
@@ -1700,7 +1960,9 @@
     "option1_value": "Black",
     "stock": 0,
     "image": "https://www.manieredevoir.com/cdn/shop/files/van-gogh-graphic-t-shirt-black13.jpg?v=1743448046",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-graphic-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-graphic-t-shirt-black",
+    "sku": "SKU-00131",
+    "id": 131
   },
   {
     "slug": "antoine-relaxed-fit-t-shirt-in-white",
@@ -1713,7 +1975,9 @@
     "option1_value": "White",
     "stock": 22,
     "image": "https://www.manieredevoir.com/cdn/shop/files/EternelOversizedFitCottonT-Shirt-White2.jpg?v=1743447005",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-oversized-fit-cotton-t-shirt-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-oversized-fit-cotton-t-shirt-white",
+    "sku": "SKU-00132",
+    "id": 132
   },
   {
     "slug": "bruno-regular-fit-cotton-t-shirt-with-pintuck-in-white",
@@ -1726,7 +1990,9 @@
     "option1_value": "White",
     "stock": 28,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-cotton-tshirt-with-pintuck-white5.jpg?v=1728477089",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-regular-fit-cotton-t-shirt-with-pintuck-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-regular-fit-cotton-t-shirt-with-pintuck-white",
+    "sku": "SKU-00133",
+    "id": 133
   },
   {
     "slug": "georges-varsity-t-shirt-in-off-white-sage",
@@ -1739,7 +2005,9 @@
     "option1_value": "WhiteSage",
     "stock": 28,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_c7a115ac-46ee-4d1c-ba87-500ccaa9d01f.jpg?v=1743439496",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/varsity-t-shirt-off-white-sage"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/varsity-t-shirt-off-white-sage",
+    "sku": "SKU-00134",
+    "id": 134
   },
   {
     "slug": "hugo-relaxed-fit-t-shirt-with-pleat-in-cream",
@@ -1752,7 +2020,9 @@
     "option1_value": "Cream",
     "stock": 43,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0006_MDV4.jpg?v=1749435433",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/hugo-relaxed-fit-t-shirt-with-pleat-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/hugo-relaxed-fit-t-shirt-with-pleat-cream",
+    "sku": "SKU-00135",
+    "id": 135
   },
   {
     "slug": "hugo-relaxed-fit-t-shirt-with-pleat-in-grey",
@@ -1765,7 +2035,9 @@
     "option1_value": "Grey",
     "stock": 41,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0001_MDV4_a142d514-9f74-47bd-9e88-b535afe6711b.jpg?v=1752808990",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/hugo-relaxed-fit-t-shirt-with-pleat-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/hugo-relaxed-fit-t-shirt-with-pleat-grey",
+    "sku": "SKU-00136",
+    "id": 136
   },
   {
     "slug": "bruno-regular-fit-cotton-t-shirt-with-pintuck-in-grey",
@@ -1778,7 +2050,9 @@
     "option1_value": "Grey",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-cotton-tshirt-with-pintuck-grey5.jpg?v=1728477046",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-regular-fit-cotton-t-shirt-with-pintuck-grey"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-regular-fit-cotton-t-shirt-with-pintuck-grey",
+    "sku": "SKU-00137",
+    "id": 137
   },
   {
     "slug": "armand-fitted-luxe-t-shirt-in-navy",
@@ -1791,7 +2065,9 @@
     "option1_value": "Navy",
     "stock": 45,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-luxe-tshirt-navy4_d42eaf72-aa53-4c84-a0e6-4d23ff746bdc.jpg?v=1728473121",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-tshirt-navy"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-tshirt-navy",
+    "sku": "SKU-00138",
+    "id": 138
   },
   {
     "slug": "l-on-boxy-cropped-t-shirt-in-black",
@@ -1804,7 +2080,9 @@
     "option1_value": "Black",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0131_MDV3_jpg_f6bb52bf-6e67-4cbf-85e5-6be5a5f909fa.jpg?v=1751039754",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/leon-boxy-cropped-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/leon-boxy-cropped-t-shirt-black",
+    "sku": "SKU-00139",
+    "id": 139
   },
   {
     "slug": "armand-fitted-luxe-t-shirt-in-cream",
@@ -1817,7 +2095,9 @@
     "option1_value": "Cream",
     "stock": 32,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-fitted-luxe-t-shirt-cream4.jpg?v=1749435641",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-fitted-luxe-t-shirt-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-fitted-luxe-t-shirt-cream",
+    "sku": "SKU-00140",
+    "id": 140
   },
   {
     "slug": "thierry-floral-eiffel-cotton-t-shirt-in-cream",
@@ -1830,7 +2110,9 @@
     "option1_value": "Cream",
     "stock": 35,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV5_5eedda3f-3ab4-4a22-becc-edd4b783ef8a.jpg?v=1746089145",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/floral-eiffel-cotton-t-shirt-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/floral-eiffel-cotton-t-shirt-cream",
+    "sku": "SKU-00141",
+    "id": 141
   },
   {
     "slug": "sunflowers-van-gogh-t-shirt-in-cream",
@@ -1843,7 +2125,9 @@
     "option1_value": "Cream",
     "stock": 24,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV2_686b616f-d746-4093-a44c-03f88a4bff7b.jpg?v=1743439374",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-sunflowers-t-shirt-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-sunflowers-t-shirt-cream",
+    "sku": "SKU-00142",
+    "id": 142
   },
   {
     "slug": "the-scream-t-shirt-in-cream",
@@ -1856,7 +2140,9 @@
     "option1_value": "Cream",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_1c51d64d-4c7b-4c86-832e-6b842337b8a8.jpg?v=1743439526",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/the-scream-t-shirt-cream"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/the-scream-t-shirt-cream",
+    "sku": "SKU-00143",
+    "id": 143
   },
   {
     "slug": "paul-relaxed-fit-t-shirt-in-wine-red",
@@ -1869,7 +2155,9 @@
     "option1_value": "Red",
     "stock": 9,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0027_MDV4_56a973db-838b-40f6-8da0-ea48cc42e134.jpg?v=1747861688",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-wine-red"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/paul-relaxed-fit-t-shirt-wine-red",
+    "sku": "SKU-00144",
+    "id": 144
   },
   {
     "slug": "armand-fitted-luxe-t-shirt-in-wine-red",
@@ -1882,7 +2170,9 @@
     "option1_value": "Red",
     "stock": 38,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0011_MDV3_f398403c-5af1-4581-8a8b-dc2d7a79f1e7.jpg?v=1751053882",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/armand-fitted-luxe-t-shirt-wine-red"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/armand-fitted-luxe-t-shirt-wine-red",
+    "sku": "SKU-00145",
+    "id": 145
   },
   {
     "slug": "armand-fitted-luxe-t-shirt-in-brown",
@@ -1895,7 +2185,9 @@
     "option1_value": "Brown",
     "stock": 22,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0014_MDV5_f8b6b0de-f09e-4c25-8557-f6023670ee6c.jpg?v=1749435637",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/armand-fitted-luxe-t-shirt-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/armand-fitted-luxe-t-shirt-brown",
+    "sku": "SKU-00146",
+    "id": 146
   },
   {
     "slug": "leon-boxy-cropped-hatched-t-shirt-in-dark-brown",
@@ -1908,7 +2200,9 @@
     "option1_value": "Brown",
     "stock": 32,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0077_MDV3_jpg_c6bc1f6b-fe7c-4c3f-a9bf-d45e1eaa132c.jpg?v=1752766632",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/leon-boxy-cropped-hatched-t-shirt-dark-brown"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/leon-boxy-cropped-hatched-t-shirt-dark-brown",
+    "sku": "SKU-00147",
+    "id": 147
   },
   {
     "slug": "l-art-t-shirt-in-black",
@@ -1921,7 +2215,9 @@
     "option1_value": "Black",
     "stock": 15,
     "image": "https://www.manieredevoir.com/cdn/shop/files/lart-t-shirt-black6.jpg?v=1743452078",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/lart-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/lart-t-shirt-black",
+    "sku": "SKU-00148",
+    "id": 148
   },
   {
     "slug": "antoine-relaxed-fit-t-shirt-in-black",
@@ -1934,7 +2230,9 @@
     "option1_value": "Black",
     "stock": 25,
     "image": "https://www.manieredevoir.com/cdn/shop/files/EternelOversizedFitCottonT-Shirt-Black4.jpg?v=1714550789",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-oversized-fit-tshirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-oversized-fit-tshirt-black",
+    "sku": "SKU-00149",
+    "id": 149
   },
   {
     "slug": "sunflowers-van-gogh-t-shirt-in-black",
@@ -1947,7 +2245,9 @@
     "option1_value": "Black",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_50645a68-67ff-4656-9ac6-66b649efa1ac.jpg?v=1743439371",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-sunflowers-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-sunflowers-t-shirt-black",
+    "sku": "SKU-00150",
+    "id": 150
   },
   {
     "slug": "slim-fit-luxe-t-shirt-3-pack-black",
@@ -1960,7 +2260,9 @@
     "option1_value": "Black",
     "stock": 42,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-luxe-t-shirt-3-pack-Black1.jpg?v=1708448461",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-t-shirt-3-pack-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-t-shirt-3-pack-black",
+    "sku": "SKU-00151",
+    "id": 151
   },
   {
     "slug": "whipstitch-pocket-t-shirt-black",
@@ -1973,7 +2275,9 @@
     "option1_value": "Black",
     "stock": 4,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0018_MDV4.jpg?v=1743450851",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/whipstitch-pocket-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/whipstitch-pocket-t-shirt-black",
+    "sku": "SKU-00152",
+    "id": 152
   },
   {
     "slug": "self-portrait-van-gogh-t-shirt-in-black",
@@ -1986,7 +2290,9 @@
     "option1_value": "Black",
     "stock": 49,
     "image": "https://www.manieredevoir.com/cdn/shop/files/van-gogh-t-shirt-black5.jpg?v=1743445077",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/van-gogh-t-shirt-black",
+    "sku": "SKU-00153",
+    "id": 153
   },
   {
     "slug": "georges-varsity-t-shirt-in-black-taupe",
@@ -1999,7 +2305,9 @@
     "option1_value": "BlackTaupe",
     "stock": 3,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV3_9861570d-13d1-481a-855f-67a4134a1db8.jpg?v=1741181779",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/varsity-t-shirt-black-taupe"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/varsity-t-shirt-black-taupe",
+    "sku": "SKU-00154",
+    "id": 154
   },
   {
     "slug": "satin-boxy-fit-t-shirt-black",
@@ -2012,7 +2320,9 @@
     "option1_value": "Black",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/satin-boxy-fit-t-shirt-black11.jpg?v=1743443875",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/satin-boxy-fit-t-shirt-black"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/satin-boxy-fit-t-shirt-black",
+    "sku": "SKU-00155",
+    "id": 155
   },
   {
     "slug": "slim-fit-luxe-t-shirt-3-pack-mixed",
@@ -2025,7 +2335,9 @@
     "option1_value": "Mixed",
     "stock": 24,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-luxe-t-shirt-3-pack-Mixed5.jpg?v=1708447697",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-t-shirt-3-pack-mixed"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-t-shirt-3-pack-mixed",
+    "sku": "SKU-00156",
+    "id": 156
   },
   {
     "slug": "slim-fit-luxe-t-shirt-3-pack-white",
@@ -2038,7 +2350,9 @@
     "option1_value": "White",
     "stock": 46,
     "image": "https://www.manieredevoir.com/cdn/shop/files/eternel-slim-fit-luxe-t-shirt-3-pack-white1.jpg?v=1708448475",
-    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-t-shirt-3-pack-white"
+    "url": "https://www.manieredevoir.com/collections/mens-t-shirts-tops/products/eternel-slim-fit-luxe-t-shirt-3-pack-white",
+    "sku": "SKU-00157",
+    "id": 157
   },
   {
     "slug": "aya-wool-hourglass-jacket-in-taupe",
@@ -2051,7 +2365,9 @@
     "option1_value": "Taupe",
     "stock": 44,
     "image": "https://www.manieredevoir.com/cdn/shop/files/WMS__0035_AWLOOKBOOK25__955.jpg?v=1758731476",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/aya-wool-hourglass-jacket-taupe"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/aya-wool-hourglass-jacket-taupe",
+    "sku": "SKU-00158",
+    "id": 158
   },
   {
     "slug": "elya-suede-super-cropped-jacket-in-taupe",
@@ -2064,7 +2380,9 @@
     "option1_value": "Taupe",
     "stock": 43,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0109_MDV1.jpg?v=1758728439",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/elya-suede-super-cropped-jacket-taupe"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/elya-suede-super-cropped-jacket-taupe",
+    "sku": "SKU-00159",
+    "id": 159
   },
   {
     "slug": "kena-vintage-leather-plush-2-in-1-gilet-jacket-in-taupe",
@@ -2077,7 +2395,9 @@
     "option1_value": "Taupe",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0191_MDV3_479d1f13-9ad4-4e0d-9376-3599b8aff464.jpg?v=1758728466",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/kena-vintage-leather-plush-2-in-1-gilet-jacket-taupe"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/kena-vintage-leather-plush-2-in-1-gilet-jacket-taupe",
+    "sku": "SKU-00160",
+    "id": 160
   },
   {
     "slug": "evana-structured-wool-jacket-with-mixed-buttons-in-rust",
@@ -2090,7 +2410,9 @@
     "option1_value": "Rust",
     "stock": 42,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0007_MDV4.jpg?v=1758730635",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/evana-structured-wool-jacket-with-mixed-buttons-rust"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/evana-structured-wool-jacket-with-mixed-buttons-rust",
+    "sku": "SKU-00161",
+    "id": 161
   },
   {
     "slug": "ariel-unisex-plush-collar-speckled-knit-jacket-in-brown",
@@ -2103,7 +2425,9 @@
     "option1_value": "Brown",
     "stock": 31,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0046_MDV3.jpg?v=1758731509",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ariel-unisex-plush-collar-speckled-knit-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ariel-unisex-plush-collar-speckled-knit-jacket-brown",
+    "sku": "SKU-00162",
+    "id": 162
   },
   {
     "slug": "nola-fur-shawl-jacket-with-leather-belt-in-brown",
@@ -2116,7 +2440,9 @@
     "option1_value": "Brown",
     "stock": 39,
     "image": "https://www.manieredevoir.com/cdn/shop/files/WMS__0040_AWLOOKBOOK25__549.jpg?v=1758728454",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/nola-fur-shawl-jacket-with-leather-belt-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/nola-fur-shawl-jacket-with-leather-belt-brown",
+    "sku": "SKU-00163",
+    "id": 163
   },
   {
     "slug": "adina-structured-velvet-jacket-in-brown",
@@ -2129,7 +2455,9 @@
     "option1_value": "Brown",
     "stock": 36,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0028_MDV1_73214678-b468-4398-9b1a-fd757788fa65.jpg?v=1758728621",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/adina-structured-velvet-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/adina-structured-velvet-jacket-brown",
+    "sku": "SKU-00164",
+    "id": 164
   },
   {
     "slug": "lira-fur-gilet-with-belt-in-dark-brown",
@@ -2142,7 +2470,9 @@
     "option1_value": "Brown",
     "stock": 42,
     "image": "https://www.manieredevoir.com/cdn/shop/files/WMS__0020_AWLOOKBOOK25__396.jpg?v=1758728443",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/lira-fur-gilet-with-belt-dark-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/lira-fur-gilet-with-belt-dark-brown",
+    "sku": "SKU-00165",
+    "id": 165
   },
   {
     "slug": "nayla-high-neck-fur-jumper-in-brown",
@@ -2155,7 +2485,9 @@
     "option1_value": "Brown",
     "stock": 13,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0099_MDV8.jpg?v=1758741386",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/nayla-high-neck-fur-jumper-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/nayla-high-neck-fur-jumper-brown",
+    "sku": "SKU-00166",
+    "id": 166
   },
   {
     "slug": "kena-vintage-leather-plush-2-in-1-gilet-jacket-in-brown",
@@ -2168,7 +2500,9 @@
     "option1_value": "Brown",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0166_MDV1_f89780ed-af4f-4209-9228-eb010bc2da38.jpg?v=1758728598",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/kena-vintage-leather-plush-2-in-1-gilet-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/kena-vintage-leather-plush-2-in-1-gilet-jacket-brown",
+    "sku": "SKU-00167",
+    "id": 167
   },
   {
     "slug": "zina-leather-wide-shoulder-bomber-jacket-in-brown",
@@ -2181,7 +2515,9 @@
     "option1_value": "Brown",
     "stock": 4,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0076_MDV3_84d04ed9-1b9c-45b3-b15c-1e6830078a20.jpg?v=1758731556",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/zina-leather-wide-shoulder-bomber-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/zina-leather-wide-shoulder-bomber-jacket-brown",
+    "sku": "SKU-00168",
+    "id": 168
   },
   {
     "slug": "galia-herringbone-and-suede-bungee-hem-jacket-in-grey",
@@ -2194,7 +2530,9 @@
     "option1_value": "Grey",
     "stock": 15,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0116_MDV4_3423db4a-1935-4947-9a55-6b8f91de87eb.jpg?v=1758571806",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/galia-herringbone-and-suede-bungee-hem-jacket-grey"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/galia-herringbone-and-suede-bungee-hem-jacket-grey",
+    "sku": "SKU-00169",
+    "id": 169
   },
   {
     "slug": "zina-leather-wide-shoulder-bomber-jacket-in-black",
@@ -2207,7 +2545,9 @@
     "option1_value": "Black",
     "stock": 43,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0069_MDV3_082662e6-7332-45ad-987c-e2158e6f1e9d.jpg?v=1758731761",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/zina-leather-wide-shoulder-bomber-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/zina-leather-wide-shoulder-bomber-jacket-black",
+    "sku": "SKU-00170",
+    "id": 170
   },
   {
     "slug": "lina-sculpted-wool-fur-trim-jacket-in-black",
@@ -2220,7 +2560,9 @@
     "option1_value": "Black",
     "stock": 27,
     "image": "https://www.manieredevoir.com/cdn/shop/files/WMS__0028_AWLOOKBOOK25__1690.jpg?v=1758741374",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/lina-sculpted-wool-fur-trim-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/lina-sculpted-wool-fur-trim-jacket-black",
+    "sku": "SKU-00171",
+    "id": 171
   },
   {
     "slug": "naela-boxy-tweed-jacket-with-cuff-detail-in-black",
@@ -2233,7 +2575,9 @@
     "option1_value": "Black",
     "stock": 28,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0077_MDV4.jpg?v=1758570222",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/naela-boxy-tweed-jacket-with-cuff-detail-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/naela-boxy-tweed-jacket-with-cuff-detail-black",
+    "sku": "SKU-00172",
+    "id": 172
   },
   {
     "slug": "aya-wool-hourglass-jacket-in-black",
@@ -2246,7 +2590,9 @@
     "option1_value": "Black",
     "stock": 49,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0092_MDV1_ef5a6b95-845c-47fb-b7e9-05e62e0207f6.jpg?v=1758731715",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/aya-wool-hourglass-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/aya-wool-hourglass-jacket-black",
+    "sku": "SKU-00173",
+    "id": 173
   },
   {
     "slug": "monique-suede-wide-shoulder-bomber-jacket-in-black",
@@ -2259,7 +2605,9 @@
     "option1_value": "Black",
     "stock": 41,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0114_MDV1.jpg?v=1758729000",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/monique-suede-wide-shoulder-bomber-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/monique-suede-wide-shoulder-bomber-jacket-black",
+    "sku": "SKU-00174",
+    "id": 174
   },
   {
     "slug": "elya-suede-super-cropped-jacket-in-black",
@@ -2272,7 +2620,9 @@
     "option1_value": "Black",
     "stock": 34,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0025_MDV4_fa94d11f-3191-4077-81b8-e6abbc55bf2c.jpg?v=1758586266",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/elya-suede-super-cropped-jacket-black-1"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/elya-suede-super-cropped-jacket-black-1",
+    "sku": "SKU-00175",
+    "id": 175
   },
   {
     "slug": "mika-unisex-tailored-double-breasted-jacket-with-contrast-stitch-in-black",
@@ -2285,7 +2635,9 @@
     "option1_value": "Black",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_1_0034_MDV4.jpg?v=1758576626",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/mika-unisex-tailored-double-breasted-jacket-with-contrast-stitch-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/mika-unisex-tailored-double-breasted-jacket-with-contrast-stitch-black",
+    "sku": "SKU-00176",
+    "id": 176
   },
   {
     "slug": "solange-leather-tacked-sleeve-corset-jacket-in-black",
@@ -2298,7 +2650,9 @@
     "option1_value": "Black",
     "stock": 38,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0182_MDV4.jpg?v=1732734242",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-tacked-sleeve-corset-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-tacked-sleeve-corset-jacket-black",
+    "sku": "SKU-00177",
+    "id": 177
   },
   {
     "slug": "catherine-cropped-boucle-denim-jacket-in-brown",
@@ -2311,7 +2665,9 @@
     "option1_value": "Brown",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_EXTRA__0008_MDV4.jpg?v=1755101757",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/catherine-cropped-boucle-denim-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/catherine-cropped-boucle-denim-jacket-brown",
+    "sku": "SKU-00178",
+    "id": 178
   },
   {
     "slug": "monique-suede-wide-shoulder-bomber-jacket-in-brown",
@@ -2324,7 +2680,9 @@
     "option1_value": "Brown",
     "stock": 36,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0015_MDV5.jpg?v=1754992118",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/monique-suede-wide-shoulder-bomber-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/monique-suede-wide-shoulder-bomber-jacket-brown",
+    "sku": "SKU-00179",
+    "id": 179
   },
   {
     "slug": "solange-vintage-leather-tacked-sleeve-corset-jacket-in-brown",
@@ -2337,7 +2695,9 @@
     "option1_value": "Brown",
     "stock": 8,
     "image": "https://www.manieredevoir.com/cdn/shop/files/VeganLeatherTackedSleeveCorsetJacket-Brown1.jpg?v=1743440855",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/vintage-leather-tacked-sleeve-corset-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/vintage-leather-tacked-sleeve-corset-jacket-brown",
+    "sku": "SKU-00180",
+    "id": 180
   },
   {
     "slug": "solange-suede-tacked-sleeve-corset-jacket-in-brown",
@@ -2350,7 +2710,9 @@
     "option1_value": "Brown",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0040_MDV1_4e52100f-c0cf-4403-87be-bde5ff5d5086.jpg?v=1754986629",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/solange-suede-tacked-sleeve-corset-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/solange-suede-tacked-sleeve-corset-jacket-brown",
+    "sku": "SKU-00181",
+    "id": 181
   },
   {
     "slug": "monique-suede-wide-shoulder-bomber-jacket-in-taupe",
@@ -2363,7 +2725,9 @@
     "option1_value": "Taupe",
     "stock": 43,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0057_MDV4.jpg?v=1749186286",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/suede-wide-shoulder-bomber-jacket-taupe"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/suede-wide-shoulder-bomber-jacket-taupe",
+    "sku": "SKU-00182",
+    "id": 182
   },
   {
     "slug": "wide-shoulder-tailored-jacket-dark-taupe",
@@ -2376,7 +2740,9 @@
     "option1_value": "Taupe",
     "stock": 23,
     "image": "https://www.manieredevoir.com/cdn/shop/files/WideShoulderZipThroughJacket-DarkTaupe5.jpg?v=1749185152",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/wide-shoulder-tailored-jacket-dark-taupe"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/wide-shoulder-tailored-jacket-dark-taupe",
+    "sku": "SKU-00183",
+    "id": 183
   },
   {
     "slug": "daphina-tailored-wool-jacket-in-brown",
@@ -2389,7 +2755,9 @@
     "option1_value": "Brown",
     "stock": 9,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0006_MDV5.jpg?v=1754990437",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/daphina-tailored-wool-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/daphina-tailored-wool-jacket-brown",
+    "sku": "SKU-00184",
+    "id": 184
   },
   {
     "slug": "ania-wide-shoulder-pebbled-leather-jacket-in-wine-red",
@@ -2402,7 +2770,9 @@
     "option1_value": "Red",
     "stock": 37,
     "image": "https://www.manieredevoir.com/cdn/shop/files/WMN4053-054.jpg?v=1749184015",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ania-wide-shoulder-pebbled-leather-jacket-wine-red"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ania-wide-shoulder-pebbled-leather-jacket-wine-red",
+    "sku": "SKU-00185",
+    "id": 185
   },
   {
     "slug": "elya-tailored-super-cropped-jacket-in-brown",
@@ -2415,7 +2785,9 @@
     "option1_value": "Brown",
     "stock": 10,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0148_MDV5_jpg.jpg?v=1749186186",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/tailored-super-cropped-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/tailored-super-cropped-jacket-brown",
+    "sku": "SKU-00186",
+    "id": 186
   },
   {
     "slug": "ania-wide-shoulder-pebbled-leather-jacket-in-brown",
@@ -2428,7 +2800,9 @@
     "option1_value": "Brown",
     "stock": 27,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0081_MDV4.jpg?v=1749184022",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ania-wide-shoulder-pebbled-leather-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ania-wide-shoulder-pebbled-leather-jacket-brown",
+    "sku": "SKU-00187",
+    "id": 187
   },
   {
     "slug": "denise-suede-pebbled-leather-jacket-in-brown",
@@ -2441,7 +2815,9 @@
     "option1_value": "Brown",
     "stock": 40,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0089_MDV4_jpg.jpg?v=1749186259",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/suede-pebbled-leather-jacket-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/suede-pebbled-leather-jacket-brown",
+    "sku": "SKU-00188",
+    "id": 188
   },
   {
     "slug": "karla-wax-effect-cinch-waist-jacket-in-indigo",
@@ -2454,7 +2830,9 @@
     "option1_value": "Indigo",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_EXTRA__0006_MDV1.jpg?v=1755101933",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/karla-wax-effect-cinch-waist-jacket-indigo"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/karla-wax-effect-cinch-waist-jacket-indigo",
+    "sku": "SKU-00189",
+    "id": 189
   },
   {
     "slug": "leather-super-cropped-jacket-beige",
@@ -2467,7 +2845,9 @@
     "option1_value": "Beige",
     "stock": 9,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Vegan-Leather-Super-Cropped-Jacket-Beige5.jpg?v=1749186212",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-super-cropped-jacket-beige"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-super-cropped-jacket-beige",
+    "sku": "SKU-00190",
+    "id": 190
   },
   {
     "slug": "celine-cropped-tweed-jacket-with-pearls-in-cream",
@@ -2480,7 +2860,9 @@
     "option1_value": "Cream",
     "stock": 15,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0118_MDV5_jpg.jpg?v=1749182021",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/cropped-tweed-jacket-with-pearls-cream"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/cropped-tweed-jacket-with-pearls-cream",
+    "sku": "SKU-00191",
+    "id": 191
   },
   {
     "slug": "monique-suede-wide-shoulder-bomber-jacket-in-sage",
@@ -2493,7 +2875,9 @@
     "option1_value": "Sage",
     "stock": 22,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0006_MDV3_b301af2f-36ff-439c-91c2-c390426eb6ea.jpg?v=1752809266",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/monique-suede-wide-shoulder-bomber-jacket-sage"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/monique-suede-wide-shoulder-bomber-jacket-sage",
+    "sku": "SKU-00192",
+    "id": 192
   },
   {
     "slug": "nawel-suede-contrast-stitch-jacket-with-cinched-hem-in-beige",
@@ -2506,7 +2890,9 @@
     "option1_value": "Beige",
     "stock": 36,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0010_MDV6_26ba122e-62cd-43ac-bb96-6e1dfea68fef.jpg?v=1754990982",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/nawel-suede-contrast-stitch-jacket-with-cinched-hem-beige"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/nawel-suede-contrast-stitch-jacket-with-cinched-hem-beige",
+    "sku": "SKU-00193",
+    "id": 193
   },
   {
     "slug": "leather-super-cropped-jacket-black",
@@ -2519,7 +2905,9 @@
     "option1_value": "Black",
     "stock": 28,
     "image": "https://www.manieredevoir.com/cdn/shop/files/Vegan-Leather-Super-Cropped-Jacket-Black5.jpg?v=1749186215",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-super-cropped-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-super-cropped-jacket-black",
+    "sku": "SKU-00194",
+    "id": 194
   },
   {
     "slug": "elya-tailored-super-cropped-jacket-in-black",
@@ -2532,7 +2920,9 @@
     "option1_value": "Black",
     "stock": 38,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0159_MDV1_jpg.jpg?v=1749186192",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/tailored-super-cropped-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/tailored-super-cropped-jacket-black",
+    "sku": "SKU-00195",
+    "id": 195
   },
   {
     "slug": "celine-cropped-tweed-jacket-with-pearls-in-black",
@@ -2545,7 +2935,9 @@
     "option1_value": "Black",
     "stock": 29,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0128_MDV1_jpg_36e0a28f-d42a-4357-a7e2-2673400c9446.jpg?v=1749183103",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/cropped-tweed-jacket-with-pearls-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/cropped-tweed-jacket-with-pearls-black",
+    "sku": "SKU-00196",
+    "id": 196
   },
   {
     "slug": "malya-leather-asymmetric-belted-coat-in-black",
@@ -2558,7 +2950,9 @@
     "option1_value": "Black",
     "stock": 19,
     "image": "https://www.manieredevoir.com/cdn/shop/files/vegan-leather-asymmetric-belted-coat-blackvegan-leather-asymmetric-belted-coat-black4.jpg?v=1728480996",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-asymmetric-belted-coat-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/leather-asymmetric-belted-coat-black",
+    "sku": "SKU-00197",
+    "id": 197
   },
   {
     "slug": "ania-wide-shoulder-leather-jacket-in-black",
@@ -2571,7 +2965,9 @@
     "option1_value": "Black",
     "stock": 50,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0063_MDV6_9b86cd2f-d14a-428d-8f46-829eb9376fde.jpg?v=1754991538",
-    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ania-wide-shoulder-leather-jacket-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jackets/products/ania-wide-shoulder-leather-jacket-black",
+    "sku": "SKU-00198",
+    "id": 198
   },
   {
     "slug": "faye-wide-mid-rise-jeans-with-tie-waist-in-washed-black",
@@ -2584,7 +2980,9 @@
     "option1_value": "Black",
     "stock": 20,
     "image": "https://www.manieredevoir.com/cdn/shop/files/RelaxedJeanswithTieDetails-WashedBlack4.jpg?v=1758728461",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/baggy-mid-rise-jeans-with-tie-waist-washed-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/baggy-mid-rise-jeans-with-tie-waist-washed-black",
+    "sku": "SKU-00199",
+    "id": 199
   },
   {
     "slug": "loane-twist-leg-boyfriend-jeans-with-waist-adjuster-in-washed-black",
@@ -2597,7 +2995,9 @@
     "option1_value": "Black",
     "stock": 38,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0145_MDV4_cfdfc82d-24b3-42fd-8ec5-a5355b759b9b.jpg?v=1758731843",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/loane-twist-leg-boyfriend-jeans-with-waist-adjuster-washed-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/loane-twist-leg-boyfriend-jeans-with-waist-adjuster-washed-black",
+    "sku": "SKU-00200",
+    "id": 200
   },
   {
     "slug": "kalie-suede-boyfriend-jeans-in-black",
@@ -2610,7 +3010,9 @@
     "option1_value": "Black",
     "stock": 23,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0051_MDV3.jpg?v=1754990658",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/kalie-suede-boyfriend-jeans-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/kalie-suede-boyfriend-jeans-black",
+    "sku": "SKU-00201",
+    "id": 201
   },
   {
     "slug": "kalie-suede-boyfriend-jeans-in-brown",
@@ -2623,7 +3025,9 @@
     "option1_value": "Brown",
     "stock": 19,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0044_MDV3_df745261-e499-41e1-be99-4a62632f0b00.jpg?v=1754990606",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/kalie-suede-boyfriend-jeans-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/kalie-suede-boyfriend-jeans-brown",
+    "sku": "SKU-00202",
+    "id": 202
   },
   {
     "slug": "faye-wide-mid-rise-jeans-with-tie-waist-in-indigo",
@@ -2636,7 +3040,9 @@
     "option1_value": "Indigo",
     "stock": 26,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0012_MDV5_524c4ecf-26d5-4fff-8017-8f138f803522.jpg?v=1758729049",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/faye-wide-mid-rise-jeans-with-tie-waist-indigo"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/faye-wide-mid-rise-jeans-with-tie-waist-indigo",
+    "sku": "SKU-00203",
+    "id": 203
   },
   {
     "slug": "abbie-stacked-fit-and-flare-jeans-in-indigo",
@@ -2649,7 +3055,9 @@
     "option1_value": "Indigo",
     "stock": 41,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0013_MDV4_99ebfa16-5a8c-4731-9cbb-12e3c280ad0c.jpg?v=1758728618",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/abbie-stacked-fit-and-flare-jeans-indigo"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/abbie-stacked-fit-and-flare-jeans-indigo",
+    "sku": "SKU-00204",
+    "id": 204
   },
   {
     "slug": "loane-twist-leg-boyfriend-jeans-with-waist-adjuster-in-mid-blue",
@@ -2662,7 +3070,9 @@
     "option1_value": "Blue",
     "stock": 47,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0139_MDV4.jpg?v=1758731624",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/loane-twist-leg-boyfriend-jeans-with-waist-adjuster-mid-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/loane-twist-leg-boyfriend-jeans-with-waist-adjuster-mid-blue",
+    "sku": "SKU-00205",
+    "id": 205
   },
   {
     "slug": "audrey-line-art-straight-leg-jeans-in-mid-blue",
@@ -2675,7 +3085,9 @@
     "option1_value": "Blue",
     "stock": 27,
     "image": "https://www.manieredevoir.com/cdn/shop/files/line-art-boyfriend-jeans-mid-blue4.jpg?v=1718378844",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/audrey-line-art-straight-leg-jeans-mid-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/audrey-line-art-straight-leg-jeans-mid-blue",
+    "sku": "SKU-00206",
+    "id": 206
   },
   {
     "slug": "florence-distressed-high-rise-straight-leg-jeans-in-mid-blue",
@@ -2688,7 +3100,9 @@
     "option1_value": "Blue",
     "stock": 46,
     "image": "https://www.manieredevoir.com/cdn/shop/files/CroppedDistressedDenimJacket-MidBlue3_27e8a033-3cd5-4edb-aa12-71568d589f84.jpg?v=1749186599",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/distressed-boyfriend-jeans-washed-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/distressed-boyfriend-jeans-washed-blue",
+    "sku": "SKU-00207",
+    "id": 207
   },
   {
     "slug": "sara-boucle-straight-leg-jeans-in-light-blue",
@@ -2701,7 +3115,9 @@
     "option1_value": "Blue",
     "stock": 3,
     "image": "https://www.manieredevoir.com/cdn/shop/files/boucle-denim-boyfriend-jeans-mid-blue4.jpg?v=1717002432",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/sara-boucle-straight-leg-jeans-light-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/sara-boucle-straight-leg-jeans-light-blue",
+    "sku": "SKU-00208",
+    "id": 208
   },
   {
     "slug": "astrid-wrapover-wide-leg-jeans-in-mid-blue",
@@ -2714,7 +3130,9 @@
     "option1_value": "Blue",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0136_MDV3.jpg?v=1743439233",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/wrapover-baggy-jeans-mid-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/wrapover-baggy-jeans-mid-blue",
+    "sku": "SKU-00209",
+    "id": 209
   },
   {
     "slug": "faye-wide-mid-rise-jeans-with-tie-waist-in-mid-blue",
@@ -2727,7 +3145,9 @@
     "option1_value": "Blue",
     "stock": 38,
     "image": "https://www.manieredevoir.com/cdn/shop/files/0186_MDV3-2_jpg.jpg?v=1731493040",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/baggy-mid-rise-jeans-with-tie-waist-mid-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/baggy-mid-rise-jeans-with-tie-waist-mid-blue",
+    "sku": "SKU-00210",
+    "id": 210
   },
   {
     "slug": "abbie-stacked-fit-and-flare-jeans-in-light-grey",
@@ -2740,7 +3160,9 @@
     "option1_value": "Grey",
     "stock": 2,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0068_MDV1.jpg?v=1758728470",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/abbie-stacked-fit-and-flare-jeans-light-grey"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/abbie-stacked-fit-and-flare-jeans-light-grey",
+    "sku": "SKU-00211",
+    "id": 211
   },
   {
     "slug": "astrid-wrapover-wide-leg-jeans-in-washed-black",
@@ -2753,7 +3175,9 @@
     "option1_value": "Black",
     "stock": 34,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0130_MDV4.jpg?v=1758729087",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/astrid-wrapover-wide-leg-jeans-washed-black"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/astrid-wrapover-wide-leg-jeans-washed-black",
+    "sku": "SKU-00212",
+    "id": 212
   },
   {
     "slug": "oil-print-tacked-fit-and-flare-jeans-white-grey",
@@ -2766,7 +3190,9 @@
     "option1_value": "WhiteGrey",
     "stock": 33,
     "image": "https://www.manieredevoir.com/cdn/shop/files/OilPrintTackedFitandFlareJeans-White_Grey2.jpg?v=1719484299",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/oil-print-tacked-fit-and-flare-jeans-white-grey"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/oil-print-tacked-fit-and-flare-jeans-white-grey",
+    "sku": "SKU-00213",
+    "id": 213
   },
   {
     "slug": "sara-boucle-straight-leg-jeans-in-beige",
@@ -2779,7 +3205,9 @@
     "option1_value": "Beige",
     "stock": 21,
     "image": "https://www.manieredevoir.com/cdn/shop/files/CroppedBoucleJacket-Beige3_0ae63dea-c9fb-4ede-989a-6211ccc6e56a.jpg?v=1719484382",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/sara-boucle-straight-leg-jeans-beige"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/sara-boucle-straight-leg-jeans-beige",
+    "sku": "SKU-00214",
+    "id": 214
   },
   {
     "slug": "b-au-distressed-denim-short-in-mid-blue",
@@ -2792,7 +3220,9 @@
     "option1_value": "Blue",
     "stock": 28,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV1_3a04e737-fc20-4a3e-90d6-05d797777935.jpg?v=1752809295",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/beau-distressed-denim-short-mid-blue"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/beau-distressed-denim-short-mid-blue",
+    "sku": "SKU-00215",
+    "id": 215
   },
   {
     "slug": "renee-leather-denim-straight-leg-jeans-in-cream-brown",
@@ -2805,7 +3235,9 @@
     "option1_value": "CreamBrown",
     "stock": 44,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0148_MDV3.jpg?v=1741199985",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/renee-leather-denim-straight-leg-jeans-cream-brown"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/renee-leather-denim-straight-leg-jeans-cream-brown",
+    "sku": "SKU-00216",
+    "id": 216
   },
   {
     "slug": "florence-jacquard-high-rise-straight-leg-jeans-in-sage",
@@ -2818,6 +3250,8 @@
     "option1_value": "Sage",
     "stock": 12,
     "image": "https://www.manieredevoir.com/cdn/shop/files/MDV_0121_MDV3.jpg?v=1741199918",
-    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/jacquard-boyfriend-jeans-green-floral"
+    "url": "https://www.manieredevoir.com/collections/womens-jeans/products/jacquard-boyfriend-jeans-green-floral",
+    "sku": "SKU-00217",
+    "id": 217
   }
 ]

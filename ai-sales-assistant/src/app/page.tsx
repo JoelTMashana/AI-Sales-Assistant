@@ -173,13 +173,22 @@ export default function Home() {
 
 const sendItemToBasket = async (productIn, quant) => {
 
-    console.log('product: ', productIn);
-
     try { 
+
+      window.parent.postMessage(
+      {
+        type: "ADD_TO_CART",
+        productId: productIn.id,      // must match shopData id
+        quantity: quant ?? 1,
+      },
+      "*" // tighten this later
+      );
+
 
       const product = {
         intent: "add_to_cart",
         product: {
+          id: productIn.id,
           title: productIn.title,
           description: productIn.description,
           price: productIn.price,
@@ -188,6 +197,8 @@ const sendItemToBasket = async (productIn, quant) => {
         },
         quantity: quant,
       };
+
+      console.log('Product: ', productIn);
 
       const res = await fetch("/api/cart/add", {
         method: "POST",

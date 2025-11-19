@@ -41,6 +41,7 @@ export async function searchProductsCore(query) {
         {
           $project: {
             _id: 0,
+            id: 1,
             sku: 1,
             slug: 1,
             title: 1,
