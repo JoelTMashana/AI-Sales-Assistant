@@ -1,10 +1,11 @@
 "use client"
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useAppStore } from "@/lib/store";
-import {MainNavigation} from "./components/main-nav"
+import { MainNavigation } from "./components/main-nav";
 import { ProductListingGrid } from "./components/product-listing-grid";
-import { ChatSection } from "./components/chat-section"
+import { ChatSection } from "./components/chat-section";
+import { ProductOverlay } from "./components/product-overlay"; // new
 import "./style.css";
 
 export default function Home() {
@@ -22,6 +23,78 @@ export default function Home() {
 
   const initialLoadRef = useRef(true);
   const gridContainerRef = useRef<HTMLDivElement>(null);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+
+  const handleProductClick = (product: any) => {
+    setSelectedProduct(product);
+    setIsOverlayOpen(true);
+    askAboutProduct(product);
+  };
+
+  const handleCloseOverlay = () => {
+    setIsOverlayOpen(false);
+    setSelectedProduct(null);
+  };
+
+
+const askAboutProduct = async (product: any) => {
+  const autoQuestion = `I just opened this product. 
+Can you give me a quick overview and anything important about fit, quality, and when you'd wear it?`;
+
+  // Message we add to chat (you can set hidden: true if you don't want to show it)
+  const userMessage = {
+    message: autoQuestion,
+    sentTime: "just now",
+    sender: "User",
+    direction: "outgoing",
+    position: "single",
+    hidden: true,
+  } as const;
+
+  const historyForApi = [...messages, userMessage];
+  setMessages(historyForApi);
+
+  try {
+    setIsTyping(true);
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: autoQuestion,
+        history: historyForApi,
+        mode,
+        productContext: {
+          title: product.title,
+          description: product.description,
+          price: product.price,
+          color: product.color // option1_value ?
+        },
+        event: "product_click",
+      }),
+    });
+
+    const data = await res.json();
+
+    const delay = 600 + Math.random() * 900;
+    await sleep(delay);
+
+    const aiMessage = {
+      message: data.reply,
+      sentTime: "a moment ago",
+      sender: "AI Assistant",
+      direction: "incoming",
+      position: "single",
+    } as const;
+
+    setMessages((prev) => [...prev, aiMessage]);
+    } catch (err) {
+      console.error("Error asking about product:", err);
+    } finally {
+      setIsTyping(false);
+    }
+  };
 
   useEffect(() => {
       if (results.length === 0) {
@@ -291,20 +364,32 @@ const sendItemToBasket = async (productIn, quant) => {
 
   console.log('Visible Results: ', visibleResults);
 
-  return (
+    return (
     <main className="flex h-screen overflow-hidden">
-      <MainNavigation />
+      {/* LEFT SIDE: NAV + PLP (overlay only lives here) */}
+      <div className="flex-1 flex flex-col relative"> {/* Anchors overlay to just this area */}
+        <MainNavigation />
 
-      <ProductListingGrid 
-        isLoading={isLoading} 
-        isTransitioning={isTransitioning} 
-        incomingResults={incomingResults} 
-        visibleResults={visibleResults} 
-        gridContainerRef={gridContainerRef} 
-        sendItemToBasket={sendItemToBasket}
-      />
+        <ProductListingGrid
+          isLoading={isLoading}
+          isTransitioning={isTransitioning}
+          incomingResults={incomingResults}
+          visibleResults={visibleResults}
+          gridContainerRef={gridContainerRef}
+          sendItemToBasket={sendItemToBasket}
+          onProductClick={handleProductClick}   // NEW
+        />
 
-      <ChatSection 
+        {/* Overlay only covers this column, not chat */}
+        <ProductOverlay
+          open={isOverlayOpen}
+          product={selectedProduct}
+          onClose={handleCloseOverlay}
+        />
+      </div>
+
+      {/* RIGHT SIDE: CHAT – should stay fully accessible */}
+      <ChatSection
         mode={mode}
         setMode={setMode}
         isTyping={isTyping}
@@ -314,7 +399,7 @@ const sendItemToBasket = async (productIn, quant) => {
         query={query}
         setQuery={setQuery}
         sendChat={sendChat}
-      /> 
+      />
     </main>
-  )
+  );
 }

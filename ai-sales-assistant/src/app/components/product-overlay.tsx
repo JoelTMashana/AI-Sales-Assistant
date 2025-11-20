@@ -1,32 +1,23 @@
-
-export const ProductOverlay = ({ product, open, onClose }) => {
+// components/product-overlay.tsx
+export const ProductOverlay = ({ open, product, onClose }) => {
   if (!open || !product) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center">
-      <div className="relative bg-white max-w-5xl w-full max-h-[90vh] rounded-xl overflow-y-auto">
+    <div className="absolute inset-0 z-40 bg-black/60 flex items-center justify-center">
+      <div className="relative bg-white rounded-xl max-w-3xl w-[80%] max-h-[90vh]">
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 p-1"
+          className="absolute top-3 right-3 p-1 text-gray-600 hover:text-black"
         >
           ✕
         </button>
-
-        <div className="grid md:grid-cols-2 gap-6 p-6">
-          {/* Left: image / carousel */}
-          <div className="aspect-[2/3] bg-gray-100">
+        <div className="">
+          <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
             <img
               src={product.image || "/placeholder.png"}
               alt={product.title}
               className="w-full h-full object-cover"
             />
-          </div>
-
-          {/* Right: details / sizes / AI hints */}
-          <div className="flex flex-col gap-3">
-            <h2 className="text-xl font-semibold">{product.title}</h2>
-            <p className="text-lg font-medium">£{product.price}</p>
-            {/* size/color selectors + “Ask the assistant about this item” etc. */}
           </div>
         </div>
       </div>

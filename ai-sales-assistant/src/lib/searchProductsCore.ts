@@ -34,7 +34,7 @@ export async function searchProductsCore(query) {
             queryVector,
             path: "embedding",
             numCandidates: 100,
-            limit: 9,
+            limit: 18,
             ...(Object.keys(filter).length > 0 && { filter })
           },
         },
