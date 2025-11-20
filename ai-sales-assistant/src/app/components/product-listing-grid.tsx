@@ -1,5 +1,8 @@
+"use client"
+import { useState } from "react";
 import {LoadingCard} from "./loading-card";
 import {ProductCard} from "./product-card";
+import {ProductOverlay} from "./product-overlay";
 
 export const ProductListingGrid = ({
     isLoading,
@@ -9,6 +12,19 @@ export const ProductListingGrid = ({
     gridContainerRef,
     sendItemToBasket,
   }) => {
+
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+
+    
+    const handleOpenProduct = (product) => {
+      setSelectedProduct(product);
+      setIsOverlayOpen(true);
+
+      // Optional: inform AI context here or via store
+      // sendSystemMessage(`User opened product: ${product.title}, id: ${product.id}, price: ${product.price}`);
+    };
+
     return (
             <section className="w-[75%] overflow-y-auto" ref={gridContainerRef}>
               {/* Loading state */}
@@ -34,7 +50,12 @@ export const ProductListingGrid = ({
                     `}
                   >
                     {visibleResults.map((r, i) => (
-                      <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+                      <ProductCard 
+                        key={i} 
+                        r={r} 
+                        sendItemToBasket={sendItemToBasket}
+                        onClick={handleOpenProduct}
+                      />
                     ))}
                   </div>
         
@@ -49,12 +70,22 @@ export const ProductListingGrid = ({
                       style={{ animationDelay: "200ms" }}
                     >
                       {incomingResults.map((r, i) => (
-                        <ProductCard key={i} r={r} sendItemToBasket={sendItemToBasket} />
+                        <ProductCard 
+                          key={i} 
+                          r={r} 
+                          sendItemToBasket={sendItemToBasket}
+                          onClick={handleOpenProduct} 
+                        />
                       ))}
                     </div>
                   )}
                 </>
                 )}
+                <ProductOverlay
+                  product={selectedProduct}
+                  open={isOverlayOpen}
+                  onClose={() => setIsOverlayOpen(false)}
+                />
               </section>
         
     )

@@ -289,6 +289,8 @@ const sendItemToBasket = async (productIn, quant) => {
   
   const placeholderText = placeholderByMode[mode];
 
+  console.log('Visible Results: ', visibleResults);
+
   return (
     <main className="flex h-screen overflow-hidden">
       <MainNavigation />

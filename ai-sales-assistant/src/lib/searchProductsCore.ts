@@ -33,8 +33,8 @@ export async function searchProductsCore(query) {
             index: "vector_index",
             queryVector,
             path: "embedding",
-            numCandidates: 1000,
-            limit: 30,
+            numCandidates: 100,
+            limit: 9,
             ...(Object.keys(filter).length > 0 && { filter })
           },
         },
