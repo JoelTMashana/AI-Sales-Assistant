@@ -43,14 +43,16 @@ export async function POST(req: Request) {
 
     const systemMessages = [new SystemMessage(systemPrompt)];
 
-    if (viewedProducts.length) {
-      systemMessages.push(
-        new SystemMessage(
-          "Browsing context: the user has recently opened these products (most recent last):\n" +
-            JSON.stringify(viewedProducts)
-        )
-      );
-    }
+    // Uncomment when implementing features related to click history
+
+    // if (viewedProducts.length) {
+    //   systemMessages.push(
+    //     new SystemMessage(
+    //       "Browsing context: the user has recently opened these products (most recent last):\n" +
+    //         JSON.stringify(viewedProducts)
+    //     )
+    //   );
+    // }
 
   if (productContext) {
     systemMessages.push(
