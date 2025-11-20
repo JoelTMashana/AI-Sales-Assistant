@@ -14,7 +14,7 @@ import { createSearchProductsTool } from "./tools/searchProducts";
 
 
 export async function POST(req: Request) {
-    const { message, history = [], mode, productContext, event } = await req.json();
+    const { message, history = [], mode, productContext, viewedProducts = [], event } = await req.json();
 
     const llm = new ChatOpenAI({ modelName: "gpt-4o-mini", temperature: 0.5 });
   
@@ -43,16 +43,24 @@ export async function POST(req: Request) {
 
     const systemMessages = [new SystemMessage(systemPrompt)];
 
-    if (productContext) {
-      // keep it short-ish if you want, this is the simple version
+    if (viewedProducts.length) {
       systemMessages.push(
         new SystemMessage(
-          "The user is currently viewing this product. " +
-            "Use these details as context in your answer, but do not just repeat the JSON.\n\n" +
-            JSON.stringify(productContext)
+          "Browsing context: the user has recently opened these products (most recent last):\n" +
+            JSON.stringify(viewedProducts)
         )
       );
     }
+
+  if (productContext) {
+    systemMessages.push(
+      new SystemMessage(
+        "The user currently has this product open on the PDP. " +
+          "If they say 'this', 'it', or refer to the product without naming it, assume they mean this item.\n\n" +
+          JSON.stringify(productContext)
+      )
+    );
+  }
 
     const prior = history.map((m) =>
       m.sender === "User"

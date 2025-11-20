@@ -27,73 +27,32 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
+  // optional: track what they’ve browsed
+  const [viewedProducts, setViewedProducts] = useState<any[]>([]);
+
   const handleProductClick = (product: any) => {
     setSelectedProduct(product);
     setIsOverlayOpen(true);
-    askAboutProduct(product);
+
+    // optional: keep a lightweight browsing history for later
+    setViewedProducts((prev) => {
+      if (prev.find((p) => p.id === product.id)) return prev;
+      return [
+        ...prev,
+        {
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          category: product.category,
+        },
+      ];
+    });
   };
+
 
   const handleCloseOverlay = () => {
     setIsOverlayOpen(false);
     setSelectedProduct(null);
-  };
-
-
-const askAboutProduct = async (product: any) => {
-  const autoQuestion = `I just opened this product. 
-Can you give me a quick overview and anything important about fit, quality, and when you'd wear it?`;
-
-  // Message we add to chat (you can set hidden: true if you don't want to show it)
-  const userMessage = {
-    message: autoQuestion,
-    sentTime: "just now",
-    sender: "User",
-    direction: "outgoing",
-    position: "single",
-    hidden: true,
-  } as const;
-
-  const historyForApi = [...messages, userMessage];
-  setMessages(historyForApi);
-
-  try {
-    setIsTyping(true);
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: autoQuestion,
-        history: historyForApi,
-        mode,
-        productContext: {
-          title: product.title,
-          description: product.description,
-          price: product.price,
-          color: product.color // option1_value ?
-        },
-        event: "product_click",
-      }),
-    });
-
-    const data = await res.json();
-
-    const delay = 600 + Math.random() * 900;
-    await sleep(delay);
-
-    const aiMessage = {
-      message: data.reply,
-      sentTime: "a moment ago",
-      sender: "AI Assistant",
-      direction: "incoming",
-      position: "single",
-    } as const;
-
-    setMessages((prev) => [...prev, aiMessage]);
-    } catch (err) {
-      console.error("Error asking about product:", err);
-    } finally {
-      setIsTyping(false);
-    }
   };
 
   useEffect(() => {
@@ -230,6 +189,7 @@ Can you give me a quick overview and anything important about fit, quality, and 
     } as const;
 
     setMessages((prev) => [...prev, userMessage]);
+    const outgoingHistory = [...messages, userMessage];
     setQuery("");
 
     try {
@@ -238,10 +198,22 @@ Can you give me a quick overview and anything important about fit, quality, and 
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
+          body: JSON.stringify({
             message: query,
-            history: messages,
-            mode 
+            history: outgoingHistory, // or messages, your backend is already handling `message` separately
+            mode,
+            productContext: selectedProduct
+              ? {
+                  id: selectedProduct.id,
+                  title: selectedProduct.title,
+                  description: selectedProduct.description,
+                  price: selectedProduct.price,
+                  color: selectedProduct.color,
+                  category: selectedProduct.category,
+                }
+              : null,
+            viewedProducts, // optional: for later “what are they into?” logic
+            event: "user_message",
           }),
         });
         
