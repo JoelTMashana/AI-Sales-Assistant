@@ -157,7 +157,7 @@ export async function POST(req: Request) {
       model: "text-embedding-3-small", // same as your Python script
     });
 
-    const vectors = await embeddings.embedDocuments(texts); // vectors[i] ↔ cleanedRecords[i]
+    const vectors = await embeddings.embedDocuments(texts);
 
     // 4) Build Mongo docs with embedding + storeId
     const docs = cleanedRecords.map((product, i) => ({

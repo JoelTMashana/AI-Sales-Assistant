@@ -19,7 +19,7 @@ export async function searchProductsCore(query) {
     const [queryVector] = await embeddings.embedDocuments([query]);
 
     const { gender, color, maxPrice, categories } = parseFilters(query);
-    const filter: any = {};
+    const filter: any = {storeId: "demo-store"}; // will be dynamic eventually
     
     if (gender) filter.gender = gender;
     if (color) filter.option1_value = color;
@@ -30,7 +30,7 @@ export async function searchProductsCore(query) {
       .aggregate([
         {
           $vectorSearch: {
-            index: "vector_index",
+            index: "products_vector_index",
             queryVector,
             path: "embedding",
             numCandidates: 100,
