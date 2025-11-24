@@ -4,21 +4,20 @@ export const ProductOverlay = ({ open, product, onClose }) => {
 
   return (
     <div className="absolute inset-0 z-40 bg-black/60 flex items-center justify-center">
-      <div className="relative bg-white rounded-xl max-w-3xl w-[80%] max-h-[90vh]">
+      <div className="relative bg-white rounded-xl max-h-[90vh] w-auto max-w-[90vw] flex flex-col">
         <button
           onClick={onClose}
           className="absolute top-3 right-3 p-1 text-gray-600 hover:text-black"
         >
           ✕
         </button>
-        <div className="">
-          <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
-            <img
-              src={product.image || "/placeholder.png"}
-              alt={product.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
+
+        <div className="flex-1 flex items-center justify-center overflow-auto">
+          <img
+            src={product.image || "/placeholder.png"}
+            alt={product.title}
+            className="max-h-[80vh] w-auto max-w-full object-contain"
+          />
         </div>
       </div>
     </div>
