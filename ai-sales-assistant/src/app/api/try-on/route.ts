@@ -1,4 +1,3 @@
-// src/app/api/try-on/route.ts
 import { NextResponse } from "next/server";
 import { generateTryOn } from "@/lib/tryOnCore";
 
@@ -7,15 +6,31 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   try {
     const formData = await req.formData();
+
     const userImage = formData.get("userImage");
-    const garmentImage = formData.get("garmentImage");
+    const garmentImageUrl = formData.get("garmentImageUrl") as string | null;
     const garmentPrompt = (formData.get("garmentPrompt") as string) ?? "";
 
-    if (!(userImage instanceof File) || !(garmentImage instanceof File)) {
-      return NextResponse.json({ error: "Missing files" }, { status: 400 });
+    if (!(userImage instanceof File)) {
+      return NextResponse.json(
+        { error: "userImage file is required" },
+        { status: 400 }
+      );
     }
 
-    const bytes = await generateTryOn({ userImage, garmentImage, garmentPrompt });
+    if (!garmentImageUrl) {
+      return NextResponse.json(
+        { error: "garmentImageUrl is required" },
+        { status: 400 }
+      );
+    }
+
+    const bytes = await generateTryOn({
+      userImage,
+      garmentImageUrl,
+      garmentPrompt,
+    });
+
     return new Response(bytes, {
       status: 200,
       headers: { "Content-Type": "image/png" },

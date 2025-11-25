@@ -1,29 +1,51 @@
-// lib/tryOnProvider.ts
+// src/lib/tryOnCore.ts
 import OpenAI, { toFile } from "openai";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 
 export type TryOnInput = {
   userImage: File;
-  garmentImage: File;
+  garmentImageUrl: string;
   garmentPrompt: string;
 };
 
-export async function generateTryOn({ userImage, garmentImage, garmentPrompt }: TryOnInput) {
-  const [userFile, garmentFile] = await Promise.all([
-    toFile(userImage, "user.png"),
-    toFile(garmentImage, "garment.png"),
-  ]);
+export async function generateTryOn({
+  userImage,
+  garmentImageUrl,
+  garmentPrompt,
+}: TryOnInput) {
+  const userFile = await toFile(userImage, "user.png");
+
+  const garmentRes = await fetch(garmentImageUrl);
+  if (!garmentRes.ok) {
+    const text = await garmentRes.text().catch(() => "");
+    console.error(
+      "Garment fetch failed",
+      garmentRes.status,
+      garmentRes.statusText,
+      text.slice(0, 200)
+    );
+    throw new Error(`Failed to fetch garment image: ${garmentRes.status}`);
+  }
+
+  const contentType =
+    garmentRes.headers.get("content-type") ?? "image/jpeg"; // fallback just in case
+  const arrayBuffer = await garmentRes.arrayBuffer();
+
+  // ✅ Tell OpenAI explicitly what mime type this is
+  const garmentFile = await toFile(arrayBuffer, "garment", {
+    type: contentType,
+  });
 
   const prompt = `
-        Create a portrait-oriented full-body studio e-commerce photo of the man from the FIRST reference image.
-        Show his entire body from head to shoes with some space above his head.
-        Do NOT crop out any part of his head or face.
-        Preserve his face, skin tone, beard, haircut and accessories.
-        Use the SECOND reference image and this description as the upper-body garment:
-        "${garmentPrompt}"
-        Dress him in that garment with dark wide-leg trousers and clean sneakers.
-        Plain light studio background, straight-on pose.
+    Create a portrait-oriented full-body studio e-commerce photo of the man from the FIRST reference image.
+    Show his entire body from head to shoes with some space above his head.
+    Do NOT crop out any part of his head or face.
+    Preserve his face, skin tone, beard, haircut and accessories.
+    Use the SECOND reference image and this description as the upper-body garment:
+    "${garmentPrompt}"
+    Dress him in that garment with dark wide-leg trousers and clean sneakers.
+    Plain light studio background, straight-on pose.
   `.trim();
 
   const result = await openai.images.edit({
