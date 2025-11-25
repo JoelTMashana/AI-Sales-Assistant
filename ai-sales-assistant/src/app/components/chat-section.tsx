@@ -94,7 +94,7 @@ export const ChatSection = ({
                 value={query}
                 onChange={(val) => setQuery(val)}
                 onSend={sendChat}
-                attachButton={false}
+                attachButton={true}
                 sendButton={false}
               />
             </ChatContainer>
