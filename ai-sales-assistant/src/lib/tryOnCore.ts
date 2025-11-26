@@ -32,26 +32,43 @@ export async function generateTryOn({
     garmentRes.headers.get("content-type") ?? "image/jpeg"; // fallback just in case
   const arrayBuffer = await garmentRes.arrayBuffer();
 
-  // ✅ Tell OpenAI explicitly what mime type this is
+  // Tell OpenAI explicitly what mime type this is
   const garmentFile = await toFile(arrayBuffer, "garment", {
     type: contentType,
   });
 
   const prompt = `
-    Create a portrait-oriented full-body studio e-commerce photo of the man from the FIRST reference image.
-    Show his entire body from head to shoes with some space above his head.
-    Do NOT crop out any part of his head or face.
-    Preserve his face, skin tone, beard, haircut and accessories.
-    Use the SECOND reference image and this description as the upper-body garment:
-    "${garmentPrompt}"
-    Dress him in that garment with dark wide-leg trousers and clean sneakers.
-    Plain light studio background, straight-on pose.
-    DO NOT give pull any of the 6 emotional facial expressions (e.g. Anger, Disgust, Fear, Joy, Sadness, Surprise).
-    The facial expression should always be Neutral Expression / Soft Neutral.
-    Never base the facial output on the face of the garment model. Only the use the user image as reference.
+    Subject === the user image
+    Garment === Item that you MUST place onto the subject.
+    Garment model === human wearing garment that you MUST place on the subject.
 
-    Body proportions:
-      Assume the user if 6 foot unless told otherwise.
+    STYLE & FRAMING
+      Create a portrait-oriented, full-body, studio e-commerce photo.
+      Show his entire body from head to shoes, with a little space above his head.
+      Do NOT crop any part of his head or face.
+    
+    SUBJECT & IDENTITY
+      The subject is the man from the FIRST reference image.
+      Preserve the subjects face, skin tone, beard, haircut, and accessories.
+      Never change his identity.
+
+    GARMENT & OUTFIT
+      Use the SECOND reference image and this description as the upper-body garment: "${garmentPrompt}"
+      Dress him in that garment, with dark wide-leg trousers and clean sneakers.
+    
+    EXPRESSION & FACE RULES
+      The facial expression must be Neutral / Soft Neutral
+      Do NOT use any of the 6 basic emotional expressions: Anger, Disgust, Fear, Joy, Sadness, Surprise.
+      Never base the face or expression on the garment model. Always base on the subject.
+      Only use the subject in the FIRST reference image as the facial reference.
+      Always ensure the face you output is symmetrical. 
+
+    BACKGROUND & POSE
+      Plain, light studio background.
+      Straight-on pose, typical fashion e-commerce stance.
+    
+    BODY PROPORTIONS 
+      Assume the user is 6 feet tall, unless specified otherwise
   `.trim();
 
   const result = await openai.images.edit({

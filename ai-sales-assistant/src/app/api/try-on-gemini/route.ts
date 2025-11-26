@@ -1,0 +1,139 @@
+// app/api/try-on-gemini/route.ts
+import { NextRequest, NextResponse } from "next/server";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY!, // or just `new GoogleGenAI({})` if env is set
+});
+
+async function fetchAsBase64(url: string) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch image: ${res.status}`);
+  const buffer = Buffer.from(await res.arrayBuffer());
+  return buffer.toString("base64");
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const formData = await req.formData();
+
+    const userImage = formData.get("userImage");
+    const garmentImageUrl = formData.get("garmentImageUrl");
+    const garmentPrompt =
+      (formData.get("garmentPrompt") as string | null) ?? "Clothing item";
+
+    if (!(userImage instanceof File)) {
+      return NextResponse.json(
+        { error: "Missing or invalid userImage" },
+        { status: 400 }
+      );
+    }
+
+    if (!garmentImageUrl || typeof garmentImageUrl !== "string") {
+      return NextResponse.json(
+        { error: "Missing garmentImageUrl" },
+        { status: 400 }
+      );
+    }
+
+    // 🔹 Convert selfie file to base64
+    const selfieArrayBuffer = await userImage.arrayBuffer();
+    const selfieB64 = Buffer.from(selfieArrayBuffer).toString("base64");
+
+    // 🔹 Fetch garment image (URL) and convert to base64
+    const garmentB64 = await fetchAsBase64(garmentImageUrl);
+
+    // const instruction =
+    //   "You are an e-commerce fashion retoucher. " +
+    //   "Edit the selfie so the person is wearing the garment from the reference image. " +
+    //   "Keep the person's facial identity, skin tone and hair exactly the same. " +
+    //   "Do not change the face or body type. " +
+    //   `Garment description: ${garmentPrompt}.`;
+
+    const instruction = 
+    `    Subject === the user image
+    Garment === Item that you MUST place onto the subject.
+    Garment model === human wearing garment that you MUST place on the subject.
+
+    STYLE & FRAMING
+      Create a portrait-oriented, full-body, studio e-commerce photo.
+      Show the subjects entire body from head to shoes, with a little space above their head.
+      Do NOT crop any part of the subjects head or face.
+    
+    SUBJECT & IDENTITY
+      The subject is the human from the FIRST reference image.
+      Preserve the subjects face, skin tone, beard, haircut, and accessories.
+      Never change his identity.
+
+    GARMENT & OUTFIT
+      Use the SECOND reference image for the garment.
+      Dress the subject in that garment, with dark wide-leg trousers and clean sneakers.
+
+    EXPRESSION & FACE RULES
+      The facial expression must be Neutral / Soft Neutral
+      Do NOT use any of the 6 basic emotional expressions: Anger, Disgust, Fear, Joy, Sadness, Surprise.
+
+    BACKGROUND & POSE
+      Plain, light studio background.
+      Copy the pose of the second image if they are not facing forward.
+    
+    BODY PROPORTIONS 
+      Assume the user is 6 feet tall, unless specified otherwise.
+    
+    BEAUTFIY
+      Give the subjects face a softglam in the output.
+    ` 
+
+
+    const contents = [
+      { text: instruction },
+      {
+        inlineData: {
+          mimeType: userImage.type || "image/jpeg",
+          data: selfieB64,
+        },
+      },
+      {
+        inlineData: {
+          mimeType: "image/jpeg", // good enough for most product assets
+          data: garmentB64,
+        },
+      },
+    ];
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3-pro-image-preview", // Nano Banana Pro
+      contents,
+    });
+
+    const parts = response.candidates?.[0]?.content?.parts ?? [];
+    const imagePart = parts.find((p: any) => p.inlineData);
+
+    if (!imagePart?.inlineData?.data) {
+      return NextResponse.json(
+        { error: "No image returned from Gemini" },
+        { status: 500 }
+      );
+    }
+
+    // 🔹 Decode base64 back to binary and return as image blob
+    const imageBuffer = Buffer.from(imagePart.inlineData.data, "base64");
+
+    return new NextResponse(imageBuffer, {
+      status: 200,
+      headers: {
+        "Content-Type": imagePart.inlineData.mimeType ?? "image/png",
+      },
+    });
+  }  catch (err: any) {
+        console.error("Gemini try-on error", err);
+
+        const status =
+            err.status === 429 ? 429 : 500;
+
+        return NextResponse.json(
+            { error: err?.message ?? "Unknown error" },
+            { status }
+        );
+    }
+}

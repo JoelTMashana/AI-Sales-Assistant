@@ -35,7 +35,7 @@ export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
         r.description || r.title || "Clothing item"
       );
 
-      const res = await fetch("/api/try-on", {
+      const res = await fetch("/api/try-on-gemini", {
         method: "POST",
         body: formData,
       });
