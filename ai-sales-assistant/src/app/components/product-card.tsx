@@ -1,6 +1,59 @@
-import { ShoppingBasket } from "lucide-react";
+import { useState } from "react";
+import { ShoppingBasket, Shirt } from "lucide-react";
+import { useAppStore } from "@/lib/store";
 
 export const ProductCard = ({ r, sendItemToBasket, onClick }) => {
+  const mode = useAppStore((s) => s.mode);
+  const userImage = useAppStore((s) => s.userImage);
+  const tryOnEnabled = mode === "try-on";
+  const [isTryingOn, setIsTryingOn] = useState(false);
+
+  const handleTryOnClick = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!tryOnEnabled || !userImage) {
+      console.log("Try-on blocked. Enabled:", tryOnEnabled, "userImage:", !!userImage);
+      return;
+    }
+    if (!r.image) {
+      console.log("No product image URL on result:", r);
+      return;
+    }
+
+    try {
+      setIsTryingOn(true);
+
+      const formData = new FormData();
+      formData.append("userImage", userImage);            // selfie
+      formData.append("garmentImageUrl", r.image);        // product image URL
+      formData.append(
+        "garmentPrompt",
+        r.description || r.title || "Clothing item"
+      );
+
+      const res = await fetch("/api/try-on", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error("try-on failed", res.status, errText);
+        return;
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      console.log("Try-on image URL:", url);
+
+      // simplest way to verify: open in new tab
+      window.open(url, "_blank");
+    } catch (err) {
+      console.error("try-on error", err);
+    } finally {
+      setIsTryingOn(false);
+    }
+  };
+
   return (
     <div
       onClick={() => onClick?.(r)}
@@ -13,20 +66,37 @@ export const ProductCard = ({ r, sendItemToBasket, onClick }) => {
           className="object-cover w-full h-full"
         />
       </div>
+
       <div className="flex items-center justify-between px-3 py-2 overflow-hidden">
         <div className="flex flex-col flex-grow overflow-hidden pr-2">
           <p className="text-sm text-gray-800 truncate">{r.title}</p>
           <p className="text-sm text-gray-500">£{r.price}</p>
         </div>
-        <button
-          onClick={(e) => {
-            e.stopPropagation(); // don’t open overlay
-            sendItemToBasket(r, 1);
-          }}
-          className="cursor-pointer p-1 text-gray-500 hover:text-black transition flex-shrink-0"
-        >
-          <ShoppingBasket className="w-5 h-5" />
-        </button>
+
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              sendItemToBasket(r, 1);
+            }}
+            className="cursor-pointer p-1 text-gray-500 hover:text-black transition flex-shrink-0"
+          >
+            <ShoppingBasket className="w-5 h-5" />
+          </button>
+
+          <button
+            type="button"
+            disabled={!tryOnEnabled || isTryingOn}
+            onClick={handleTryOnClick}
+            className={`p-1 transition flex-shrink-0 ${
+              !tryOnEnabled || isTryingOn
+                ? "cursor-not-allowed text-gray-300"
+                : "cursor-pointer text-gray-700 hover:text-black"
+            }`}
+          >
+            <Shirt className="w-5 h-5" />
+          </button>
+        </div>
       </div>
     </div>
   );

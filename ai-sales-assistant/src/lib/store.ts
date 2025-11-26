@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type Mode = "shop" | "recreate" | "occasion";
+type Mode = "shop" | "recreate" | "occasion" | "try-on";
 
 type Message = {
   message: string;
@@ -38,6 +38,9 @@ interface AppState {
 
   mode: Mode;
   setMode: (m: Mode) => void;
+  
+  userImage: File | null;
+  setUserImage: (file: File | null) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -73,4 +76,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   mode: "shop",
   setMode: (m) => set({ mode: m }),
+
+  userImage: null,
+  setUserImage: (file) => set({ userImage: file }),
 }));
