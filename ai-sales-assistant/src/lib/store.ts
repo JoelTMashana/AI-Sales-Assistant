@@ -41,6 +41,9 @@ interface AppState {
   
   userImage: File | null;
   setUserImage: (file: File | null) => void;
+
+  tryOnImage: Blob | null;
+  setTryOnImage: (blob: Blob | null) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -79,4 +82,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   userImage: null,
   setUserImage: (file) => set({ userImage: file }),
+
+  tryOnImage: null,
+  setTryOnImage: (blob) => set({ tryOnImage: blob }),
 }));

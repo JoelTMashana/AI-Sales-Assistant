@@ -46,6 +46,12 @@ export async function generateTryOn({
     "${garmentPrompt}"
     Dress him in that garment with dark wide-leg trousers and clean sneakers.
     Plain light studio background, straight-on pose.
+    DO NOT give pull any of the 6 emotional facial expressions (e.g. Anger, Disgust, Fear, Joy, Sadness, Surprise).
+    The facial expression should always be Neutral Expression / Soft Neutral.
+    Never base the facial output on the face of the garment model. Only the use the user image as reference.
+
+    Body proportions:
+      Assume the user if 6 foot unless told otherwise.
   `.trim();
 
   const result = await openai.images.edit({
