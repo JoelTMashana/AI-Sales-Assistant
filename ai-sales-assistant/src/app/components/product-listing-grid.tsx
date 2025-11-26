@@ -8,7 +8,8 @@ export const ProductListingGrid = ({
     visibleResults,
     gridContainerRef,
     sendItemToBasket,
-    onProductClick
+    onProductClick,
+    onTryOnReady
   }) => {
 
     return (
@@ -41,6 +42,7 @@ export const ProductListingGrid = ({
                         r={r} 
                         sendItemToBasket={sendItemToBasket}
                         onClick={() => onProductClick?.(r)} 
+                        onTryOnReady={onTryOnReady}
                       />
                     ))}
                   </div>
@@ -60,7 +62,8 @@ export const ProductListingGrid = ({
                           key={i} 
                           r={r} 
                           sendItemToBasket={sendItemToBasket}
-                          onClick={() => onProductClick?.(r)} 
+                          onClick={() => onProductClick?.(r)}
+                          onTryOnReady={onTryOnReady} 
                         />
                       ))}
                     </div>

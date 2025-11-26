@@ -1,40 +1,28 @@
 import { useState } from "react";
 import { ShoppingBasket, Shirt } from "lucide-react";
 import { useAppStore } from "@/lib/store";
-import { TryOnOverlay } from "./try-on-overlay";
 
-export const ProductCard = ({ r, sendItemToBasket, onClick }) => {
+export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
   const mode = useAppStore((s) => s.mode);
   const userImage = useAppStore((s) => s.userImage);
   const tryOnEnabled = mode === "try-on";
 
   const [isTryingOn, setIsTryingOn] = useState(false);
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
-  const [isTryOnOverlayOpen, setIsTryOnOverlayOpen] = useState(false);
 
   const handleTryOnClick = async (e: React.MouseEvent) => {
     e.stopPropagation();
 
-    if (!tryOnEnabled) {
-      console.log("Try-on disabled (mode not 'try-on').");
-      return;
-    }
+    if (!tryOnEnabled) return;
+    if (!userImage) return;
 
-    if (!userImage) {
-      console.log("No userImage set yet – upload a selfie first.");
-      return;
-    }
-
-    // ✅ If we already have a blob, just open the overlay
+    // If we already have a blob, just open overlay
     if (tryOnBlob) {
-      setIsTryOnOverlayOpen(true);
+      onTryOnReady?.(tryOnBlob);
       return;
     }
 
-    if (!r.image) {
-      console.log("No product image URL on result:", r);
-      return;
-    }
+    if (!r.image) return;
 
     try {
       setIsTryingOn(true);
@@ -61,10 +49,8 @@ export const ProductCard = ({ r, sendItemToBasket, onClick }) => {
       const blob = await res.blob();
       setTryOnBlob(blob);
 
-      // ✅ Open overlay as soon as the image is ready
-      setIsTryOnOverlayOpen(true);
-
-      console.log("Generated try-on blob:", blob);
+      // 🔹 Tell Home to show overlay with this blob
+      onTryOnReady?.(blob);
     } catch (err) {
       console.error("try-on error", err);
     } finally {
@@ -124,12 +110,6 @@ export const ProductCard = ({ r, sendItemToBasket, onClick }) => {
           </div>
         </div>
       </div>
-
-      <TryOnOverlay
-        open={isTryOnOverlayOpen}
-        imageBlob={tryOnBlob}
-        onClose={() => setIsTryOnOverlayOpen(false)}
-      />
     </>
   );
 };

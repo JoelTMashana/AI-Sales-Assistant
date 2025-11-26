@@ -21,7 +21,7 @@ export const TryOnOverlay = ({ open, imageBlob, onClose }) => {
   if (!open || !imageBlob || !url) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center">
+    <div className="absolute inset-0 z-50 bg-black/60 flex items-center justify-center">
       <div className="relative bg-white rounded-xl max-h-[90vh] max-w-[90vw] flex flex-col">
         <button
           onClick={onClose}

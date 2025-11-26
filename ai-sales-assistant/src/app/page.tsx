@@ -5,7 +5,8 @@ import { useAppStore } from "@/lib/store";
 import { MainNavigation } from "./components/main-nav";
 import { ProductListingGrid } from "./components/product-listing-grid";
 import { ChatSection } from "./components/chat-section";
-import { ProductOverlay } from "./components/product-overlay"; // new
+import { ProductOverlay } from "./components/product-overlay";
+import { TryOnOverlay } from "./components/try-on-overlay";
 import "./style.css";
 
 export default function Home() {
@@ -27,15 +28,30 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
-  // optional: track what they’ve browsed
+  
   const [viewedProducts, setViewedProducts] = useState<any[]>([]);
+  const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
+  const [isTryOnOverlayOpen, setIsTryOnOverlayOpen] = useState(false);
+
+
+  // Related to try on
+
+  const handleOpenTryOnOverlay = (blob: Blob) => {
+    setTryOnBlob(blob);
+    setIsTryOnOverlayOpen(true);
+  };
+
+  const handleCloseTryOnOverlay = () => {
+    setIsTryOnOverlayOpen(false);
+    setTryOnBlob(null);
+  };
+
 
   const handleProductClick = (product: any) => {
     setSelectedProduct(product);
     setIsOverlayOpen(true);
 
-    // optional: keep a lightweight browsing history for later
-    setViewedProducts((prev) => {
+    setViewedProducts((prev) => { // Sets browsing history
       if (prev.find((p) => p.id === product.id)) return prev;
       return [
         ...prev,
@@ -349,7 +365,8 @@ const sendItemToBasket = async (productIn, quant) => {
           visibleResults={visibleResults}
           gridContainerRef={gridContainerRef}
           sendItemToBasket={sendItemToBasket}
-          onProductClick={handleProductClick}   // NEW
+          onProductClick={handleProductClick}
+          onTryOnReady={handleOpenTryOnOverlay}    
         />
 
         {/* Overlay only covers this column, not chat */}
@@ -357,6 +374,13 @@ const sendItemToBasket = async (productIn, quant) => {
           open={isOverlayOpen}
           product={selectedProduct}
           onClose={handleCloseOverlay}
+        />
+
+
+        <TryOnOverlay
+          open={isTryOnOverlayOpen}
+          imageBlob={tryOnBlob}
+          onClose={handleCloseTryOnOverlay}
         />
       </div>
 
