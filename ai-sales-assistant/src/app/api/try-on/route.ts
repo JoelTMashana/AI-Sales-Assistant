@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { generateTryOn } from "@/lib/tryOnCore";
+import { cropGarmentTop } from "@/lib/cropGarmentTop";
 
 export const runtime = "nodejs";
 
@@ -11,6 +12,16 @@ export async function POST(req: Request) {
     const garmentImageUrl = formData.get("garmentImageUrl") as string | null;
     const garmentPrompt = (formData.get("garmentPrompt") as string) ?? "";
 
+    console.log('This is the one that is firing');
+      
+    try {
+      const croppedPath = await cropGarmentTop(garmentImageUrl);
+      console.log("Cropped garment stored at:", croppedPath);
+    } catch (err) {
+      console.error("Cropping failed (non-fatal):", err);
+    } 
+     
+  
     if (!(userImage instanceof File)) {
       return NextResponse.json(
         { error: "userImage file is required" },
