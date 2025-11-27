@@ -63,11 +63,13 @@ export async function POST(req: NextRequest) {
     SUBJECT & IDENTITY
       The subject is the human from the FIRST reference image.
       Preserve the subjects face, skin tone, beard, haircut, and accessories.
-      Never change his identity.
 
     GARMENT & OUTFIT
       Use the SECOND reference image for the garment.
-      Dress the subject in that garment, with dark wide-leg trousers and clean sneakers.
+      Dress the subject in that garment:
+        If its an upper body garment, dress with dark wide-leg trousers and clean sneakers.
+        If its a lower body garment, dress with a boxy white tee.
+        if its foot wear, dress with dark wide-leg trousers and clean sneakers and a boxy white tee.
 
     EXPRESSION & FACE RULES
       The facial expression must be Neutral / Soft Neutral
