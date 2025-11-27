@@ -32,14 +32,21 @@ export default function Home() {
   const [viewedProducts, setViewedProducts] = useState<any[]>([]);
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
   const [isTryOnOverlayOpen, setIsTryOnOverlayOpen] = useState(false);
+  const [tryOnCache, setTryOnCache] = useState<Record<string, Blob>>({});
 
 
   // Related to try on
 
-  const handleOpenTryOnOverlay = (blob: Blob) => {
-    setTryOnBlob(blob);
-    setIsTryOnOverlayOpen(true);
-  };
+  const handleTryOnReady = (productId: string | number, blob: Blob) => {
+  setTryOnCache((prev) => ({
+    ...prev,
+    [String(productId)]: blob,
+  }));
+
+  setTryOnBlob(blob);
+  setIsTryOnOverlayOpen(true);
+};
+
 
   const handleCloseTryOnOverlay = () => {
     setIsTryOnOverlayOpen(false);
@@ -366,7 +373,8 @@ const sendItemToBasket = async (productIn, quant) => {
           gridContainerRef={gridContainerRef}
           sendItemToBasket={sendItemToBasket}
           onProductClick={handleProductClick}
-          onTryOnReady={handleOpenTryOnOverlay}    
+          onTryOnReady={handleTryOnReady}
+          tryOnCache={tryOnCache}    
         />
 
         {/* Overlay only covers this column, not chat */}

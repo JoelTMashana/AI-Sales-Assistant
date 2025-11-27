@@ -9,7 +9,8 @@ export const ProductListingGrid = ({
     gridContainerRef,
     sendItemToBasket,
     onProductClick,
-    onTryOnReady
+    onTryOnReady,
+    tryOnCache
   }) => {
 
     return (
@@ -43,6 +44,7 @@ export const ProductListingGrid = ({
                         sendItemToBasket={sendItemToBasket}
                         onClick={() => onProductClick?.(r)} 
                         onTryOnReady={onTryOnReady}
+                        cachedBlob={tryOnCache?.[String(r.id)]}
                       />
                     ))}
                   </div>
@@ -63,7 +65,8 @@ export const ProductListingGrid = ({
                           r={r} 
                           sendItemToBasket={sendItemToBasket}
                           onClick={() => onProductClick?.(r)}
-                          onTryOnReady={onTryOnReady} 
+                          onTryOnReady={onTryOnReady}
+                          cachedBlob={tryOnCache?.[String(r.id)]} 
                         />
                       ))}
                     </div>

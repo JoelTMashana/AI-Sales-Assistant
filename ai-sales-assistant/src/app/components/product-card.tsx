@@ -2,7 +2,13 @@ import { useState } from "react";
 import { ShoppingBasket, Shirt } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 
-export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
+export const ProductCard = ({
+  r,
+  sendItemToBasket,
+  onClick,
+  onTryOnReady,
+  cachedBlob,
+}) => {
   const mode = useAppStore((s) => s.mode);
   const userImage = useAppStore((s) => s.userImage);
   const tryOnEnabled = mode === "try-on";
@@ -16,9 +22,9 @@ export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
     if (!tryOnEnabled) return;
     if (!userImage) return;
 
-    // If we already have a blob, just open overlay
-    if (tryOnBlob) {
-      onTryOnReady?.(tryOnBlob);
+    // If we already have a cached blob, just open overlay
+    if (cachedBlob) {
+      onTryOnReady?.(r.id, cachedBlob);
       return;
     }
 
@@ -49,7 +55,8 @@ export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
       const blob = await res.blob();
       setTryOnBlob(blob);
 
-      onTryOnReady?.(blob);
+       // Tell parent: cache this + open overlay
+      onTryOnReady?.(r.id, blob);
     } catch (err) {
       console.error("try-on error", err);
     } finally {
@@ -57,7 +64,7 @@ export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
     }
   };
 
-  const isReady = !!tryOnBlob;
+  const isReady = !!cachedBlob; // keep for button styling
 
   return (
     <>
