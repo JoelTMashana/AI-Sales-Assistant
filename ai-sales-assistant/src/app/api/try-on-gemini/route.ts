@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY!, // or just `new GoogleGenAI({})` if env is set
+  apiKey: process.env.GEMINI_API_KEY!,
 });
 
 async function fetchAsBase64(url: string) {
@@ -81,8 +81,21 @@ export async function POST(req: NextRequest) {
       Assume the user is 6 feet tall, unless specified otherwise.
     
     BEAUTFIY
-      Give the subjects face a softglam in the output.
-    ` 
+        Give the subjects face a softglam in the output.
+        When rendering the user, subtly amplify their existing strengths without changing their identity.
+        
+        If present, gently accentuate:
+            Deep-set or “hunter” eyes with a clean canthal tilt and defined brows.
+            A sharp jawline, strong chin, and good lower-third structure.
+            Clear cheekbones, a compact midface, and light hollowing in the cheeks.
+            A straight, proportional nose that fits the rest of the face.
+            Balanced lips (fuller bottom lip, slight upturn at the corners).
+            Clear, even skin tone with healthy contrast and bright eye whites.
+            Thick, well-kept hair and any flattering beard or stubble shape.
+            Broad shoulders, V-taper torso, athletic but realistic proportions.
+            Overall facial symmetry, masculine dimorphism, and harmony of features.
+            Do not invent new traits; only enhance what is already visible in the reference image.
+        ` 
 
 
     const contents = [
@@ -116,7 +129,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 🔹 Decode base64 back to binary and return as image blob
+    // Decode base64 back to binary and return as image blob
     const imageBuffer = Buffer.from(imagePart.inlineData.data, "base64");
 
     return new NextResponse(imageBuffer, {
