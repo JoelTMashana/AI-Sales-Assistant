@@ -88,9 +88,23 @@ export async function POST(req: NextRequest) {
     
     BEAUTFIY
         Give the subjects face a softglam in the output.
-        When rendering the user, subtly amplify their existing strengths without changing their identity.
+        When rendering the user, subtly enhance their existing attractive traits without changing who they are.
+
+        When the subject is female, or feminine:
+          If present, gently accentuate:
+            Large or almond-shaped eyes, making them bright and defined, framed by clean, well-shaped brows.
+            A neat, proportional nose (especially if it’s small, straight, or slightly upturned).
+            Full lips with a clear Cupid’s bow and a soft natural gloss; straight, white-looking teeth.
+            High or defined cheekbones and a softly feminine jawline (no harsh masculinization).
+            Clear, even, luminous skin on face and body with minimal visible texture or discoloration.
+            Healthy, well-kept hair (length, texture, and colour matching the reference style) with a smooth, glossy finish.
+            A slim, toned silhouette with a defined waist and natural curves where they already exist.
+            Overall harmony: youthful, feminine proportions with coherent makeup, grooming, and styling that fit the user’s visible aesthetic.
+            Do not invent new features or change bone structure; only polish and slightly amplify what is already visible in the reference image.
+            When rendering the user, subtly amplify their existing strengths without changing their identity.
         
-        If present, gently accentuate:
+        When the subject is male or masculine:
+          If present, gently accentuate:
             Deep-set or “hunter” eyes with a clean canthal tilt and defined brows.
             A sharp jawline, strong chin, and good lower-third structure.
             Clear cheekbones, a compact midface, and light hollowing in the cheeks.
@@ -101,6 +115,8 @@ export async function POST(req: NextRequest) {
             Broad shoulders, V-taper torso, athletic but realistic proportions.
             Overall facial symmetry, masculine dimorphism, and harmony of features.
             Do not invent new traits; only enhance what is already visible in the reference image.
+          
+       
         ` 
 
 
