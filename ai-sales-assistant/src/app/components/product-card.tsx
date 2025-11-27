@@ -49,7 +49,6 @@ export const ProductCard = ({ r, sendItemToBasket, onClick, onTryOnReady }) => {
       const blob = await res.blob();
       setTryOnBlob(blob);
 
-      // 🔹 Tell Home to show overlay with this blob
       onTryOnReady?.(blob);
     } catch (err) {
       console.error("try-on error", err);

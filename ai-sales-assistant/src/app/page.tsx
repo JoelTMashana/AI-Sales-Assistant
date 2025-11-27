@@ -379,7 +379,7 @@ const sendItemToBasket = async (productIn, quant) => {
 
         <TryOnOverlay
           open={isTryOnOverlayOpen}
-          imageBlob={tryOnBlob}
+          imageBlob={tryOnBlob} // This is where the blob gets set to the overlay
           onClose={handleCloseTryOnOverlay}
         />
       </div>

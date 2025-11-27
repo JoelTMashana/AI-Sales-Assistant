@@ -38,7 +38,7 @@ export const ProductListingGrid = ({
                   >
                     {visibleResults.map((r, i) => (
                       <ProductCard 
-                        key={i} 
+                        key={r.id} 
                         r={r} 
                         sendItemToBasket={sendItemToBasket}
                         onClick={() => onProductClick?.(r)} 
@@ -59,7 +59,7 @@ export const ProductListingGrid = ({
                     >
                       {incomingResults.map((r, i) => (
                         <ProductCard 
-                          key={i} 
+                          key={r.id} 
                           r={r} 
                           sendItemToBasket={sendItemToBasket}
                           onClick={() => onProductClick?.(r)}

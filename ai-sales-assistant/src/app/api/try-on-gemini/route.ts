@@ -36,12 +36,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 🔹 Convert selfie file to base64
+    // Convert selfie file to base64
     const selfieArrayBuffer = await userImage.arrayBuffer();
     const selfieB64 = Buffer.from(selfieArrayBuffer).toString("base64");
 
-    // 🔹 Fetch garment image (URL) and convert to base64
+    // Fetch garment image (URL) and convert to base64
     const garmentB64 = await fetchAsBase64(garmentImageUrl);
+
+    /**
+     * This prompt seems to make sure model looks identical to me
+     */
 
     // const instruction =
     //   "You are an e-commerce fashion retoucher. " +
