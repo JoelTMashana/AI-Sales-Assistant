@@ -168,7 +168,7 @@ export async function POST(req: NextRequest) {
       },
     });
   }  catch (err: any) {
-        console.error("Gemini try-on error", err);
+        console.error("Try-on error", err);
 
         const status =
             err.status === 429 ? 429 : 500;
