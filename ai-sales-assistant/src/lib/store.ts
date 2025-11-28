@@ -11,6 +11,14 @@ type Message = {
   hidden?: boolean;
 };
 
+type ToastType = "error" | "success" | "info";
+
+type ToastState = {
+  type: ToastType;
+  message: string;
+} | null;
+
+
 interface AppState {
   results: any[];
   setResults: (results: any[]) => void;
@@ -44,7 +52,12 @@ interface AppState {
 
   tryOnImage: Blob | null;
   setTryOnImage: (blob: Blob | null) => void;
+
+  toast: ToastState;
+  setToast: (toast: ToastState) => void;
 }
+
+
 
 export const useAppStore = create<AppState>((set) => ({
   results: [],
@@ -85,4 +98,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   tryOnImage: null,
   setTryOnImage: (blob) => set({ tryOnImage: blob }),
+
+  toast: null,
+  setToast: (toast) => set({ toast }),
 }));

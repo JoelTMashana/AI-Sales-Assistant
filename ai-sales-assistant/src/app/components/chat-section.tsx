@@ -32,7 +32,7 @@ export const ChatSection = (props: ChatSectionProps) => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setUserImage(file);              // store globally
+      setUserImage(file); // store globally
       console.log("Selected image:", file);
     }
   };

@@ -11,58 +11,96 @@ export const ProductCard = ({
 }) => {
   const mode = useAppStore((s) => s.mode);
   const userImage = useAppStore((s) => s.userImage);
+  const setToast = useAppStore((s) => s.setToast);
+
   const tryOnEnabled = mode === "try-on";
 
   const [isTryingOn, setIsTryingOn] = useState(false);
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
 
   const handleTryOnClick = async (e: React.MouseEvent) => {
-    e.stopPropagation();
+  e.stopPropagation();
 
-    if (!tryOnEnabled) return;
-    if (!userImage) return;
+  if (!tryOnEnabled) {
+    setToast({
+      type: "info",
+      message: "Switch to Try-On mode first to use this.",
+    });
+    return;
+  }
 
-    // If we already have a cached blob, just open overlay
-    if (cachedBlob) {
-      onTryOnReady?.(r.id, cachedBlob);
+  if (!userImage) {
+    setToast({
+      type: "error",
+      message: "Upload a selfie first before trying on.",
+    });
+    return;
+  }
+
+  if (!r.image) {
+    setToast({
+      type: "error",
+      message: "This product has no image available for try-on.",
+    });
+    return;
+  }
+
+  // If we already have a cached blob, just open overlay
+  if (cachedBlob) {
+    onTryOnReady?.(r.id, cachedBlob);
+    return;
+  }
+
+  try {
+    setIsTryingOn(true);
+
+    const formData = new FormData();
+    formData.append("userImage", userImage);
+    formData.append("garmentImageUrl", r.image);
+    formData.append(
+      "garmentPrompt",
+      r.description || r.title || "Clothing item"
+    );
+
+    const res = await fetch("/api/fail", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!res.ok) {
+      // Try to read the { error } from your route
+      let message = "Try-on failed. Please try again.";
+      try {
+        const data = await res.json();
+        if (data?.error) message = data.error;
+      } catch {
+        // ignore JSON parse issues, fall back to generic message
+      }
+
+      console.error("try-on failed", res.status);
+      setToast({ type: "error", message });
       return;
     }
 
-    if (!r.image) return;
+    const blob = await res.blob();
+    setTryOnBlob(blob);
 
-    try {
-      setIsTryingOn(true);
-
-      const formData = new FormData();
-      formData.append("userImage", userImage);
-      formData.append("garmentImageUrl", r.image);
-      formData.append(
-        "garmentPrompt",
-        r.description || r.title || "Clothing item"
-      );
-
-      const res = await fetch("/api/try-on-gemini", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const errText = await res.text().catch(() => "");
-        console.error("try-on failed", res.status, errText);
-        return;
-      }
-
-      const blob = await res.blob();
-      setTryOnBlob(blob);
-
-       // Tell parent: cache this + open overlay
+    // Tell parent: cache this + open overlay
       onTryOnReady?.(r.id, blob);
+
+      // optional:
+      // setToast({ type: "success", message: "Try-on ready!" });
     } catch (err) {
       console.error("try-on error", err);
+      setToast({
+        type: "error",
+        message: "Something went wrong with try-on. Please try again.",
+      });
     } finally {
       setIsTryingOn(false);
     }
   };
+
 
   const isReady = !!cachedBlob; // keep for button styling
 
@@ -99,16 +137,16 @@ export const ProductCard = ({
 
             <button
               type="button"
-              disabled={!tryOnEnabled || isTryingOn}
+              disabled={isTryingOn} // ← only block clicks while request in flight
               onClick={handleTryOnClick}
               className={`p-1 transition flex-shrink-0 rounded-full ${
-                !tryOnEnabled
-                  ? "cursor-not-allowed text-gray-300"
-                  : isTryingOn
+                isTryingOn
                   ? "cursor-wait text-gray-400 animate-pulse"
                   : isReady
                   ? "cursor-pointer bg-black text-white"
-                  : "cursor-pointer text-gray-700 hover:text-black"
+                  : tryOnEnabled
+                  ? "cursor-pointer text-gray-700 hover:text-black"
+                  : "cursor-pointer text-gray-400 hover:text-gray-600" // clickable but “softer”
               }`}
             >
               <Shirt className="w-5 h-5" />

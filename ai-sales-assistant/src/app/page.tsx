@@ -7,6 +7,7 @@ import { ProductListingGrid } from "./components/product-listing-grid";
 import { ChatSection } from "./components/chat-section";
 import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
+import { Toast } from "./components/toast";
 import "./style.css";
 
 export default function Home() {
@@ -404,6 +405,8 @@ const sendItemToBasket = async (productIn, quant) => {
         setQuery={setQuery}
         sendChat={sendChat}
       />
+
+      <Toast />
     </main>
   );
 }

@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
 
     if (!imagePart?.inlineData?.data) {
       return NextResponse.json(
-        { error: "No image returned from Gemini" },
+        { error: "No image returned from try on model" },
         { status: 500 }
       );
     }
