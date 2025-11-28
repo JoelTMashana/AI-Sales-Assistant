@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     const garmentPrompt =
       (formData.get("garmentPrompt") as string | null) ?? "Clothing item";
 
-  
+
     if (
       !(userImage instanceof File) ||
       userImage.size === 0 ||                         
@@ -34,9 +34,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!garmentImageUrl || typeof garmentImageUrl !== "string") {
+    const garmentUrlError = validateGarmentUrl(garmentImageUrl);
+    if (garmentUrlError) {
       return NextResponse.json(
-        { error: "Missing garmentImageUrl" },
+        { error: garmentUrlError },
         { status: 400 }
       );
     }
@@ -129,7 +130,7 @@ export async function POST(req: NextRequest) {
             Broad shoulders, V-taper torso, athletic but realistic proportions.
             Overall facial symmetry, masculine dimorphism, and harmony of features.
             Do not invent new traits; only enhance what is already visible in the reference image.
-        ` 
+        `;
 
 
     const contents = [
@@ -172,15 +173,50 @@ export async function POST(req: NextRequest) {
         "Content-Type": imagePart.inlineData.mimeType ?? "image/png",
       },
     });
-  }  catch (err: any) {
-        console.error("Try-on error", err);
 
-        const status =
-            err.status === 429 ? 429 : 500;
+  } catch (err: any) {
+      console.error("Try-on error", err);
 
-        return NextResponse.json(
-            { error: err?.message ?? "Unknown error" },
-            { status }
-        );
+      let status = 500;
+      let message = "Something went wrong with try-on.";
+
+      const rawMessage = String(err?.message ?? "").toLowerCase();
+
+      if (rawMessage.includes("failed to fetch image")) {
+        message = "Could not download the garment image. Please check the product image URL.";
+      } else if (rawMessage.includes("fetch failed")) {
+        message = "Could not reach the garment image server. Please check the product image URL.";
+      }
+
+      if (err?.status === 429) {
+        status = 429;
+        message = "The try-on model is temporarily rate limited. Please try again in a moment.";
+      }
+
+      return NextResponse.json({ error: message }, { status });
     }
+}
+
+
+const ALLOWED_IMAGE_HOSTS = (process.env.ALLOWED_IMAGE_HOSTS ?? "")
+  .split(",")
+  .map((h) => h.trim())
+  .filter(Boolean);
+
+function validateGarmentUrl(urlStr: string): string | null {
+  try {
+    const url = new URL(urlStr);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return "Garment image URL must use http or https.";
+    }
+
+    if (ALLOWED_IMAGE_HOSTS.length > 0 && !ALLOWED_IMAGE_HOSTS.includes(url.hostname)) {
+      return "Garment image URL is not from an allowed host.";
+    }
+
+    return null;
+  } catch {
+    return "Garment image URL is not a valid URL.";
+  }
 }
