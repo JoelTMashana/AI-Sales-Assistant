@@ -22,10 +22,11 @@ export async function POST(req: NextRequest) {
     const garmentPrompt =
       (formData.get("garmentPrompt") as string | null) ?? "Clothing item";
 
+  
     if (
       !(userImage instanceof File) ||
-      userImage.size === 0 ||                            // empty upload
-      !userImage.type?.startsWith("image/")              // not an image
+      userImage.size === 0 ||                         
+      !userImage.type?.startsWith("image/") // Postman rejects this but real browser passes           
     ) {
       return NextResponse.json(
         { error: "Missing or invalid userImage" },
