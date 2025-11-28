@@ -64,7 +64,8 @@ export async function POST(req: NextRequest) {
     Female === Biological Female / Assigned Female at birth
 
     NEVER use the garment models face as reference in your output.
-    ONLY use the subects face. Your priority is to preserve their identity.
+    ONLY use the subjects face. Your priority is to preserve their identity.
+
 
     STYLE & FRAMING
       Create a portrait-oriented, full-body, studio e-commerce photo.
