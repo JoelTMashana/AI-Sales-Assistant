@@ -62,7 +62,7 @@ export const ProductCard = ({
       r.description || r.title || "Clothing item"
     );
 
-    const res = await fetch("/api/fail", {
+    const res = await fetch("/api/try-on", {
       method: "POST",
       body: formData,
     });
