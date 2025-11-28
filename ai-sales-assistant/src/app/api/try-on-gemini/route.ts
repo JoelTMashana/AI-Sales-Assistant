@@ -55,9 +55,16 @@ export async function POST(req: NextRequest) {
     //   `Garment description: ${garmentPrompt}.`;
 
     const instruction = 
-    `    Subject === the user image
+    `  
+    *** Key terminology ***   
+    Subject === the user image
     Garment === Item that you MUST place onto the subject.
     Garment model === human wearing garment that you MUST place on the subject.
+    Male === Biological Male / Assigned Male at birth
+    Female === Biological Female / Assigned Female at birth
+
+    NEVER use the garment models face as reference in your output.
+    ONLY use the subects face. Your priority is to preserve their identity.
 
     STYLE & FRAMING
       Create a portrait-oriented, full-body, studio e-commerce photo.
@@ -70,10 +77,11 @@ export async function POST(req: NextRequest) {
 
     GARMENT & OUTFIT
       Use the SECOND reference image for the garment.
-      Dress the subject in that garment:
-        If its an upper body garment, dress with dark wide-leg trousers and clean sneakers.
-        If its a lower body garment, dress with a boxy white tee.
-        if its foot wear, dress with dark wide-leg trousers and clean sneakers and a boxy white tee.
+
+      Only If the model is Male or Masculine,
+        dress the subject in that garment:
+          if its foot wear, dress with dark wide-leg trousers and clean sneakers and a boxy white tee.
+          Otherwise already use the full outfit.
 
     EXPRESSION & FACE RULES
       The facial expression must be Neutral / Soft Neutral
@@ -115,8 +123,6 @@ export async function POST(req: NextRequest) {
             Broad shoulders, V-taper torso, athletic but realistic proportions.
             Overall facial symmetry, masculine dimorphism, and harmony of features.
             Do not invent new traits; only enhance what is already visible in the reference image.
-          
-       
         ` 
 
 
