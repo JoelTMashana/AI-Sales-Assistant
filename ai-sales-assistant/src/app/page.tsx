@@ -21,6 +21,8 @@ export default function Home() {
     isLoading, setIsLoading,
     isTyping, setIsTyping,
     mode, setMode,
+    isTryingOn,
+    setToast,
   } = useAppStore();
 
   const initialLoadRef = useRef(true);
@@ -203,6 +205,17 @@ export default function Home() {
   const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
   const sendChat = async () => {
+
+    if (isTryingOn) {
+      setToast({
+        type: "info",
+        message: "Please wait for the try-on to finish before sending a new message.",
+      });
+      return;
+    }
+
+    if (!query.trim()) return;
+
     // Add user message to chat
     const userMessage = {
       message: query,
