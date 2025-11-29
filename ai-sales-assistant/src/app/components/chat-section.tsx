@@ -28,6 +28,9 @@ export const ChatSection = (props: ChatSectionProps) => {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const setUserImage = useAppStore((s) => s.setUserImage);
+  const setToast = useAppStore((s) => s.setToast);
+
+  const isTryingOn = useAppStore((s) => s.isTryingOn);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -36,16 +39,35 @@ export const ChatSection = (props: ChatSectionProps) => {
       console.log("Selected image:", file);
     }
   };
+
+  const handleModeChange = (
+    e: React.ChangeEvent<HTMLSelectElement>
+  ) => {
+    const nextMode = e.target.value as
+      | "shop"
+      | "recreate"
+      | "occasion"
+      | "try-on";
+
+    if (isTryingOn) {
+
+      setToast({
+        type: "info",
+        message: "Please wait for the try-on to finish before changing mode.",
+      });
+
+      return;
+    }
+
+    setMode(nextMode);
+  };
+
   return (
     <section className="w-[25%] flex flex-col h-screen">
       <div className="z-10 ml-6 mt-17">
         <select
           value={mode}
-          onChange={(e) =>
-            setMode(
-              e.target.value as "shop" | "recreate" | "occasion" | "try-on"
-            )
-          }
+          onChange={handleModeChange}
           className="text-xs rounded-md border px-2 py-1 bg-white"
         >
           <option value="shop">Shop</option>
