@@ -68,13 +68,18 @@ export const ProductCard = ({
     });
 
     if (!res.ok) {
-      // Try to read the { error } from your route
       let message = "Try-on failed. Please try again.";
-      try {
-        const data = await res.json();
-        if (data?.error) message = data.error;
-      } catch {
-        // ignore JSON parse issues, fall back to generic message
+      console.log('staus', res.status)
+      if (res.status === 429) {
+        message =
+          "The try-on model is busy / rate-limited. Please try again in a moment.";
+      } else {
+          try {
+            const data = await res.json();
+            if (data?.error) message = data.error;
+        } catch {
+            // ignore JSON parse issues
+        }
       }
 
       console.error("try-on failed", res.status);
