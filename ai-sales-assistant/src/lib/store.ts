@@ -55,6 +55,9 @@ interface AppState {
 
   toast: ToastState;
   setToast: (toast: ToastState) => void;
+
+  isTryingOn: boolean;
+  setIsTryingOn: (v: boolean) => void;
 }
 
 
@@ -101,4 +104,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   toast: null,
   setToast: (toast) => set({ toast }),
+
+  isTryingOn: false,
+  setIsTryingOn: (v) => set({ isTryingOn: v }),
 }));

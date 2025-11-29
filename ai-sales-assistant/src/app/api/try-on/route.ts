@@ -18,10 +18,12 @@ export async function POST(req: NextRequest) {
     const formData = await req.formData();
 
     const userImage = formData.get("userImage");
-    const garmentImageUrl = formData.get("garmentImageUrl");
+    const garmentImageUrlEntry = formData.get("garmentImageUrl");
     const garmentPrompt =
       (formData.get("garmentPrompt") as string | null) ?? "Clothing item";
 
+    console.log('garmentImageUrlEntry: ', garmentImageUrlEntry);
+    console.log('type: ', typeof garmentImageUrlEntry);
 
     if (
       !(userImage instanceof File) ||
@@ -34,13 +36,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const garmentUrlError = validateGarmentUrl(garmentImageUrl);
-    if (garmentUrlError) {
+    // Narrow garmentImageUrl to a string otherwise type script screams
+    if (!garmentImageUrlEntry || typeof garmentImageUrlEntry !== "string") {
       return NextResponse.json(
-        { error: garmentUrlError },
+        { error: "Missing garmentImageUrl" },
         { status: 400 }
       );
     }
+
+    const garmentImageUrl = garmentImageUrlEntry;
+
+    // const garmentUrlError = validateGarmentUrl(garmentImageUrl);
+    // if (garmentUrlError) {
+    //   return NextResponse.json(
+    //     { error: garmentUrlError },
+    //     { status: 400 }
+    //   );
+    // }
 
     // Convert selfie file to base64
     const selfieArrayBuffer = await userImage.arrayBuffer();
@@ -72,7 +84,6 @@ export async function POST(req: NextRequest) {
     NEVER use the garment models face as reference in your output.
     ONLY use the subjects face. Your priority is to preserve their identity.
 
-
     STYLE & FRAMING
       Create a portrait-oriented, full-body, studio e-commerce photo.
       Show the subjects entire body from head to shoes, with a little space above their head.
@@ -96,15 +107,15 @@ export async function POST(req: NextRequest) {
 
     BACKGROUND & POSE
       Plain, light studio background.
-      Copy the pose of the second image if they are not facing forward.
+      ONLY if the garment model is faced backwards should your copy their pose.
+      Otherwise always face forward.
     
     BODY PROPORTIONS 
       Assume the user is 6 feet tall, unless specified otherwise.
-    
-    BEAUTFIY
-        Give the subjects face a softglam in the output.
-        When rendering the user, subtly enhance their existing attractive traits without changing who they are.
 
+    BEAUTFIY
+
+        When rendering the user, subtly enhance their existing attractive traits without changing who they are.
         When the subject is female, or feminine:
           If present, gently accentuate:
             Large or almond-shaped eyes, making them bright and defined, framed by clean, well-shaped brows.

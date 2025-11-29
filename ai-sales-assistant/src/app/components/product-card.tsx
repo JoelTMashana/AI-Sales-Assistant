@@ -14,8 +14,9 @@ export const ProductCard = ({
   const setToast = useAppStore((s) => s.setToast);
 
   const tryOnEnabled = mode === "try-on";
-
-  const [isTryingOn, setIsTryingOn] = useState(false);
+  
+  const isTryingOn = useAppStore((s) => s.isTryingOn);
+  const setIsTryingOn = useAppStore((s) => s.setIsTryingOn);
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
 
   const handleTryOnClick = async (e: React.MouseEvent) => {
