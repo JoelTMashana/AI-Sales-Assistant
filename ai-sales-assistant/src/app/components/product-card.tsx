@@ -121,11 +121,11 @@ export const ProductCard = ({
         bg-transparent 
         "
       >
-        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-xl">
+        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
           <img
             src={r.image || "/placeholder.png"}
             alt={r.title}
-            className="object-cover w-full h-full  rounded-xl"
+            className="object-cover w-full h-full"
           />
         </div>
 

@@ -374,12 +374,20 @@ const sendItemToBasket = async (productIn, quant) => {
 
   console.log('Visible Results: ', visibleResults);
 
-    return (
-    <main className="flex h-screen overflow-hidden bg-neutral-50">
-      <ModeSwitcher mode={mode} setMode={setMode} />
-
-      {/* LEFT SIDE: NAV + PLP (overlay only lives here) */}
-      <div className="flex-1 flex flex-col relative"> {/* Anchors overlay to just this area */}
+return (
+  <main className="flex h-screen overflow-hidden bg-transparent">
+    <ModeSwitcher mode={mode} setMode={setMode} />
+    {/* LEFT SIDE: NAV + PLP INSIDE A CARD */}
+    <div className="flex-1 flex items-center justify-center px-4">
+      <div
+        className="
+          flex flex-col relative
+          h-[95vh] max-h-[95vh] w-full
+          rounded-3xl border border-neutral-200
+          bg-white/95 shadow-sm
+          overflow-hidden
+        "
+      >
         <ProductListingGrid
           isLoading={isLoading}
           isTransitioning={isTransitioning}
@@ -389,36 +397,36 @@ const sendItemToBasket = async (productIn, quant) => {
           sendItemToBasket={sendItemToBasket}
           onProductClick={handleProductClick}
           onTryOnReady={handleTryOnReady}
-          tryOnCache={tryOnCache}    
+          tryOnCache={tryOnCache}
         />
 
-        {/* Overlay only covers this column, not chat */}
+        {/* Overlays now anchor to this card only */}
         <ProductOverlay
           open={isOverlayOpen}
           product={selectedProduct}
           onClose={handleCloseOverlay}
         />
 
-
         <TryOnOverlay
           open={isTryOnOverlayOpen}
-          imageBlob={tryOnBlob} // This is where the blob gets set to the overlay
+          imageBlob={tryOnBlob}
           onClose={handleCloseTryOnOverlay}
         />
       </div>
+    </div>
 
-      {/* RIGHT SIDE: CHAT – should stay fully accessible */}
-      <ChatSection
-        isTyping={isTyping}
-        typingText={typingText}
-        messages={messages}
-        placeholderText={placeholderText}
-        query={query}
-        setQuery={setQuery}
-        sendChat={sendChat}
-      />
+    {/* RIGHT SIDE: CHAT CARD (you already have it styled) */}
+    <ChatSection
+      isTyping={isTyping}
+      typingText={typingText}
+      messages={messages}
+      placeholderText={placeholderText}
+      query={query}
+      setQuery={setQuery}
+      sendChat={sendChat}
+    />
 
-      <Toast />
-    </main>
-  );
+    <Toast />
+  </main>
+);
 }

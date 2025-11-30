@@ -1,3 +1,7 @@
+body {
+  background: transparent;
+}
+
 .cs-message-list__scroll-wrapper > .cs-message, .cs-message-list__scroll-wrapper > .cs-message-group {
     max-width: unset;
 }

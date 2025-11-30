@@ -31,7 +31,9 @@
     overlay.style = `
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.25);
+      background: rgba(17, 17, 17, 0.45);
+      backdrop-filter: blur(12px);          /* ← blur the page behind */
+      -webkit-backdrop-filter: blur(12px);  /* ← Safari */
       z-index: 2147483646;
       display: none;
     `;
@@ -71,8 +73,10 @@
       width: 100%;
       height: 100%;
       border: none;
-      background: #fff;
+      background: transparent; 
     `;
+    iframe.allowTransparency = "true";
+
     overlay.appendChild(iframe);
   
     document.body.appendChild(overlay);
