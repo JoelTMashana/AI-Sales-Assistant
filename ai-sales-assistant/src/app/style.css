@@ -6,6 +6,13 @@ body {
   background: transparent;
 }
 
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: contain; /* or 'none' if you prefer */
+}
+
 
 /* =========================================================
    CHATSC0PE – GLOBAL OVERRIDES
@@ -74,6 +81,18 @@ body {
 /* Single outgoing messages: slightly rounded corners */
 .cs-message.cs-message--outgoing.cs-message--single .cs-message__content {
    border-radius: 3px;
+}
+
+/* =========================================================
+   CHATSC0PE – SCROLL BEHAVIOUR
+   ========================================================= */
+/* Chatscope message list: stop scroll from escaping to the host page */
+.cs-main-container,
+.cs-message-list,
+.cs-message-list__scroll-wrapper,
+.cs-message-list__scroll-wrapper > div,
+.scrollbar-container.cs-message-list__scroll-wrapper {
+  overscroll-behavior: contain;
 }
 
 

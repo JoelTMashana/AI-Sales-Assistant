@@ -115,11 +115,8 @@ export const ProductCard = ({
       <div
         onClick={() => onClick?.(r)}
         className="
-        cursor-pointer
-        transition-transform
-        hover:-translate-y-0.5   
+        cursor-pointer 
         bg-transparent
-        
         "
       >
         <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-[3px] ">

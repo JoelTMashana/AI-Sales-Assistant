@@ -15,7 +15,7 @@ export const ProductListingGrid = ({
 
     return (
             <section 
-              className="w-full overflow-y-auto plp-scroll" 
+              className="w-full overflow-y-auto plp-scroll overscroll-contain" 
               ref={gridContainerRef}>
               {/* Loading state */}
               {isLoading ? (

@@ -193,8 +193,7 @@ export default function Home() {
   
    const welcome = {
     message:
-      `Hey — I’m your shopping assistant. 
-       Describe what you’re after and I’ll pull some options for you. I can also show you what you would look like in a product if switch on try on mode.`,
+      `Hey — I’m your shopping assistant. Tell me what you’re after and I’ll pull options. Turn on Try-On to see how pieces look on you.I can also show you how you’d look in any item if you switch on Try-On mode.`,
     sentTime: new Date().toISOString(),
     sender: "AI Assistant",
     direction: "incoming",
@@ -393,7 +392,7 @@ return (
           flex flex-col relative
           h-[95vh] max-h-[95vh] w-full
           rounded-3xl border border-neutral-200
-          bg-white/95 shadow-sm
+          bg-white/90 shadow-sm
           overflow-hidden
         "
       >
