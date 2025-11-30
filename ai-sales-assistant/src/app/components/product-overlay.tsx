@@ -16,7 +16,7 @@ export const ProductOverlay = ({ open, product, onClose }) => {
           <img
             src={product.image || "/placeholder.png"}
             alt={product.title}
-            className="max-h-[80vh] w-auto max-w-full object-contain"
+            className="max-h-[80vh] w-auto max-w-full object-contain rounded-[3px]"
           />
         </div>
       </div>

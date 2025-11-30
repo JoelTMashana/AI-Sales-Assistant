@@ -118,14 +118,15 @@ export const ProductCard = ({
         cursor-pointer
         transition-transform
         hover:-translate-y-0.5   
-        bg-transparent 
+        bg-transparent
+        
         "
       >
-        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
+        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-[3px] ">
           <img
             src={r.image || "/placeholder.png"}
             alt={r.title}
-            className="object-cover w-full h-full"
+            className="object-cover w-full h-full rounded-[3px] product-image"
           />
         </div>
 

@@ -22,7 +22,8 @@ export const TryOnOverlay = ({ open, imageBlob, onClose }) => {
 
   return (
     <div className="absolute inset-0 z-50 bg-black/60 flex items-center justify-center">
-      <div className="relative bg-white rounded-xl max-h-[90vh] max-w-[90vw] flex flex-col">
+      {/* key change: inline-flex + w-auto so card hugs content */}
+      <div className="relative bg-white rounded-[3px] max-h-[90vh] max-w-[90vw] w-auto inline-flex flex-col">
         <button
           onClick={onClose}
           className="absolute top-3 right-3 p-1 text-gray-600 hover:text-black"
@@ -30,12 +31,18 @@ export const TryOnOverlay = ({ open, imageBlob, onClose }) => {
           ✕
         </button>
 
+        {/* IMAGE AREA */}
         <div className="flex-1 flex items-center justify-center overflow-auto">
           <img
             src={url}
             alt="Try-on preview"
-            className="max-h-[80vh] w-auto max-w-full object-contain"
+            className="max-h-[80vh] w-auto max-w-full object-contain rounded-t-[3px]"
           />
+        </div>
+
+        {/* DISCLAIMER */}
+        <div className="pb-4 pt-2 mt-2 text-xs text-gray-500 leading-snug max-w-[80%] self-center text-center border-t">
+          AI-generated preview. Fit and colours may vary from the actual product.
         </div>
       </div>
     </div>

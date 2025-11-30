@@ -1,48 +1,132 @@
+/* =========================================================
+   GLOBAL / BASE
+   ========================================================= */
+
 body {
   background: transparent;
 }
 
+
+/* =========================================================
+   CHATSC0PE – GLOBAL OVERRIDES
+   ========================================================= */
+
+/* Inherit app font inside Chatscope */
 .cs-main-container,
 .cs-main-container * {
   font-family: inherit !important;
 }
 
-.cs-message-list__scroll-wrapper > .cs-message, .cs-message-list__scroll-wrapper > .cs-message-group {
-    max-width: unset;
+/* Remove default border; card styling is handled later */
+.cs-main-container {
+  border: 0;
+}
+
+/* =========================================================
+   CHATSC0PE – MESSAGE WIDTH & ALIGNMENT
+   ========================================================= */
+
+/* Original rule: remove Chatscope's default max-width.
+   (This is later superseded by the 90% rule below.) */
+.cs-message-list__scroll-wrapper > .cs-message,
+.cs-message-list__scroll-wrapper > .cs-message-group {
+  max-width: unset;
+}
+
+/* Allow incoming messages to take full width of their max container */
+.cs-message--incoming {
+  max-width: 100%;
+}
+
+/* Final layout: constrain messages to a readable column and align
+   them like a typical chat (incoming left, outgoing right). */
+.cs-message-list__scroll-wrapper > .cs-message,
+.cs-message-list__scroll-wrapper > .cs-message-group {
+  max-width: 90%;
 }
 
 .cs-message--incoming {
-    max-width: 100%
-}
-  
-.cs-message--outgoing .cs-message__content {
-    background-color: #e7e7e8
+  margin-right: auto;
 }
 
+.cs-message--outgoing {
+  margin-left: auto;
+}
+
+
+/* =========================================================
+   CHATSC0PE – BUBBLE COLORS / RADII
+   ========================================================= */
+
+/* User (outgoing) bubble background */
+.cs-message--outgoing .cs-message__content {
+  background-color: #e7e7e8;
+}
+
+/* Incoming (AI) bubble + input area background */
 .cs-message--incoming .cs-message__content,
 .cs-message-input__content-editor-wrapper,
 .cs-message-input__content-editor-container,
 .cs-message-input__content-editor {
-    background-color: #fff;
+  background-color: #fff;
 }
 
+/* Single outgoing messages: slightly rounded corners */
 .cs-message.cs-message--outgoing.cs-message--single .cs-message__content {
-    border-radius: .7em
+   border-radius: 3px;
 }
 
+
+/* =========================================================
+   CHAT PANEL CONTAINER STYLING
+   ========================================================= */
+
+/* Outer chat card styling */
 .cs-main-container {
-    border: 0;
+  border-radius: 24px;
+  background: #f9fafb;
+  padding: 8px;
 }
 
-/* scroll bars*/
+/* Inner message stream panel */
+.cs-message-list {
+  background: #ffffff;
+  border-radius: 18px;
+}
 
-/* Product grid custom scrollbar */
+
+/* =========================================================
+   CHAT INPUT – BOTTOM FADE HINT
+   ========================================================= */
+
+/* Fade overlay above the input to hint "keep scrolling down" */
+.cs-message-input::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(249, 250, 251, 0),
+    rgba(249, 250, 251, 0.9)
+  );
+}
+
+
+/* =========================================================
+   PRODUCT GRID – NATIVE SCROLLBAR
+   ========================================================= */
+
+/* Product grid custom scrollbar (Firefox) */
 .plp-scroll {
   scrollbar-width: thin;                 /* Firefox */
   scrollbar-color: #d4d4d8 transparent;  /* thumb + track */
 }
 
-/* Chrome, Edge, Safari */
+/* Product grid custom scrollbar (Chrome, Edge, Safari) */
 .plp-scroll::-webkit-scrollbar {
   width: 8px;
 }
@@ -52,27 +136,30 @@ body {
 }
 
 .plp-scroll::-webkit-scrollbar-thumb {
-  background-color: #d4d4d8;  /* neutral-300-ish */
+  background-color: #d4d4d8;            /* neutral-300-ish */
   border-radius: 999px;
-  border: 2px solid transparent; /* gives a “pill” look */
+  border: 2px solid transparent;        /* gives a pill look */
 }
 
 .plp-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #a1a1aa;  /* neutral-400-ish on hover */
+  background-color: #a1a1aa;            /* neutral-400-ish on hover */
 }
 
 
-/* === Chatscope scrollbars (message list) === */
+/* =========================================================
+   CHATSC0PE – CUSTOM SCROLLBARS (Perfect Scrollbar)
+   ========================================================= */
 
-/* Chatscope custom scrollbar (Perfect Scrollbar) */
+/* Vertical rail inside chat */
 .cs-main-container .ps__rail-y {
   width: 8px;
-  right: 2px;              /* tuck it in a bit */
-  background: transparent; /* hide the track if you want */
+  right: 2px;               /* tuck it in a bit */
+  background: transparent;   /* hide the track if you want */
 }
 
+/* Scroll thumb styling */
 .cs-main-container .ps__thumb-y {
-  background-color: #d4d4d8 !important; /* your color */
+  background-color: #d4d4d8 !important;
   border-radius: 999px !important;
 }
 
@@ -81,53 +168,53 @@ body {
 }
 
 
+/* =========================================================
+   ANIMATIONS / SKELETON LOADER
+   ========================================================= */
 
 @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  
-  .fade-in-up {
-    animation: fadeInUp 0.25s ease-out;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
+}
 
+.fade-in-up {
+  animation: fadeInUp 0.25s ease-out;
+}
 
 @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+/* Shimmer effect for loading skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
 
-  @keyframes shimmer {
-    0% {
-      background-position: -200px 0;
-    }
-    100% {
-      background-position: calc(200px + 100%) 0;
-    }
-  }
-  
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      #f4f4f4 25%,
-      #eaeaea 37%,
-      #f4f4f4 63%
-    );
-    background-size: 400% 100%;
-    animation: shimmer 1.4s infinite linear;
-  }
-  
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f4f4f4 25%,
+    #eaeaea 37%,
+    #f4f4f4 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
