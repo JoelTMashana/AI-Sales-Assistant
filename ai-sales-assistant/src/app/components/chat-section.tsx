@@ -37,9 +37,9 @@ export const ChatSection = (props: ChatSectionProps) => {
   };
 
   return (
-    <section className="w-[25%] h-screen flex flex-col px-4 py-4">
+    <section className="w-[25%] h-screen flex flex-col justify-center px-4">
       {/* Rounded chat card */}
-      <div className="flex-1 relative w-full rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
+      <div className="relative w-full h-[80vh] max-h-[80vh] rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
         <MainContainer style={{ height: "100%", width: "100%" }}>
           <ChatContainer>
             <MessageList
