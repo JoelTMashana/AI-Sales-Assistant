@@ -191,13 +191,16 @@ export default function Home() {
 
     await sleep(300);
   
-    const welcome = {
-      message: "Welcome",
-      sentTime: new Date().toISOString(),
-      sender: "AI Assistant",
-      direction: "incoming",
-      position: "single",
-    } as const;
+   const welcome = {
+    message:
+      `Hey — I’m your shopping assistant. 
+       Describe what you’re after and I’ll pull some options for you. I can also show you what you would look like in a product if switch on try on mode.`,
+    sentTime: new Date().toISOString(),
+    sender: "AI Assistant",
+    direction: "incoming",
+    position: "single",
+   } as const;
+
   
     setMessages((prev) => [...prev, welcome]);
   };
@@ -366,7 +369,7 @@ const sendItemToBasket = async (productIn, quant) => {
 
   const placeholderByMode = {
     search: "Tell me what you’re looking for…",
-    "try-on": "Tell me what you’re looking for…",
+    "try-on": "Upload a clear selfie for try on...",
     // recreate: "Describe the fit you saw…",
     // occasion: "What’s the event / setting?",
   };
@@ -376,8 +379,13 @@ const sendItemToBasket = async (productIn, quant) => {
   console.log('Visible Results: ', visibleResults);
 
 return (
-  <main className="flex h-screen overflow-hidden bg-transparent font-sans">
-    <ModeSwitcher mode={mode} setMode={setMode} />
+  <main  className="
+      flex h-screen w-full
+      overflow-hidden
+      bg-transparent font-sans
+      max-w-[2200px] mx-auto px-6
+    ">
+   
     {/* LEFT SIDE: NAV + PLP INSIDE A CARD */}
     <div className="flex-1 flex items-center justify-center px-4">
       <div
@@ -389,6 +397,8 @@ return (
           overflow-hidden
         "
       >
+        <ModeSwitcher mode={mode} setMode={setMode} />
+        
         <ProductListingGrid
           isLoading={isLoading}
           isTransitioning={isTransitioning}

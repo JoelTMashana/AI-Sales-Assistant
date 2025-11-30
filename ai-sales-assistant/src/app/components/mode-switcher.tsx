@@ -52,7 +52,7 @@ export const ModeSwitcher = ({ mode, setMode }: ModeSwitcherProps) => {
   return (
     <div
       ref={wrapperRef}
-      className="fixed top-4 left-4 z-[2147483647] mt-12 ml-8"
+      className="absolute top-8 left-8 z-20"
     >
       {/* Pill trigger */}
       <button

@@ -167,6 +167,29 @@ body {
   background-color: #a1a1aa !important;
 }
 
+.fade-up {
+  animation: fadeUp 0.45s ease-out;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.45s ease-out;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f4f4f4 25%,
+    #eaeaea 37%,
+    #f4f4f4 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.fade-up {
+  animation: fadeUp 0.45s ease-out;
+}
+
 
 /* =========================================================
    ANIMATIONS / SKELETON LOADER
@@ -183,9 +206,6 @@ body {
   }
 }
 
-.fade-in-up {
-  animation: fadeInUp 0.45s ease-out;
-}
 
 @keyframes fadeIn {
   from {
@@ -208,14 +228,11 @@ body {
   }
 }
 
-
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    #f4f4f4 25%,
-    #eaeaea 37%,
-    #f4f4f4 63%
-  );
-  background-size: 400% 100%;
-  animation: shimmer 1.4s infinite linear;
+@keyframes fadeUp {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }

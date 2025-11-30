@@ -23,7 +23,7 @@ export const TryOnOverlay = ({ open, imageBlob, onClose }) => {
   return (
     <div className="absolute inset-0 z-50 bg-black/60 flex items-center justify-center">
       {/* key change: inline-flex + w-auto so card hugs content */}
-      <div className="relative bg-white rounded-[3px] max-h-[90vh] max-w-[90vw] w-auto inline-flex flex-col shadow-lg/30 fade-in-up">
+      <div className="relative bg-white rounded-[3px] max-h-[90vh] max-w-[90vw] w-auto inline-flex flex-col shadow-lg/30 fade-up">
         <button
           onClick={onClose}
           className="absolute top-3 right-3 p-1 text-gray-600 hover:text-black"
