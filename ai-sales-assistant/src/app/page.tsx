@@ -8,7 +8,6 @@ import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
 import { ModeSwitcher } from "./components/mode-switcher";
-
 import "./style.css";
 
 export default function Home() {

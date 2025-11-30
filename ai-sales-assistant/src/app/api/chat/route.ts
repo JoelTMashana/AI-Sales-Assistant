@@ -24,7 +24,7 @@ export async function POST(req: Request) {
 
     const toolsByName = { searchProducts };
 
-    let systemPrompt = basePrompt;
+    const systemPrompt = basePrompt;
 
     // if (mode === "shop") {
     //   systemPrompt += recreateThisLookRestrictions;
