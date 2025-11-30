@@ -94,6 +94,10 @@ body {
   border-radius: 18px;
 }
 
+.cs-message-list__scroll-wrapper {
+    padding: 0px 2.2em 0 2.2em;
+}
+
 
 /* =========================================================
    CHAT INPUT – BOTTOM FADE HINT
