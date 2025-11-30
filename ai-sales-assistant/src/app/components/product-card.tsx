@@ -114,13 +114,18 @@ export const ProductCard = ({
     <>
       <div
         onClick={() => onClick?.(r)}
-        className="bg-white overflow-hidden hover:shadow-md transition cursor-pointer"
+        className="
+        cursor-pointer
+        transition-transform
+        hover:-translate-y-0.5   
+        bg-transparent 
+        "
       >
-        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center">
+        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-xl">
           <img
             src={r.image || "/placeholder.png"}
             alt={r.title}
-            className="object-cover w-full h-full"
+            className="object-cover w-full h-full  rounded-xl"
           />
         </div>
 

@@ -374,7 +374,7 @@ const sendItemToBasket = async (productIn, quant) => {
   console.log('Visible Results: ', visibleResults);
 
     return (
-    <main className="flex h-screen overflow-hidden">
+    <main className="flex h-screen overflow-hidden bg-neutral-50">
       {/* LEFT SIDE: NAV + PLP (overlay only lives here) */}
       <div className="flex-1 flex flex-col relative"> {/* Anchors overlay to just this area */}
         <MainNavigation />

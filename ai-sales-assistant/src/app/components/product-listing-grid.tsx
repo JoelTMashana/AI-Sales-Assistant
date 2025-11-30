@@ -32,7 +32,7 @@ export const ProductListingGrid = ({
                   {/* Current visible grid */}
                   <div
                     className={`
-                      p-6 grid grid-cols-3 gap-x-1 gap-y-8
+                      p-6 grid grid-cols-3 gap-x-1 gap-6
                       transition-opacity duration-500 ease-in-out
                       ${isTransitioning ? "opacity-0" : "opacity-100"}
                     `}
