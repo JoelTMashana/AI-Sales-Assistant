@@ -8,6 +8,7 @@ import { ChatSection } from "./components/chat-section";
 import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
+import { ModeSwitcher } from "./components/mode-switcher";
 import "./style.css";
 
 export default function Home() {
@@ -375,10 +376,10 @@ const sendItemToBasket = async (productIn, quant) => {
 
     return (
     <main className="flex h-screen overflow-hidden bg-neutral-50">
+      <ModeSwitcher mode={mode} setMode={setMode} />
+
       {/* LEFT SIDE: NAV + PLP (overlay only lives here) */}
       <div className="flex-1 flex flex-col relative"> {/* Anchors overlay to just this area */}
-        <MainNavigation />
-
         <ProductListingGrid
           isLoading={isLoading}
           isTransitioning={isTransitioning}
@@ -408,8 +409,6 @@ const sendItemToBasket = async (productIn, quant) => {
 
       {/* RIGHT SIDE: CHAT – should stay fully accessible */}
       <ChatSection
-        mode={mode}
-        setMode={setMode}
         isTyping={isTyping}
         typingText={typingText}
         messages={messages}

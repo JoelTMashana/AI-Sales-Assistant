@@ -12,8 +12,6 @@ import { useRef } from "react";
 import { useAppStore } from "@/lib/store"; // adjust path
 
 type ChatSectionProps = {
-  mode: "shop" | "recreate" | "occasion" | "try-on";
-  setMode: (mode: "shop" | "recreate" | "occasion" | "try-on") => void;
   isTyping: boolean;
   typingText: string;
   messages: { message: string; sender: string; hidden?: boolean }[];
@@ -24,13 +22,11 @@ type ChatSectionProps = {
 };
 
 export const ChatSection = (props: ChatSectionProps) => {
-  const { mode, setMode, isTyping, typingText, messages, placeholderText, query, setQuery, sendChat } = props;
+  const {isTyping, typingText, messages, placeholderText, query, setQuery, sendChat } = props;
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const setUserImage = useAppStore((s) => s.setUserImage);
-  const setToast = useAppStore((s) => s.setToast);
 
-  const isTryingOn = useAppStore((s) => s.isTryingOn);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -40,45 +36,11 @@ export const ChatSection = (props: ChatSectionProps) => {
     }
   };
 
-  const handleModeChange = (
-    e: React.ChangeEvent<HTMLSelectElement>
-  ) => {
-    const nextMode = e.target.value as
-      | "shop"
-      | "recreate"
-      | "occasion"
-      | "try-on";
-
-    if (isTryingOn) {
-
-      setToast({
-        type: "info",
-        message: "Please wait for the try-on to finish before changing mode.",
-      });
-
-      return;
-    }
-
-    setMode(nextMode);
-  };
-
   return (
-    <section className="w-[25%] flex flex-col h-screen">
-      <div className="z-10 ml-6 mt-17">
-        <select
-          value={mode}
-          onChange={handleModeChange}
-          className="text-xs rounded-md border px-2 py-1 bg-white"
-        >
-          <option value="shop">Shop</option>
-          <option value="recreate">Recreate</option>
-          <option value="occasion">Occasion</option>
-          <option value="try-on">Try On</option>
-        </select>
-      </div>
-
-      <div style={{ position: "relative", height: "100%", width: "100%" }}>
-        <MainContainer>
+    <section className="w-[25%] h-screen flex flex-col px-4 py-4">
+      {/* Rounded chat card */}
+      <div className="flex-1 relative w-full rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
+        <MainContainer style={{ height: "100%", width: "100%" }}>
           <ChatContainer>
             <MessageList
               typingIndicator={
@@ -119,6 +81,7 @@ export const ChatSection = (props: ChatSectionProps) => {
                   })}
             </MessageList>
 
+            {/* Pill-shaped input */}
             <MessageInput
               placeholder={placeholderText}
               value={query}
@@ -127,6 +90,13 @@ export const ChatSection = (props: ChatSectionProps) => {
               attachButton={true}
               sendButton={false}
               onAttachClick={() => fileInputRef.current?.click()}
+              className="
+                !rounded-full
+                !border !border-neutral-200
+                !bg-white
+                !shadow-none
+                !mx-3 !mb-3
+              "
             />
           </ChatContainer>
         </MainContainer>
@@ -142,4 +112,5 @@ export const ChatSection = (props: ChatSectionProps) => {
       </div>
     </section>
   );
+
 };
