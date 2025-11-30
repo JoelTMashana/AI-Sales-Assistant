@@ -2,13 +2,13 @@
 
 import { useRef, useEffect, useState } from "react";
 import { useAppStore } from "@/lib/store";
-import { MainNavigation } from "./components/main-nav";
 import { ProductListingGrid } from "./components/product-listing-grid";
 import { ChatSection } from "./components/chat-section";
 import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
 import { ModeSwitcher } from "./components/mode-switcher";
+
 import "./style.css";
 
 export default function Home() {
@@ -357,17 +357,19 @@ const sendItemToBasket = async (productIn, quant) => {
   };
 
   const typingTextByMode = {
-    shop: "Working on your request…",
-    recreate: "Breaking down that look…",
-    occasion: "Figuring out the best move for that occasion…",
+    search: "Working on your request…",
+    "try-on": "Working on your request…",
+    // recreate: "Breaking down that look…",
+    // occasion: "Figuring out the best move for that occasion…",
   };
 
   const typingText = typingTextByMode[mode];
 
   const placeholderByMode = {
-    shop: "Tell me what you’re looking for…",
-    recreate: "Describe the fit you saw…",
-    occasion: "What’s the event / setting?",
+    search: "Tell me what you’re looking for…",
+    "try-on": "Tell me what you’re looking for…",
+    // recreate: "Describe the fit you saw…",
+    // occasion: "What’s the event / setting?",
   };
   
   const placeholderText = placeholderByMode[mode];
@@ -375,7 +377,7 @@ const sendItemToBasket = async (productIn, quant) => {
   console.log('Visible Results: ', visibleResults);
 
 return (
-  <main className="flex h-screen overflow-hidden bg-transparent">
+  <main className="flex h-screen overflow-hidden bg-transparent font-sans">
     <ModeSwitcher mode={mode} setMode={setMode} />
     {/* LEFT SIDE: NAV + PLP INSIDE A CARD */}
     <div className="flex-1 flex items-center justify-center px-4">

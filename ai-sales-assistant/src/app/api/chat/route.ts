@@ -26,20 +26,20 @@ export async function POST(req: Request) {
 
     let systemPrompt = basePrompt;
 
-    if (mode === "shop") {
-      systemPrompt += recreateThisLookRestrictions;
-      systemPrompt += occasionRestrictions;
-    }
+    // if (mode === "shop") {
+    //   systemPrompt += recreateThisLookRestrictions;
+    //   systemPrompt += occasionRestrictions;
+    // }
     
-    if (mode === "recreate") {
-      systemPrompt += recreateThisLookBlock;
-      systemPrompt += occasionRestrictions;
-    }
+    // if (mode === "recreate") {
+    //   systemPrompt += recreateThisLookBlock;
+    //   systemPrompt += occasionRestrictions;
+    // }
     
-    if (mode === "occasion") {
-      systemPrompt += occasionBlock;
-      systemPrompt += recreateThisLookRestrictions;
-    }
+    // if (mode === "occasion") {
+    //   systemPrompt += occasionBlock;
+    //   systemPrompt += recreateThisLookRestrictions;
+    // }
 
     const systemMessages = [new SystemMessage(systemPrompt)];
 

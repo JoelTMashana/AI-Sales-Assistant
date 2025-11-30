@@ -2,6 +2,11 @@ body {
   background: transparent;
 }
 
+.cs-main-container,
+.cs-main-container * {
+  font-family: inherit !important;
+}
+
 .cs-message-list__scroll-wrapper > .cs-message, .cs-message-list__scroll-wrapper > .cs-message-group {
     max-width: unset;
 }

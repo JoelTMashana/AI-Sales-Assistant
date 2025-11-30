@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { useAppStore } from "@/lib/store";
 import { ChevronDown, Check } from "lucide-react";
 
-type Mode = "shop" | "recreate" | "occasion" | "try-on";
+type Mode = "search" |"try-on";
 
 type ModeSwitcherProps = {
   mode: Mode;
@@ -12,9 +12,7 @@ type ModeSwitcherProps = {
 };
 
 const MODE_LABELS: Record<Mode, string> = {
-  shop: "Shop",
-  recreate: "Recreate",
-  occasion: "Occasion",
+  search: "Search",
   "try-on": "Try On",
 };
 
@@ -91,7 +89,7 @@ export const ModeSwitcher = ({ mode, setMode }: ModeSwitcherProps) => {
             Mode
           </div>
 
-          {(["shop", "recreate", "occasion", "try-on"] as Mode[]).map((m) => {
+          {(["search", "try-on"] as Mode[]).map((m) => {
           const isActive = m === mode;
           return (
             <button

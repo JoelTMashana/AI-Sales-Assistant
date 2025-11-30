@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type Mode = "shop" | "recreate" | "occasion" | "try-on";
+type Mode = "search" |"try-on";
 
 type Message = {
   message: string;
@@ -93,7 +93,7 @@ export const useAppStore = create<AppState>((set) => ({
   isTyping: false,
   setIsTyping: (v) => set({ isTyping: v }),
 
-  mode: "shop",
+  mode: "search",
   setMode: (m) => set({ mode: m }),
 
   userImage: null,
