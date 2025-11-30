@@ -29,14 +29,13 @@
     const overlay = document.createElement("div");
     overlay.id = "ai-assistant-overlay";
     overlay.style = `
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.45);
-      backdrop-filter: blur(12px);          /* ← blur the page behind */
-      -webkit-backdrop-filter: blur(12px);  /* ← Safari */
-      z-index: 2147483646;
-      display: none;
-    `;
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2147483646;
+`;
   
     // ---- CLOSE "X" (small clickable area only) ----
     const closeDiv = document.createElement("div");
@@ -78,20 +77,49 @@
     iframe.allowTransparency = "true";
 
     overlay.appendChild(iframe);
-  
+
+    // Animation styles for overlay + iframe
+const style = document.createElement("style");
+style.textContent = `
+  #ai-assistant-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease-out;
+  }
+
+  #ai-assistant-overlay.ai-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #ai-assistant-iframe {
+    transform: translateY(16px);
+    opacity: 0;
+    transition: transform 260ms ease-out, opacity 260ms ease-out;
+  }
+
+  #ai-assistant-overlay.ai-open #ai-assistant-iframe {
+    transform: translateY(0);
+    opacity: 1;
+  }
+`;
+document.head.appendChild(style);
+
+
     document.body.appendChild(overlay);
   
-    const openAssistant = () => {
-      overlay.style.display = "block";
-      document.body.style.overflow = "hidden";
-      bubble.style.display = "none";
-    };
-  
-    const closeAssistant = () => {
-      overlay.style.display = "none";
-      document.body.style.overflow = "";
-      bubble.style.display = "flex";
-    };
+   const openAssistant = () => {
+  overlay.classList.add("ai-open");
+  document.body.style.overflow = "hidden";
+  bubble.style.display = "none";
+};
+
+const closeAssistant = () => {
+  overlay.classList.remove("ai-open");
+  document.body.style.overflow = "";
+  bubble.style.display = "flex";
+};
+
   
     bubble.addEventListener("click", openAssistant);
     closeDiv.addEventListener("click", closeAssistant);
