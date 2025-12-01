@@ -64,24 +64,23 @@ export const ChatSection = (props: ChatSectionProps) => {
         ref={scrollTrapRef}
         className="relative w-full h-[80vh] max-h-[80vh]"
       >
-        {/* Close button above top-right of card */}
-        <button
-          type="button"
-          onClick={handleCloseClick}
-          className="
-            absolute -top-20 right-4 z-20
-            flex items-center justify-center
-            w-8 h-8 rounded-full
-            border border-neutral-200
-            bg-white/95 text-neutral-500
-            hover:bg-neutral-50 hover:text-neutral-900
-            shadow-sm text-sm
-            cursor-pointer
-          "
-        >
-          ✕
-        </button>
-
+          {/* Close button above top-right of card */}
+          <button
+            type="button"
+            onClick={handleCloseClick}
+            className="
+              absolute -top-20 right-4 z-20
+              flex items-center justify-center
+              w-8 h-8 rounded-full
+              border border-neutral-200
+              bg-white/95 text-neutral-500
+              hover:bg-neutral-50 hover:text-neutral-900
+              shadow-sm text-sm
+              cursor-pointer
+            "
+          >
+            ✕
+          </button>
         {/* Rounded chat card */}
         <div className="w-full h-full rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
           <MainContainer style={{ height: "100%", width: "100%" }}>

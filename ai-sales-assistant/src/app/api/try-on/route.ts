@@ -46,13 +46,13 @@ export async function POST(req: NextRequest) {
 
     const garmentImageUrl = garmentImageUrlEntry;
 
-    const garmentUrlError = validateGarmentUrl(garmentImageUrl);
-    if (garmentUrlError) {
-      return NextResponse.json(
-        { error: garmentUrlError },
-        { status: 400 }
-      );
-    }
+    // const garmentUrlError = validateGarmentUrl(garmentImageUrl);
+    // if (garmentUrlError) {
+    //   return NextResponse.json(
+    //     { error: garmentUrlError },
+    //     { status: 400 }
+    //   );
+    // }
 
     // Convert selfie file to base64
     const selfieArrayBuffer = await userImage.arrayBuffer();
@@ -84,6 +84,8 @@ export async function POST(req: NextRequest) {
     NEVER use the garment models face as reference in your output.
     ONLY use the subjects face. Your priority is to preserve their identity.
 
+    DO NOT ADD AN 
+
     STYLE & FRAMING
       Create a portrait-oriented, full-body, studio e-commerce photo.
       Show the subjects entire body from head to shoes, with a little space above their head.
@@ -91,10 +93,11 @@ export async function POST(req: NextRequest) {
     
     SUBJECT & IDENTITY
       The subject is the human from the FIRST reference image.
-      Preserve the subjects face, skin tone, beard, haircut, and accessories.
+      Preserve the subjects face, skin tone, beard, haircut.
+      Do not preserve accessories from the garment mode, only preserve the user image accessories.
 
     GARMENT & OUTFIT
-      Use the SECOND reference image for the garment.
+      Use the SECOND reference image for the outfit.
 
       Only If the model is Male or Masculine,
         dress the subject in that garment:
