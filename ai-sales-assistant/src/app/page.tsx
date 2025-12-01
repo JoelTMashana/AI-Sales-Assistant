@@ -193,7 +193,7 @@ export default function Home() {
   
    const welcome = {
     message:
-      `Hey — I’m your shopping assistant. Tell me what you’re after and I’ll pull options. Turn on Try-On and upload a selfie to see the pieces on you`,
+      `Hey — I’m your shopping assistant. Tell me what you’re after and I’ll pull options. Turn on Try-On and upload a selfie to see the pieces on you.`,
     sentTime: new Date().toISOString(),
     sender: "AI Assistant",
     direction: "incoming",

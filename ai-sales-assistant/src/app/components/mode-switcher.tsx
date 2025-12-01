@@ -62,7 +62,7 @@ export const ModeSwitcher = ({ mode, setMode }: ModeSwitcherProps) => {
           inline-flex items-center gap-1
           rounded-full border border-white
           bg-white/90 px-3 py-1.5
-          text-[11px] font-medium text-neutral-800
+          text-[14px] font-medium text-neutral-800
           shadow-sm
           hover:bg-white
           focus:outline-none focus:ring-2 focus:ring-neutral-300
