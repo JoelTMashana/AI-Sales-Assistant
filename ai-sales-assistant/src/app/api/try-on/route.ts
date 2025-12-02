@@ -46,13 +46,13 @@ export async function POST(req: NextRequest) {
 
     const garmentImageUrl = garmentImageUrlEntry;
 
-    // const garmentUrlError = validateGarmentUrl(garmentImageUrl);
-    // if (garmentUrlError) {
-    //   return NextResponse.json(
-    //     { error: garmentUrlError },
-    //     { status: 400 }
-    //   );
-    // }
+    const garmentUrlError = validateGarmentUrl(garmentImageUrl);
+    if (garmentUrlError) {
+      return NextResponse.json(
+        { error: garmentUrlError },
+        { status: 400 }
+      );
+    }
 
     // Convert selfie file to base64
     const selfieArrayBuffer = await userImage.arrayBuffer();
