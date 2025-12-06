@@ -11,7 +11,8 @@
   const bubble = document.createElement("div");
   bubble.id = "ai-assistant-bubble";
   bubble.setAttribute("role", "button");
-  bubble.setAttribute("aria-label", "Open AI shopping assistant");
+  bubble.setAttribute("aria-label", "Shopping assistant");
+  
   document.body.appendChild(bubble);
 
   // ---- FULLSCREEN OVERLAY ----
