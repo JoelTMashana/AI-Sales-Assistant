@@ -3525,21 +3525,6 @@
     "id": 235
   },
   {
-    "slug": "aster-tailored-stretch-slim-leg-trousers-in-black",
-    "title": "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN BLACK",
-    "description": "Sharp tailoring that delivers all-day comfort. Smart for work, sharper after hours. The Aster slim-leg trouser is tailored from premium soft-touch, stretch-enhanced mélange for a clean, confident silhouette. Designed with an elasticated back waistband for the perfect fit and a hook-and-eye front fastening that keeps it sleek. Style that holds its edge - from desk to dinner. There's no reason not to look your best this season.\n\nPremium melange soft touch fabric\nStretch for ease of movement\nElasticated back waistband and functional hook and eye for a smart finish at the front \nSlim fit\n\nFabric: 70% Polyester, 25% Viscose, 5% Elastane\n\nModel is 6'1, with W30 wearing size W30\nTrue to size",
-    "gender": "mens",
-    "category": "trousers-joggers",
-    "price": "£49.00",
-    "option1_name": "Color",
-    "option1_value": "BLACK",
-    "stock": 31,
-    "image": "https://mauvais.co.uk/cdn/shop/files/astertrouserbeige1.jpg?v=1762336084&width=1600",
-    "url": "https://mauvais.co.uk/products/aster-tailored-stretch-slim-leg-trousers-in-beige",
-    "sku": "SKU-00236",
-    "id": 236
-  },
-  {
     "slug": "aster-tailored-stretch-slim-leg-trousers-in-beige",
     "title": "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN BEIGE",
     "description": "Sharp tailoring that delivers all-day comfort. Smart for work, sharper after hours. The Aster slim-leg trouser is tailored from premium soft-touch, stretch-enhanced mélange for a clean, confident silhouette. Designed with an elasticated back waistband for the perfect fit and a hook-and-eye front fastening that keeps it sleek. Style that holds its edge - from desk to dinner. There's no reason not to look your best this season.\n\nPremium melange soft touch fabric\nStretch for ease of movement\nElasticated back waistband and functional hook and eye for a smart finish at the front \nSlim fit\n\nFabric: 70% Polyester, 25% Viscose, 5% Elastane\n\nModel is 6'1, with W30 wearing size W30\nTrue to size",
@@ -3551,8 +3536,8 @@
     "stock": 4,
     "image": "https://mauvais.co.uk/cdn/shop/files/astertrouserbeige1.jpg?v=1762336084&width=1600",
     "url": "https://mauvais.co.uk/products/aster-tailored-stretch-slim-leg-trousers-in-beige",
-    "sku": "SKU-00237",
-    "id": 237
+    "sku": "SKU-00236",
+    "id": 236
   },
   {
     "slug": "aster-tailored-stretch-slim-leg-trousers-in-navy",
@@ -3566,8 +3551,8 @@
     "stock": 50,
     "image": "https://mauvais.co.uk/cdn/shop/files/navychino.jpg?v=1762337301&width=1600",
     "url": "https://mauvais.co.uk/products/aster-tailored-stretch-slim-leg-trousers-in-navy",
-    "sku": "SKU-00238",
-    "id": 238
+    "sku": "SKU-00237",
+    "id": 237
   },
   {
     "slug": "beaufort-stretch-chinos-in-navy",
@@ -3581,23 +3566,8 @@
     "stock": 33,
     "image": "https://mauvais.co.uk/cdn/shop/files/croped-for-web-2-2_ebdb55d4-cf61-4978-9862-a12b8db6fe5a.jpg?v=1740757506&width=1600",
     "url": "https://mauvais.co.uk/products/beaufort-stretch-chinos-in-navy",
-    "sku": "SKU-00239",
-    "id": 239
-  },
-  {
-    "slug": "aster-tailored-stretch-slim-leg-trousers-in-grey",
-    "title": "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN GREY",
-    "description": "Sharp tailoring that delivers all-day comfort. Smart for work, sharper after hours. The Aster slim-leg trouser is tailored from premium soft-touch, stretch-enhanced mélange for a clean, confident silhouette. Designed with an elasticated back waistband for the perfect fit and a hook-and-eye front fastening that keeps it sleek. Style that holds its edge - from desk to dinner. There's no reason not to look your best this season.\n\nPremium melange soft touch fabric\nStretch for ease of movement\nElasticated back waistband and functional hook and eye for a smart finish at the front \nSlim fit\n\nFabric: 70% Polyester, 25% Viscose, 5% Elastane\n\nModel is 6'1, with W30 wearing size W30\nTrue to size",
-    "gender": "mens",
-    "category": "trousers-joggers",
-    "price": "£49.00",
-    "option1_name": "Color",
-    "option1_value": "GREY",
-    "stock": 17,
-    "image": "https://mauvais.co.uk/cdn/shop/files/astertrouserbeige1.jpg?v=1762336084&width=1600",
-    "url": "https://mauvais.co.uk/products/aster-tailored-stretch-slim-leg-trousers-in-beige",
-    "sku": "SKU-00240",
-    "id": 240
+    "sku": "SKU-00238",
+    "id": 238
   },
   {
     "slug": "beaufort-stretch-chinos-in-black",
@@ -3611,8 +3581,8 @@
     "stock": 5,
     "image": "https://mauvais.co.uk/cdn/shop/files/1croped-for-web-2-2_803f045a-5efc-4640-9b37-b76f4668ba60.jpg?v=1740757507&width=1600",
     "url": "https://mauvais.co.uk/products/beaufort-stretch-chinos-in-black",
-    "sku": "SKU-00241",
-    "id": 241
+    "sku": "SKU-00239",
+    "id": 239
   },
   {
     "slug": "beaufort-stretch-chinos-in-beige",
@@ -3626,8 +3596,8 @@
     "stock": 34,
     "image": "https://mauvais.co.uk/cdn/shop/files/taupechino.jpg?v=1762337433&width=1600",
     "url": "https://mauvais.co.uk/products/beaufort-stretch-chinos-in-beige",
-    "sku": "SKU-00242",
-    "id": 242
+    "sku": "SKU-00240",
+    "id": 240
   },
   {
     "slug": "leandre-straight-leg-premium-textured-jogger-in-taupe",
@@ -3641,8 +3611,8 @@
     "stock": 33,
     "image": "https://mauvais.co.uk/cdn/shop/files/leandreb1.png?v=1762786028&width=1600",
     "url": "https://mauvais.co.uk/products/leandre-straight-leg-premium-textured-jogger-in-taupe",
-    "sku": "SKU-00243",
-    "id": 243
+    "sku": "SKU-00241",
+    "id": 241
   },
   {
     "slug": "beaufort-stretch-chinos-in-white",
@@ -3656,8 +3626,8 @@
     "stock": 49,
     "image": "https://mauvais.co.uk/cdn/shop/files/croped-for-web-2-22_18461fc9-ea4b-47e6-ac25-cc7b52182b17.jpg?v=1740757439&width=1600",
     "url": "https://mauvais.co.uk/products/beaufort-stretch-chinos-in-white",
-    "sku": "SKU-00244",
-    "id": 244
+    "sku": "SKU-00242",
+    "id": 242
   },
   {
     "slug": "leandre-straight-leg-premium-textured-jogger-in-black",
@@ -3671,8 +3641,8 @@
     "stock": 10,
     "image": "https://mauvais.co.uk/cdn/shop/files/LEANDRESTRAIGHTLEGTEXTUREDJOGGERINBLACKIMAGE2.jpg?v=1763549833&width=1600",
     "url": "https://mauvais.co.uk/products/leandre-straight-leg-premium-textured-jogger-in-black",
-    "sku": "SKU-00245",
-    "id": 245
+    "sku": "SKU-00243",
+    "id": 243
   },
   {
     "slug": "blanton-slim-tux-chino-trousers-in-black",
@@ -3686,8 +3656,8 @@
     "stock": 38,
     "image": "https://mauvais.co.uk/cdn/shop/files/MAU_SIBIN2311_StudioBg.jpg?v=1762266015&width=1600",
     "url": "https://mauvais.co.uk/products/blanton-slim-tux-chino-trousers-in-black",
-    "sku": "SKU-00246",
-    "id": 246
+    "sku": "SKU-00244",
+    "id": 244
   },
   {
     "slug": "signature-hybrid-trousers-in-khaki",
@@ -3701,8 +3671,8 @@
     "stock": 21,
     "image": "https://mauvais.co.uk/cdn/shop/files/KHAKI_HYBRID_IMAGE_1.jpg?v=1732812255&width=1600",
     "url": "https://mauvais.co.uk/products/signature-hybrid-trousers-in-khaki",
-    "sku": "SKU-00247",
-    "id": 247
+    "sku": "SKU-00245",
+    "id": 245
   },
   {
     "slug": "signature-half-belt-trousers-in-navy",
@@ -3716,8 +3686,8 @@
     "stock": 6,
     "image": "https://mauvais.co.uk/cdn/shop/files/Signature_Half_Belt_Trousers_in_Navy_-_MAUAW24-0341_0003_JG_08411.jpg?v=1732799796&width=1600",
     "url": "https://mauvais.co.uk/products/signature-half-belt-trousers-in-navy",
-    "sku": "SKU-00248",
-    "id": 248
+    "sku": "SKU-00246",
+    "id": 246
   },
   {
     "slug": "signature-trousers-with-tonal-half-belt-in-black",
@@ -3731,8 +3701,8 @@
     "stock": 19,
     "image": "https://mauvais.co.uk/cdn/shop/files/image00064_-_cropped.jpg?v=1732804092&width=1600",
     "url": "https://mauvais.co.uk/products/signature-trousers-with-tonal-half-belt-in-black",
-    "sku": "SKU-00249",
-    "id": 249
+    "sku": "SKU-00247",
+    "id": 247
   },
   {
     "slug": "lowell-slim-piping-joggers-in-black",
@@ -3746,8 +3716,8 @@
     "stock": 40,
     "image": "https://mauvais.co.uk/cdn/shop/files/LOWELLSLIMPIPINGTRSINBLACKIMAGE2.jpg?v=1761670442&width=1600",
     "url": "https://mauvais.co.uk/products/lowell-slim-piping-joggers-in-black",
-    "sku": "SKU-00250",
-    "id": 250
+    "sku": "SKU-00248",
+    "id": 248
   },
   {
     "slug": "beaufort-stretch-chinos-in-khaki",
@@ -3761,8 +3731,8 @@
     "stock": 7,
     "image": "https://mauvais.co.uk/cdn/shop/files/JG_05412.jpg?v=1760922770&width=1600",
     "url": "https://mauvais.co.uk/products/beaufort-stretch-chinos-in-khaki",
-    "sku": "SKU-00251",
-    "id": 251
+    "sku": "SKU-00249",
+    "id": 249
   },
   {
     "slug": "lowell-slim-piping-joggers-in-taupe",
@@ -3776,8 +3746,8 @@
     "stock": 13,
     "image": "https://mauvais.co.uk/cdn/shop/files/LOWELLSLIMPIPINGTRSINTAUPEIMAGE2.jpg?v=1761054824&width=1600",
     "url": "https://mauvais.co.uk/products/lowell-slim-piping-joggers-in-taupe",
-    "sku": "SKU-00252",
-    "id": 252
+    "sku": "SKU-00250",
+    "id": 250
   },
   {
     "slug": "fiorano-relaxed-fit-trousers-in-black",
@@ -3791,8 +3761,8 @@
     "stock": 17,
     "image": "https://mauvais.co.uk/cdn/shop/files/f2.png?v=1762809141&width=1600",
     "url": "https://mauvais.co.uk/products/fiorano-relaxed-fit-trousers-in-black",
-    "sku": "SKU-00253",
-    "id": 253
+    "sku": "SKU-00251",
+    "id": 251
   },
   {
     "slug": "fiorano-trousers-in-taupe",
@@ -3806,8 +3776,8 @@
     "stock": 46,
     "image": "https://mauvais.co.uk/cdn/shop/files/taupef2_34e9c398-e46f-410f-a719-69d59d805f52.png?v=1762812455&width=1600",
     "url": "https://mauvais.co.uk/products/fiorano-trousers-in-taupe",
-    "sku": "SKU-00254",
-    "id": 254
+    "sku": "SKU-00252",
+    "id": 252
   },
   {
     "slug": "nammos-pure-linen-tailored-trousers-in-beige",
@@ -3821,8 +3791,8 @@
     "stock": 32,
     "image": "https://mauvais.co.uk/cdn/shop/files/1_9fc7f6b4-78bc-46e0-95ba-c1333a62c7ad.jpg?v=1745597095&width=1600",
     "url": "https://mauvais.co.uk/products/nammos-pure-linen-tailored-trousers-in-beige",
-    "sku": "SKU-00255",
-    "id": 255
+    "sku": "SKU-00253",
+    "id": 253
   },
   {
     "slug": "nammos-pure-linen-tailored-trousers-in-olive",
@@ -3836,8 +3806,8 @@
     "stock": 47,
     "image": "https://mauvais.co.uk/cdn/shop/files/MAUVAIS_Nammos_Olive_Linen_Trousers_1.jpg?v=1751989462&width=1600",
     "url": "https://mauvais.co.uk/products/nammos-pure-linen-tailored-trousers-in-olive",
-    "sku": "SKU-00256",
-    "id": 256
+    "sku": "SKU-00254",
+    "id": 254
   },
   {
     "slug": "deveron-tailored-drawstring-trousers-in-black",
@@ -3851,8 +3821,8 @@
     "stock": 38,
     "image": "https://mauvais.co.uk/cdn/shop/files/JA6169_1.jpg?v=1740757484&width=1600",
     "url": "https://mauvais.co.uk/products/deveron-tailored-drawstring-trousers-in-black",
-    "sku": "SKU-00257",
-    "id": 257
+    "sku": "SKU-00255",
+    "id": 255
   },
   {
     "slug": "fiorano-relaxed-fit-trousers-in-sage",
@@ -3866,8 +3836,8 @@
     "stock": 8,
     "image": "https://mauvais.co.uk/cdn/shop/files/sageft1.png?v=1762813263&width=1600",
     "url": "https://mauvais.co.uk/products/fiorano-relaxed-fit-trousers-in-sage",
-    "sku": "SKU-00258",
-    "id": 258
+    "sku": "SKU-00256",
+    "id": 256
   },
   {
     "slug": "signature-hybrid-trousers-in-grey",
@@ -3881,8 +3851,8 @@
     "stock": 15,
     "image": "https://mauvais.co.uk/cdn/shop/files/Signature_Hybrid_Trousers_in_Grey_-_MAUAW24-0304_0004_JG_00014_7ee64676-ea6d-4922-a09f-677e9a0faec7.jpg?v=1732801139&width=1600",
     "url": "https://mauvais.co.uk/products/signature-hybrid-trousers-in-grey",
-    "sku": "SKU-00259",
-    "id": 259
+    "sku": "SKU-00257",
+    "id": 257
   },
   {
     "slug": "fiorano-relaxed-fit-trousers-in-storm",
@@ -3896,8 +3866,8 @@
     "stock": 11,
     "image": "https://mauvais.co.uk/cdn/shop/files/fioranoslatet1.png?v=1762809805&width=1600",
     "url": "https://mauvais.co.uk/products/fiorano-relaxed-fit-trousers-in-storm",
-    "sku": "SKU-00260",
-    "id": 260
+    "sku": "SKU-00258",
+    "id": 258
   },
   {
     "slug": "signature-hybrid-trousers-in-taupe",
@@ -3911,8 +3881,8 @@
     "stock": 14,
     "image": "https://mauvais.co.uk/cdn/shop/files/SIGNATUREHYBRIDTRSINTAUPEIMAGE2.jpg?v=1759481890&width=1600",
     "url": "https://mauvais.co.uk/products/signature-hybrid-trousers-in-taupe",
-    "sku": "SKU-00261",
-    "id": 261
+    "sku": "SKU-00259",
+    "id": 259
   },
   {
     "slug": "signature-check-trousers-with-half-belt",
@@ -3926,8 +3896,8 @@
     "stock": 7,
     "image": "https://mauvais.co.uk/cdn/shop/files/SignatureStudioHalfBeltTrousersinBeigeCheck_0005_JG_00817.jpg?v=1726244242&width=1600",
     "url": "https://mauvais.co.uk/products/signature-check-trousers-with-half-belt",
-    "sku": "SKU-00262",
-    "id": 262
+    "sku": "SKU-00260",
+    "id": 260
   },
   {
     "slug": "signature-half-belt-trousers-in-black-pinstripe",
@@ -3941,8 +3911,8 @@
     "stock": 34,
     "image": "https://mauvais.co.uk/cdn/shop/files/Signature_Half_Belt_Trousers_in_Black_Pinstripe_-_MAUAW24-0338_0003_JG_00597.jpg?v=1732799836&width=1600",
     "url": "https://mauvais.co.uk/products/signature-half-belt-trousers-in-black-pinstripe",
-    "sku": "SKU-00263",
-    "id": 263
+    "sku": "SKU-00261",
+    "id": 261
   },
   {
     "slug": "signature-half-belt-trousers-in-grey-pinstripe",
@@ -3956,8 +3926,8 @@
     "stock": 36,
     "image": "https://mauvais.co.uk/cdn/shop/files/Signature_Studio_Half_Belt_Trousers_in_Grey_Pinstripe_-_MAUAW24-0339_0002_JG_09348.jpg?v=1732799897&width=1600",
     "url": "https://mauvais.co.uk/products/signature-half-belt-trousers-in-grey-pinstripe",
-    "sku": "SKU-00264",
-    "id": 264
+    "sku": "SKU-00262",
+    "id": 262
   },
   {
     "slug": "beaufort-stretch-chinos-in-taupe",
@@ -3971,8 +3941,8 @@
     "stock": 47,
     "image": "https://mauvais.co.uk/cdn/shop/files/MAUVAIS_Beaufort_Chino_Taupe_1.jpg?v=1753786585&width=1600",
     "url": "https://mauvais.co.uk/products/beaufort-stretch-chinos-in-taupe",
-    "sku": "SKU-00265",
-    "id": 265
+    "sku": "SKU-00263",
+    "id": 263
   },
   {
     "slug": "savile-slim-pinstripe-chino-trousers-in-black",
@@ -3986,8 +3956,8 @@
     "stock": 11,
     "image": "https://mauvais.co.uk/cdn/shop/files/blackpint1.png?v=1762794229&width=1600",
     "url": "https://mauvais.co.uk/products/savile-slim-pinstripe-chino-trousers-in-black",
-    "sku": "SKU-00266",
-    "id": 266
+    "sku": "SKU-00264",
+    "id": 264
   },
   {
     "slug": "monaco-trousers-with-half-belt-in-beige",
@@ -4001,8 +3971,8 @@
     "stock": 19,
     "image": "https://mauvais.co.uk/cdn/shop/files/monacoFB.png?v=1710750989&width=1600",
     "url": "https://mauvais.co.uk/products/monaco-trousers-with-half-belt-in-beige",
-    "sku": "SKU-00267",
-    "id": 267
+    "sku": "SKU-00265",
+    "id": 265
   },
   {
     "slug": "pinstripe-trousers-with-half-belt-in-grey",
@@ -4016,8 +3986,8 @@
     "stock": 41,
     "image": "https://mauvais.co.uk/cdn/shop/files/CORECROPS_0002_image00006.jpg?v=1716997783&width=1600",
     "url": "https://mauvais.co.uk/products/pinstripe-trousers-with-half-belt-in-grey",
-    "sku": "SKU-00268",
-    "id": 268
+    "sku": "SKU-00266",
+    "id": 266
   },
   {
     "slug": "rustique-straight-leg-luxe-rib-trousers-in-rust",
@@ -4031,8 +4001,8 @@
     "stock": 0,
     "image": "https://mauvais.co.uk/cdn/shop/files/RUSTIQUE_TROUSERS_0000_JG_02458.jpg?v=1730656200&width=1600",
     "url": "https://mauvais.co.uk/products/rustique-straight-leg-luxe-rib-trousers-in-rust",
-    "sku": "SKU-00269",
-    "id": 269
+    "sku": "SKU-00267",
+    "id": 267
   },
   {
     "slug": "tribeca-luxe-pleat-trousers-in-taupe",
@@ -4046,8 +4016,8 @@
     "stock": 8,
     "image": "https://mauvais.co.uk/cdn/shop/files/Mau_Pan04210.jpg?v=1710750989&width=1600",
     "url": "https://mauvais.co.uk/products/tribeca-luxe-pleat-trousers-in-taupe",
-    "sku": "SKU-00270",
-    "id": 270
+    "sku": "SKU-00268",
+    "id": 268
   },
   {
     "slug": "zig-zag-premium-trousers-in-taupe",
@@ -4061,8 +4031,8 @@
     "stock": 0,
     "image": "https://mauvais.co.uk/cdn/shop/files/crop2.jpg?v=1710751103&width=1600",
     "url": "https://mauvais.co.uk/products/zig-zag-premium-trousers-in-taupe",
-    "sku": "SKU-00271",
-    "id": 271
+    "sku": "SKU-00269",
+    "id": 269
   },
   {
     "slug": "signature-trousers-with-half-belt-in-monaco-beige",
@@ -4076,8 +4046,8 @@
     "stock": 37,
     "image": "https://mauvais.co.uk/cdn/shop/files/SIGNAT_4.jpg?v=1726760522&width=1600",
     "url": "https://mauvais.co.uk/products/signature-trousers-with-half-belt-in-monaco-beige",
-    "sku": "SKU-00272",
-    "id": 272
+    "sku": "SKU-00270",
+    "id": 270
   },
   {
     "slug": "signature-hybrid-trousers-in-black",
@@ -4091,8 +4061,8 @@
     "stock": 20,
     "image": "https://mauvais.co.uk/cdn/shop/files/IMAGE_1_NERANO_SLIM_Nerano_In_Dark_Green_-_MAUAW24-0361-CROPPED_0003_JG_07813_1515c993-1082-43ce-9641-405ed10ad7cf.jpg?v=1732801061&width=1600",
     "url": "https://mauvais.co.uk/products/signature-hybrid-trousers-in-black",
-    "sku": "SKU-00273",
-    "id": 273
+    "sku": "SKU-00271",
+    "id": 271
   },
   {
     "slug": "savile-slim-pinstripe-chino-trousers-in-blue",
@@ -4106,7 +4076,7 @@
     "stock": 38,
     "image": "https://mauvais.co.uk/cdn/shop/files/image-1-Signature_Tipping_Polo_in_White_-_MAUAW24-0291-cropped_0005_JG_08769_ad00a488-4348-4b9f-ab48-b154ef411348.jpg?v=1732800948&width=1600",
     "url": "https://mauvais.co.uk/products/savile-slim-pinstripe-chino-trousers-in-blue",
-    "sku": "SKU-00274",
-    "id": 274
+    "sku": "SKU-00272",
+    "id": 272
   }
 ]

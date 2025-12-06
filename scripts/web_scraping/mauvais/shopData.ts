@@ -1,7 +1,7 @@
 export const shopData = [
   {
     title: "BEAUFORT STRETCH CHINOS IN BLACK",
-    reviews: 186,
+    reviews: 177,
     price: 49,
     discountedPrice: 39.2,
     id: 1,
@@ -18,7 +18,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINOS IN BEIGE",
-    reviews: 7,
+    reviews: 68,
     price: 49,
     discountedPrice: 39.2,
     id: 2,
@@ -35,7 +35,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINOS IN WHITE",
-    reviews: 14,
+    reviews: 116,
     price: 49,
     discountedPrice: 39.2,
     id: 3,
@@ -52,7 +52,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINOS IN NAVY",
-    reviews: 9,
+    reviews: 91,
     price: 49,
     discountedPrice: 39.2,
     id: 4,
@@ -69,7 +69,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINOS IN KHAKI",
-    reviews: 149,
+    reviews: 97,
     price: 49,
     discountedPrice: 39.2,
     id: 5,
@@ -86,7 +86,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINOS IN TAUPE",
-    reviews: 185,
+    reviews: 114,
     price: 49,
     discountedPrice: 39.2,
     id: 6,
@@ -103,7 +103,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINO SHORTS WHITE",
-    reviews: 197,
+    reviews: 55,
     price: 42,
     discountedPrice: 33.6,
     id: 7,
@@ -120,7 +120,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINO SHORTS IN BEIGE",
-    reviews: 124,
+    reviews: 122,
     price: 42,
     discountedPrice: 33.6,
     id: 8,
@@ -137,7 +137,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINO SHORTS IN BLACK",
-    reviews: 67,
+    reviews: 85,
     price: 42,
     discountedPrice: 33.6,
     id: 9,
@@ -154,7 +154,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINO SHORTS IN NAVY",
-    reviews: 151,
+    reviews: 158,
     price: 42,
     discountedPrice: 33.6,
     id: 10,
@@ -171,7 +171,7 @@ export const shopData = [
   },
   {
     title: "ATELIER OVERSIZED BRUSHED KNIT JUMPER IN GREY",
-    reviews: 189,
+    reviews: 166,
     price: 69,
     discountedPrice: 55.2,
     id: 11,
@@ -205,7 +205,7 @@ export const shopData = [
   },
   {
     title: "RICAMO REGULAR LOGO CREW SWEATSHIRT IN WHITE",
-    reviews: 142,
+    reviews: 188,
     price: 55,
     discountedPrice: 44,
     id: 13,
@@ -222,7 +222,7 @@ export const shopData = [
   },
   {
     title: "ATELIER OVERSIZED BRUSHED KNIT JUMPER IN CHARCOAL",
-    reviews: 192,
+    reviews: 135,
     price: 69,
     discountedPrice: 55.2,
     id: 14,
@@ -239,7 +239,7 @@ export const shopData = [
   },
   {
     title: "ATELIER OVERSIZED BRUSHED KNIT JUMPER IN TRUFFLE",
-    reviews: 173,
+    reviews: 72,
     price: 69,
     discountedPrice: 55.2,
     id: 15,
@@ -256,7 +256,7 @@ export const shopData = [
   },
   {
     title: "RICAMO REGULAR LOGO CREW SWEATSHIRT IN BLACK",
-    reviews: 103,
+    reviews: 171,
     price: 55,
     discountedPrice: 44,
     id: 16,
@@ -273,7 +273,7 @@ export const shopData = [
   },
   {
     title: "LEANDRE REGULAR PREMIUM TEXTURED QUARTER ZIP IN BLACK",
-    reviews: 63,
+    reviews: 90,
     price: 55,
     discountedPrice: 44,
     id: 17,
@@ -290,7 +290,7 @@ export const shopData = [
   },
   {
     title: "VOLONTE REGULAR QUARTER ZIP SWEATSHIRT IN STONE",
-    reviews: 39,
+    reviews: 152,
     price: 55,
     discountedPrice: 44,
     id: 18,
@@ -307,7 +307,7 @@ export const shopData = [
   },
   {
     title: "VOLONTE REGULAR QUARTER ZIP SWEATSHIRT IN KHAKI",
-    reviews: 154,
+    reviews: 94,
     price: 55,
     discountedPrice: 44,
     id: 19,
@@ -324,7 +324,7 @@ export const shopData = [
   },
   {
     title: "EMBOSSED SWEATSHIRT IN WHITE",
-    reviews: 97,
+    reviews: 169,
     price: 55,
     discountedPrice: 44,
     id: 20,
@@ -341,7 +341,7 @@ export const shopData = [
   },
   {
     title: "LAMARCK SLIM JACKET IN BLACK",
-    reviews: 104,
+    reviews: 153,
     price: 89,
     discountedPrice: 71.2,
     id: 21,
@@ -358,7 +358,7 @@ export const shopData = [
   },
   {
     title: "LAMARCK SLIM JACKET IN STONE",
-    reviews: 101,
+    reviews: 181,
     price: 89,
     discountedPrice: 71.2,
     id: 22,
@@ -375,7 +375,7 @@ export const shopData = [
   },
   {
     title: "THAR LIGHT WEIGHT GILET IN TAUPE",
-    reviews: 196,
+    reviews: 24,
     price: 65,
     discountedPrice: 52,
     id: 23,
@@ -392,7 +392,7 @@ export const shopData = [
   },
   {
     title: "SAVILE REGULAR PINSTRIPE JACKET IN BLACK",
-    reviews: 120,
+    reviews: 146,
     price: 65,
     discountedPrice: 52,
     id: 24,
@@ -409,7 +409,7 @@ export const shopData = [
   },
   {
     title: "ARLINGTON SLIM OVERSHIRT IN SLATE",
-    reviews: 147,
+    reviews: 50,
     price: 55,
     discountedPrice: 44,
     id: 25,
@@ -426,7 +426,7 @@ export const shopData = [
   },
   {
     title: "THAR LIGHT WEIGHT GILET IN BLACK",
-    reviews: 141,
+    reviews: 89,
     price: 65,
     discountedPrice: 52,
     id: 26,
@@ -443,7 +443,7 @@ export const shopData = [
   },
   {
     title: "TOURNELLE PADDED GILET IN BLACK",
-    reviews: 5,
+    reviews: 21,
     price: 79,
     discountedPrice: 63.2,
     id: 27,
@@ -460,7 +460,7 @@ export const shopData = [
   },
   {
     title: "DALMORE ZIP THROUGH JACKET IN CHOCOLATE",
-    reviews: 84,
+    reviews: 41,
     price: 69,
     discountedPrice: 55.2,
     id: 28,
@@ -477,7 +477,7 @@ export const shopData = [
   },
   {
     title: "TOURNELLE BRUSHED PADDED GILET IN GREY",
-    reviews: 45,
+    reviews: 40,
     price: 79,
     discountedPrice: 63.2,
     id: 29,
@@ -494,7 +494,7 @@ export const shopData = [
   },
   {
     title: "ARLINGTON SLIM OVERSHIRT IN TAUPE",
-    reviews: 154,
+    reviews: 73,
     price: 55,
     discountedPrice: 44,
     id: 30,
@@ -511,7 +511,7 @@ export const shopData = [
   },
   {
     title: "CARGO VEST IN CHARCOAL",
-    reviews: 117,
+    reviews: 78,
     price: 50,
     discountedPrice: 40,
     id: 31,
@@ -528,7 +528,7 @@ export const shopData = [
   },
   {
     title: "SAVILE REGULAR PINSTRIPE JACKET IN BLUE",
-    reviews: 19,
+    reviews: 176,
     price: 65,
     discountedPrice: 52,
     id: 32,
@@ -545,7 +545,7 @@ export const shopData = [
   },
   {
     title: "DOLCE RELAXED FIT LONG SLEEVE REVERE JUMPER IN GREY",
-    reviews: 56,
+    reviews: 179,
     price: 69,
     discountedPrice: 55.2,
     id: 33,
@@ -562,7 +562,7 @@ export const shopData = [
   },
   {
     title: "RICCIO SLIM KNIT TIPPED TEE IN TAUPE",
-    reviews: 9,
+    reviews: 178,
     price: 55,
     discountedPrice: 44,
     id: 34,
@@ -579,7 +579,7 @@ export const shopData = [
   },
   {
     title: "CANARSIE SLIM KNIT ZIP JUMPER IN GREY",
-    reviews: 5,
+    reviews: 30,
     price: 59,
     discountedPrice: 47.2,
     id: 35,
@@ -596,7 +596,7 @@ export const shopData = [
   },
   {
     title: "ATELIER OVERSIZED BRUSHED KNIT JUMPER IN GREY",
-    reviews: 121,
+    reviews: 147,
     price: 69,
     discountedPrice: 55.2,
     id: 36,
@@ -613,7 +613,7 @@ export const shopData = [
   },
   {
     title: "RICCIO SLIM KNIT TIPPED TEE IN BLACK",
-    reviews: 130,
+    reviews: 128,
     price: 55,
     discountedPrice: 44,
     id: 37,
@@ -630,7 +630,7 @@ export const shopData = [
   },
   {
     title: "ATELIER OVERSIZED BRUSHED KNIT JUMPER IN CHARCOAL",
-    reviews: 127,
+    reviews: 81,
     price: 69,
     discountedPrice: 55.2,
     id: 38,
@@ -647,7 +647,7 @@ export const shopData = [
   },
   {
     title: "FRANCO SLIM KNIT TEE IN WHITE",
-    reviews: 46,
+    reviews: 108,
     price: 49,
     discountedPrice: 39.2,
     id: 39,
@@ -664,7 +664,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO KNIT SHIRT IN NAVY",
-    reviews: 11,
+    reviews: 110,
     price: 55,
     discountedPrice: 44,
     id: 40,
@@ -681,7 +681,7 @@ export const shopData = [
   },
   {
     title: "GIORDINI TIPPED BIRDSEYE KNIT POLO IN BEIGE",
-    reviews: 65,
+    reviews: 155,
     price: 59,
     discountedPrice: 47.2,
     id: 41,
@@ -698,7 +698,7 @@ export const shopData = [
   },
   {
     title: "FONTELINA BUTTON PLACKET KNIT STRIPE POLO IN BEIGE",
-    reviews: 80,
+    reviews: 158,
     price: 65,
     discountedPrice: 52,
     id: 42,
@@ -715,7 +715,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO SLIM KNIT SHIRT IN BEIGE",
-    reviews: 22,
+    reviews: 14,
     price: 55,
     discountedPrice: 44,
     id: 43,
@@ -732,7 +732,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN BLACK",
-    reviews: 151,
+    reviews: 125,
     price: 55,
     discountedPrice: 44,
     id: 44,
@@ -749,7 +749,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO SLIM KNIT SHIRT IN WHITE",
-    reviews: 108,
+    reviews: 49,
     price: 55,
     discountedPrice: 44,
     id: 45,
@@ -766,7 +766,7 @@ export const shopData = [
   },
   {
     title: "GIORDINI TIPPED BIRDSEYE KNIT POLO IN BLUE",
-    reviews: 37,
+    reviews: 117,
     price: 59,
     discountedPrice: 47.2,
     id: 46,
@@ -783,7 +783,7 @@ export const shopData = [
   },
   {
     title: "CABO SLIM KNIT SHIRT IN BLUE",
-    reviews: 6,
+    reviews: 66,
     price: 65,
     discountedPrice: 52,
     id: 47,
@@ -800,7 +800,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN CREAM",
-    reviews: 11,
+    reviews: 28,
     price: 55,
     discountedPrice: 44,
     id: 48,
@@ -817,7 +817,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN DARK GREEN",
-    reviews: 26,
+    reviews: 83,
     price: 55,
     discountedPrice: 44,
     id: 49,
@@ -834,7 +834,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN OLIVE",
-    reviews: 57,
+    reviews: 157,
     price: 55,
     discountedPrice: 44,
     id: 50,
@@ -851,7 +851,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN CANYON",
-    reviews: 145,
+    reviews: 47,
     price: 55,
     discountedPrice: 44,
     id: 51,
@@ -868,7 +868,7 @@ export const shopData = [
   },
   {
     title: "TROPICS RELAXED FIT CROCHET KNIT POLO IN BEIGE",
-    reviews: 139,
+    reviews: 173,
     price: 55,
     discountedPrice: 44,
     id: 52,
@@ -902,7 +902,7 @@ export const shopData = [
   },
   {
     title: "CABO SLIM KNIT SHIRT IN GREEN",
-    reviews: 54,
+    reviews: 16,
     price: 59,
     discountedPrice: 47.2,
     id: 54,
@@ -919,7 +919,7 @@ export const shopData = [
   },
   {
     title: "TERAZZO SLIM KNIT SHIRT IN TAUPE",
-    reviews: 126,
+    reviews: 50,
     price: 59,
     discountedPrice: 47.2,
     id: 55,
@@ -936,7 +936,7 @@ export const shopData = [
   },
   {
     title: "ARUBA TEXTURED RELAXED FIT KNITTED SHIRT IN BEIGE",
-    reviews: 129,
+    reviews: 14,
     price: 59,
     discountedPrice: 47.2,
     id: 56,
@@ -953,7 +953,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN TAUPE",
-    reviews: 43,
+    reviews: 147,
     price: 55,
     discountedPrice: 44,
     id: 57,
@@ -970,7 +970,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO LONG SLEEVE SLIM KNIT SHIRT IN BEIGE",
-    reviews: 135,
+    reviews: 145,
     price: 57,
     discountedPrice: 45.6,
     id: 58,
@@ -987,7 +987,7 @@ export const shopData = [
   },
   {
     title: "CARLTON REGULAR WAVE KNIT SHIRT IN BLACK",
-    reviews: 13,
+    reviews: 113,
     price: 55,
     discountedPrice: 44,
     id: 59,
@@ -1004,7 +1004,7 @@ export const shopData = [
   },
   {
     title: "DOLCE RELAXED FIT LONG SLEEVE REVERE JUMPER IN BEIGE",
-    reviews: 130,
+    reviews: 188,
     price: 69,
     discountedPrice: 55.2,
     id: 60,
@@ -1021,7 +1021,7 @@ export const shopData = [
   },
   {
     title: "HARLEM OVERSIZED KNITTED JUMPER IN GREY",
-    reviews: 80,
+    reviews: 130,
     price: 69,
     discountedPrice: 55.2,
     id: 61,
@@ -1038,7 +1038,7 @@ export const shopData = [
   },
   {
     title: "ATELIER OVERSIZED BRUSHED KNIT JUMPER IN TRUFFLE",
-    reviews: 169,
+    reviews: 36,
     price: 69,
     discountedPrice: 55.2,
     id: 62,
@@ -1055,7 +1055,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO LONG SLEEVE SLIM KNIT SHIRT IN BURGUNDY",
-    reviews: 161,
+    reviews: 152,
     price: 57,
     discountedPrice: 45.6,
     id: 63,
@@ -1072,7 +1072,7 @@ export const shopData = [
   },
   {
     title: "ASTER TAILORED STRETCH SLIM FIT SHORT IN BEIGE",
-    reviews: 142,
+    reviews: 191,
     price: 42,
     discountedPrice: 33.6,
     id: 64,
@@ -1089,7 +1089,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA SLIM STRETCH SHORTS IN TAUPE",
-    reviews: 90,
+    reviews: 177,
     price: 40,
     discountedPrice: 32,
     id: 65,
@@ -1106,7 +1106,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA SLIM STRETCH SHORTS IN BLACK",
-    reviews: 19,
+    reviews: 84,
     price: 40,
     discountedPrice: 32,
     id: 66,
@@ -1123,7 +1123,7 @@ export const shopData = [
   },
   {
     title: "ASTER TAILORED STRETCH FIT SHORT IN GREY",
-    reviews: 130,
+    reviews: 24,
     price: 42,
     discountedPrice: 33.6,
     id: 67,
@@ -1140,7 +1140,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM SHORTS IN BLACK",
-    reviews: 95,
+    reviews: 38,
     price: 40,
     discountedPrice: 32,
     id: 68,
@@ -1157,7 +1157,7 @@ export const shopData = [
   },
   {
     title: "NERO SWIM SHORTS IN BLACK",
-    reviews: 56,
+    reviews: 179,
     price: 40,
     discountedPrice: 32,
     id: 69,
@@ -1174,7 +1174,7 @@ export const shopData = [
   },
   {
     title: "FIORANO SHORT IN WHITE",
-    reviews: 25,
+    reviews: 61,
     price: 42,
     discountedPrice: 33.6,
     id: 70,
@@ -1191,7 +1191,7 @@ export const shopData = [
   },
   {
     title: "WAVE SHORTS IN STONE",
-    reviews: 82,
+    reviews: 22,
     price: 42,
     discountedPrice: 33.6,
     id: 71,
@@ -1208,7 +1208,7 @@ export const shopData = [
   },
   {
     title: "NAMMOS PURE LINEN TAILORED SHORTS IN CANYON",
-    reviews: 78,
+    reviews: 74,
     price: 55,
     discountedPrice: 44,
     id: 72,
@@ -1225,7 +1225,7 @@ export const shopData = [
   },
   {
     title: "WAVE SHORTS IN NAVY",
-    reviews: 17,
+    reviews: 131,
     price: 42,
     discountedPrice: 33.6,
     id: 73,
@@ -1242,7 +1242,7 @@ export const shopData = [
   },
   {
     title: "NERO SWIM SHORTS IN STORM BLUE",
-    reviews: 189,
+    reviews: 38,
     price: 40,
     discountedPrice: 32,
     id: 74,
@@ -1259,7 +1259,7 @@ export const shopData = [
   },
   {
     title: "NERO GEO SWIM SHORTS IN BLUE",
-    reviews: 50,
+    reviews: 40,
     price: 40,
     discountedPrice: 32,
     id: 75,
@@ -1276,7 +1276,7 @@ export const shopData = [
   },
   {
     title: "CANNES KNIT SHORTS IN BEIGE",
-    reviews: 174,
+    reviews: 145,
     price: 40,
     discountedPrice: 32,
     id: 76,
@@ -1293,7 +1293,7 @@ export const shopData = [
   },
   {
     title: "CANNES KNIT SHORTS IN BLUE",
-    reviews: 133,
+    reviews: 65,
     price: 40,
     discountedPrice: 32,
     id: 77,
@@ -1310,7 +1310,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA SLIM STRETCH SHORTS IN RUST",
-    reviews: 35,
+    reviews: 183,
     price: 40,
     discountedPrice: 32,
     id: 78,
@@ -1327,7 +1327,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA SLIM STRETCH SHORTS IN STORM BLUE",
-    reviews: 199,
+    reviews: 11,
     price: 40,
     discountedPrice: 32,
     id: 79,
@@ -1344,7 +1344,7 @@ export const shopData = [
   },
   {
     title: "KANDIMA LINEN BLEND FLORAL RELAXED FIT SHORTS IN CREAM",
-    reviews: 50,
+    reviews: 5,
     price: 45,
     discountedPrice: 36,
     id: 80,
@@ -1361,7 +1361,7 @@ export const shopData = [
   },
   {
     title: "NERO WATERCOLOUR PRINT SWIM SHORTS IN TAUPE",
-    reviews: 10,
+    reviews: 83,
     price: 40,
     discountedPrice: 32,
     id: 81,
@@ -1378,7 +1378,7 @@ export const shopData = [
   },
   {
     title: "RIVIERA SHORTS IN CHAMPAGNE",
-    reviews: 96,
+    reviews: 46,
     price: 40,
     discountedPrice: 32,
     id: 82,
@@ -1395,7 +1395,7 @@ export const shopData = [
   },
   {
     title: "POSITANO SHORTS IN GREEN",
-    reviews: 86,
+    reviews: 100,
     price: 40,
     discountedPrice: 32,
     id: 83,
@@ -1412,7 +1412,7 @@ export const shopData = [
   },
   {
     title: "RIVIERA SHORTS IN OCEAN",
-    reviews: 73,
+    reviews: 30,
     price: 40,
     discountedPrice: 32,
     id: 84,
@@ -1429,7 +1429,7 @@ export const shopData = [
   },
   {
     title: "SALERNO SLIM STRETCH SHORT IN BLUE",
-    reviews: 112,
+    reviews: 182,
     price: 42,
     discountedPrice: 33.6,
     id: 85,
@@ -1446,7 +1446,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SHORTS WITH HALF BELT IN MONACO BEIGE",
-    reviews: 123,
+    reviews: 19,
     price: 40,
     discountedPrice: 32,
     id: 86,
@@ -1463,7 +1463,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG SLIM SHORTS IN TAUPE",
-    reviews: 190,
+    reviews: 184,
     price: 40,
     discountedPrice: 32,
     id: 87,
@@ -1480,7 +1480,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG SLIM SHORTS IN TAUPE",
-    reviews: 74,
+    reviews: 21,
     price: 40,
     discountedPrice: 32,
     id: 88,
@@ -1497,7 +1497,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG SLIM SHORTS IN ICE GREY",
-    reviews: 191,
+    reviews: 35,
     price: 40,
     discountedPrice: 32,
     id: 89,
@@ -1514,7 +1514,7 @@ export const shopData = [
   },
   {
     title: "SORRENTO SHORTS IN CANYON",
-    reviews: 173,
+    reviews: 192,
     price: 40,
     discountedPrice: 32,
     id: 90,
@@ -1531,7 +1531,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM SHORTS IN BEIGE",
-    reviews: 114,
+    reviews: 112,
     price: 40,
     discountedPrice: 32,
     id: 91,
@@ -1548,7 +1548,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM SHORT IN CANYON",
-    reviews: 81,
+    reviews: 16,
     price: 40,
     discountedPrice: 32,
     id: 92,
@@ -1565,7 +1565,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM SHORT IN BLUE",
-    reviews: 200,
+    reviews: 48,
     price: 40,
     discountedPrice: 32,
     id: 93,
@@ -1582,7 +1582,7 @@ export const shopData = [
   },
   {
     title: "WAVE SHORTS IN BLUE",
-    reviews: 195,
+    reviews: 12,
     price: 42,
     discountedPrice: 33.6,
     id: 94,
@@ -1599,7 +1599,7 @@ export const shopData = [
   },
   {
     title: "WAVE SHORTS IN SAGE",
-    reviews: 134,
+    reviews: 76,
     price: 42,
     discountedPrice: 33.6,
     id: 95,
@@ -1616,7 +1616,7 @@ export const shopData = [
   },
   {
     title: "2PK NERO SWIM SHORTS IN BLACK/BLUE GEO",
-    reviews: 196,
+    reviews: 121,
     price: 60,
     discountedPrice: 48,
     id: 96,
@@ -1633,7 +1633,7 @@ export const shopData = [
   },
   {
     title: "2PK NERO SWIM SHORTS IN STRIPE/WATERCOLOUR",
-    reviews: 134,
+    reviews: 93,
     price: 60,
     discountedPrice: 48,
     id: 97,
@@ -1650,7 +1650,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINO SHORTS IN BLACK",
-    reviews: 120,
+    reviews: 8,
     price: 42,
     discountedPrice: 33.6,
     id: 98,
@@ -1667,7 +1667,7 @@ export const shopData = [
   },
   {
     title: "BEAUFORT STRETCH CHINO SHORTS WHITE",
-    reviews: 10,
+    reviews: 77,
     price: 42,
     discountedPrice: 33.6,
     id: 99,
@@ -1684,7 +1684,7 @@ export const shopData = [
   },
   {
     title: "CANNES KNIT SHORTS IN BLACK",
-    reviews: 90,
+    reviews: 88,
     price: 40,
     discountedPrice: 32,
     id: 100,
@@ -1701,7 +1701,7 @@ export const shopData = [
   },
   {
     title: "CANNES KNIT SHORTS IN NAVY",
-    reviews: 112,
+    reviews: 56,
     price: 40,
     discountedPrice: 32,
     id: 101,
@@ -1718,7 +1718,7 @@ export const shopData = [
   },
   {
     title: "CEDRO KNIT SHORTS IN TAUPE",
-    reviews: 146,
+    reviews: 43,
     price: 40,
     discountedPrice: 32,
     id: 102,
@@ -1735,7 +1735,7 @@ export const shopData = [
   },
   {
     title: "WAVE SHORTS IN SAGE",
-    reviews: 91,
+    reviews: 46,
     price: 40,
     discountedPrice: 32,
     id: 103,
@@ -1752,7 +1752,7 @@ export const shopData = [
   },
   {
     title: "CEDRO KNIT SHORTS IN BLACK",
-    reviews: 22,
+    reviews: 9,
     price: 40,
     discountedPrice: 32,
     id: 104,
@@ -1769,7 +1769,7 @@ export const shopData = [
   },
   {
     title: "CEDRO KNIT SHORTS IN WHITE",
-    reviews: 86,
+    reviews: 65,
     price: 40,
     discountedPrice: 32,
     id: 105,
@@ -1786,7 +1786,7 @@ export const shopData = [
   },
   {
     title: "DESTINO LUXURY EMBROIDERED RELAXED LINED SHORTS IN BLACK",
-    reviews: 64,
+    reviews: 85,
     price: 49,
     discountedPrice: 39.2,
     id: 106,
@@ -1803,7 +1803,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA SHORTS IN CANYON",
-    reviews: 132,
+    reviews: 36,
     price: 40,
     discountedPrice: 32,
     id: 107,
@@ -1820,7 +1820,7 @@ export const shopData = [
   },
   {
     title: "GEO KNIT SHORTS IN BEIGE",
-    reviews: 101,
+    reviews: 83,
     price: 40,
     discountedPrice: 32,
     id: 108,
@@ -1837,7 +1837,7 @@ export const shopData = [
   },
   {
     title: "GEO KNIT SHORTS IN NAVY",
-    reviews: 174,
+    reviews: 153,
     price: 40,
     discountedPrice: 32,
     id: 109,
@@ -1854,7 +1854,7 @@ export const shopData = [
   },
   {
     title: "LOWELL LUXE SHORTS IN SAGE",
-    reviews: 151,
+    reviews: 143,
     price: 40,
     discountedPrice: 32,
     id: 110,
@@ -1871,7 +1871,7 @@ export const shopData = [
   },
   {
     title: "LOWELL LUXE SHORTS IN STONE",
-    reviews: 117,
+    reviews: 107,
     price: 40,
     discountedPrice: 32,
     id: 111,
@@ -1888,7 +1888,7 @@ export const shopData = [
   },
   {
     title: "GIORDINI TIPPED BIRDSEYE KNIT POLO IN BEIGE",
-    reviews: 172,
+    reviews: 114,
     price: 59,
     discountedPrice: 47.2,
     id: 112,
@@ -1905,7 +1905,7 @@ export const shopData = [
   },
   {
     title: "MATISSE KNITTED GEO POLO IN BEIGE",
-    reviews: 97,
+    reviews: 140,
     price: 59,
     discountedPrice: 47.2,
     id: 113,
@@ -1922,7 +1922,7 @@ export const shopData = [
   },
   {
     title: "ELYSEE SLIM RIBBED REVERE POLO IN WHITE",
-    reviews: 196,
+    reviews: 85,
     price: 39,
     discountedPrice: 31.2,
     id: 114,
@@ -1939,7 +1939,7 @@ export const shopData = [
   },
   {
     title: "GIORDINI TIPPED BIRDSEYE KNIT POLO IN BLUE",
-    reviews: 55,
+    reviews: 75,
     price: 59,
     discountedPrice: 47.2,
     id: 115,
@@ -1956,7 +1956,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN BLACK",
-    reviews: 174,
+    reviews: 16,
     price: 55,
     discountedPrice: 44,
     id: 116,
@@ -1973,7 +1973,7 @@ export const shopData = [
   },
   {
     title: "FONTELINA BUTTON PLACKET KNIT STRIPE POLO IN BEIGE",
-    reviews: 10,
+    reviews: 56,
     price: 65,
     discountedPrice: 52,
     id: 117,
@@ -1990,7 +1990,7 @@ export const shopData = [
   },
   {
     title: "CALVI SWIRL GEO JACQUARD SLIM POLO IN BLUE",
-    reviews: 129,
+    reviews: 74,
     price: 49,
     discountedPrice: 39.2,
     id: 118,
@@ -2007,7 +2007,7 @@ export const shopData = [
   },
   {
     title: "CALVI SWIRL GEO JACQUARD SLIM POLO IN SAND",
-    reviews: 32,
+    reviews: 75,
     price: 49,
     discountedPrice: 39.2,
     id: 119,
@@ -2024,7 +2024,7 @@ export const shopData = [
   },
   {
     title: "MARLIN TEXTURED RELAXED POLO IN GREY",
-    reviews: 123,
+    reviews: 158,
     price: 49,
     discountedPrice: 39.2,
     id: 120,
@@ -2041,7 +2041,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN DARK GREEN",
-    reviews: 137,
+    reviews: 132,
     price: 55,
     discountedPrice: 44,
     id: 121,
@@ -2058,7 +2058,7 @@ export const shopData = [
   },
   {
     title: "NEWBURY SLIM ZIP KNIT POLO IN NAVY",
-    reviews: 81,
+    reviews: 152,
     price: 55,
     discountedPrice: 44,
     id: 122,
@@ -2075,7 +2075,7 @@ export const shopData = [
   },
   {
     title: "CHALBI SLIM FIT KNIT POINTELLE ZIP POLO IN BEIGE",
-    reviews: 103,
+    reviews: 47,
     price: 55,
     discountedPrice: 44,
     id: 123,
@@ -2092,7 +2092,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN OLIVE",
-    reviews: 11,
+    reviews: 173,
     price: 55,
     discountedPrice: 44,
     id: 124,
@@ -2109,7 +2109,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE ZIP TEE IN NAVY",
-    reviews: 175,
+    reviews: 180,
     price: 39,
     discountedPrice: 31.2,
     id: 125,
@@ -2126,7 +2126,7 @@ export const shopData = [
   },
   {
     title: "NEWBURY SLIM ZIP KNIT POLO IN TAUPE",
-    reviews: 32,
+    reviews: 180,
     price: 55,
     discountedPrice: 44,
     id: 126,
@@ -2143,7 +2143,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE CLASSIC POLO IN BLACK",
-    reviews: 48,
+    reviews: 56,
     price: 39,
     discountedPrice: 31.2,
     id: 127,
@@ -2160,7 +2160,7 @@ export const shopData = [
   },
   {
     title: "MATTEO POLO IN BLUE",
-    reviews: 145,
+    reviews: 119,
     price: 49,
     discountedPrice: 39.2,
     id: 128,
@@ -2177,7 +2177,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE EMBROIDERY LOGO POLO IN BLACK",
-    reviews: 195,
+    reviews: 47,
     price: 49,
     discountedPrice: 39.2,
     id: 129,
@@ -2194,7 +2194,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE ZIP TEE IN BLACK",
-    reviews: 89,
+    reviews: 48,
     price: 39,
     discountedPrice: 31.2,
     id: 130,
@@ -2211,7 +2211,7 @@ export const shopData = [
   },
   {
     title: "CHALBI SLIM FIT KNIT POINTELLE ZIP POLO IN GREEN",
-    reviews: 90,
+    reviews: 47,
     price: 55,
     discountedPrice: 44,
     id: 131,
@@ -2228,7 +2228,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE ZIP POLO IN MONACO BEIGE",
-    reviews: 122,
+    reviews: 110,
     price: 39,
     discountedPrice: 31.2,
     id: 132,
@@ -2245,7 +2245,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE CLASSIC POLO IN WHITE",
-    reviews: 199,
+    reviews: 108,
     price: 39,
     discountedPrice: 31.2,
     id: 133,
@@ -2262,7 +2262,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SLIM TIPPING POLO IN WHITE",
-    reviews: 30,
+    reviews: 186,
     price: 39,
     discountedPrice: 31.2,
     id: 134,
@@ -2279,7 +2279,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN CREAM",
-    reviews: 14,
+    reviews: 120,
     price: 55,
     discountedPrice: 44,
     id: 135,
@@ -2296,7 +2296,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE CLASSIC POLO IN NAVY",
-    reviews: 103,
+    reviews: 135,
     price: 39,
     discountedPrice: 31.2,
     id: 136,
@@ -2313,7 +2313,7 @@ export const shopData = [
   },
   {
     title: "PREMIUM LOGO COLLAR POLO IN WHITE",
-    reviews: 158,
+    reviews: 141,
     price: 42,
     discountedPrice: 33.6,
     id: 137,
@@ -2330,7 +2330,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN CANYON",
-    reviews: 165,
+    reviews: 151,
     price: 55,
     discountedPrice: 44,
     id: 138,
@@ -2347,7 +2347,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE EMBROIDERY LOGO POLO IN NAVY",
-    reviews: 179,
+    reviews: 126,
     price: 39,
     discountedPrice: 31.2,
     id: 139,
@@ -2364,7 +2364,7 @@ export const shopData = [
   },
   {
     title: "TROPICS RELAXED FIT CROCHET KNIT POLO IN BEIGE",
-    reviews: 20,
+    reviews: 158,
     price: 55,
     discountedPrice: 44,
     id: 140,
@@ -2381,7 +2381,7 @@ export const shopData = [
   },
   {
     title: "TROPICS RELAXED FIT CROCHET KNIT POLO IN GREEN",
-    reviews: 91,
+    reviews: 127,
     price: 55,
     discountedPrice: 44,
     id: 141,
@@ -2398,7 +2398,7 @@ export const shopData = [
   },
   {
     title: "PALMAS JACQUARD LEAF KNIT POLO IN BEIGE",
-    reviews: 83,
+    reviews: 115,
     price: 55,
     discountedPrice: 44,
     id: 142,
@@ -2415,7 +2415,7 @@ export const shopData = [
   },
   {
     title: "TROPICS RELAXED FIT CROCHET KNIT POLO IN CANYON",
-    reviews: 92,
+    reviews: 36,
     price: 55,
     discountedPrice: 44,
     id: 143,
@@ -2432,7 +2432,7 @@ export const shopData = [
   },
   {
     title: "ELYSEE SLIM RIBBED REVERE POLO IN BLUE",
-    reviews: 68,
+    reviews: 23,
     price: 39,
     discountedPrice: 31.2,
     id: 144,
@@ -2449,7 +2449,7 @@ export const shopData = [
   },
   {
     title: "ELYSEE SLIM RIBBED REVERE POLO IN CARAMEL",
-    reviews: 93,
+    reviews: 142,
     price: 39,
     discountedPrice: 31.2,
     id: 145,
@@ -2466,7 +2466,7 @@ export const shopData = [
   },
   {
     title: "SORRENTO REVERE POLO IN DARK NAVY",
-    reviews: 118,
+    reviews: 154,
     price: 39,
     discountedPrice: 31.2,
     id: 146,
@@ -2483,7 +2483,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG POLO IN BLACK",
-    reviews: 12,
+    reviews: 141,
     price: 39,
     discountedPrice: 31.2,
     id: 147,
@@ -2500,7 +2500,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG PREMIUM POLO IN BLACK",
-    reviews: 188,
+    reviews: 75,
     price: 39,
     discountedPrice: 31.2,
     id: 148,
@@ -2517,7 +2517,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG POLO IN TAUPE",
-    reviews: 197,
+    reviews: 175,
     price: 39,
     discountedPrice: 31.2,
     id: 149,
@@ -2534,7 +2534,7 @@ export const shopData = [
   },
   {
     title: "TORMORE GEO TEXTURED ZIPPED POLO IN TAUPE",
-    reviews: 112,
+    reviews: 119,
     price: 49,
     discountedPrice: 39.2,
     id: 150,
@@ -2551,7 +2551,7 @@ export const shopData = [
   },
   {
     title: "NERANO SLIM KNIT POLO IN TAUPE",
-    reviews: 140,
+    reviews: 96,
     price: 55,
     discountedPrice: 44,
     id: 151,
@@ -2568,7 +2568,7 @@ export const shopData = [
   },
   {
     title: "JAVIER LEAF TEXTURED SLIM POLO IN TAUPE",
-    reviews: 121,
+    reviews: 94,
     price: 49,
     discountedPrice: 39.2,
     id: 152,
@@ -2585,7 +2585,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SLIM TIPPING POLO IN BLACK",
-    reviews: 55,
+    reviews: 125,
     price: 39,
     discountedPrice: 31.2,
     id: 153,
@@ -2602,7 +2602,7 @@ export const shopData = [
   },
   {
     title: "MARLIN TEXTURED RELAXED POLO IN BEIGE",
-    reviews: 90,
+    reviews: 196,
     price: 49,
     discountedPrice: 39.2,
     id: 154,
@@ -2619,7 +2619,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG POLO IN ICE GREY",
-    reviews: 170,
+    reviews: 185,
     price: 39,
     discountedPrice: 31.2,
     id: 155,
@@ -2636,7 +2636,7 @@ export const shopData = [
   },
   {
     title: "ZIG ZAG POLO IN NAVY",
-    reviews: 126,
+    reviews: 155,
     price: 39,
     discountedPrice: 31.2,
     id: 156,
@@ -2653,7 +2653,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE ZIP POLO IN ICE BLUE",
-    reviews: 166,
+    reviews: 175,
     price: 39,
     discountedPrice: 31.2,
     id: 157,
@@ -2670,7 +2670,7 @@ export const shopData = [
   },
   {
     title: "RIVOLI PREMIUM RIB LONG SLEEVE ZIP POLO IN KHAKI",
-    reviews: 70,
+    reviews: 53,
     price: 45,
     discountedPrice: 36,
     id: 158,
@@ -2687,7 +2687,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO SLIM KNIT SHIRT IN BEIGE",
-    reviews: 59,
+    reviews: 103,
     price: 55,
     discountedPrice: 44,
     id: 159,
@@ -2704,7 +2704,7 @@ export const shopData = [
   },
   {
     title: "BOCELLI LONG SLEEVE STRIPE SHIRT IN BEIGE AND CHARCOAL",
-    reviews: 63,
+    reviews: 123,
     price: 55,
     discountedPrice: 44,
     id: 160,
@@ -2721,7 +2721,7 @@ export const shopData = [
   },
   {
     title: "FIORANO LONG SLEEVE RELAXED FIT SHIRT IN BLACK",
-    reviews: 135,
+    reviews: 31,
     price: 52,
     discountedPrice: 41.6,
     id: 161,
@@ -2738,7 +2738,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO SLIM KNIT SHIRT IN WHITE",
-    reviews: 92,
+    reviews: 123,
     price: 55,
     discountedPrice: 44,
     id: 162,
@@ -2755,7 +2755,7 @@ export const shopData = [
   },
   {
     title: "FIORANO LONG SLEEVE RELAXED FIT SHIRT IN WHITE",
-    reviews: 112,
+    reviews: 192,
     price: 52,
     discountedPrice: 41.6,
     id: 163,
@@ -2772,7 +2772,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO KNIT SHIRT IN NAVY",
-    reviews: 105,
+    reviews: 71,
     price: 55,
     discountedPrice: 44,
     id: 164,
@@ -2789,7 +2789,7 @@ export const shopData = [
   },
   {
     title: "NAMMOS PURE LINEN TAILORED SHIRT IN BEIGE",
-    reviews: 124,
+    reviews: 160,
     price: 65,
     discountedPrice: 52,
     id: 165,
@@ -2806,7 +2806,7 @@ export const shopData = [
   },
   {
     title: "PORTOFINO POPLIN LONG SLEEVE STRETCH SHIRT IN BROWN",
-    reviews: 86,
+    reviews: 195,
     price: 59,
     discountedPrice: 47.2,
     id: 166,
@@ -2823,7 +2823,7 @@ export const shopData = [
   },
   {
     title: "FIORANO RELAXED FIT SHIRT IN TAUPE",
-    reviews: 169,
+    reviews: 78,
     price: 52,
     discountedPrice: 41.6,
     id: 167,
@@ -2840,7 +2840,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA RELAXED FIT SHIRT IN TAUPE",
-    reviews: 177,
+    reviews: 129,
     price: 49,
     discountedPrice: 39.2,
     id: 168,
@@ -2857,7 +2857,7 @@ export const shopData = [
   },
   {
     title: "FIORANO LONG SLEEVE RELAXED FIT SHIRT IN STORM",
-    reviews: 50,
+    reviews: 172,
     price: 52,
     discountedPrice: 41.6,
     id: 169,
@@ -2874,7 +2874,7 @@ export const shopData = [
   },
   {
     title: "CABO SLIM KNIT SHIRT IN BLUE",
-    reviews: 79,
+    reviews: 103,
     price: 65,
     discountedPrice: 52,
     id: 170,
@@ -2891,7 +2891,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA RELAXED FIT SHIRT IN BLACK",
-    reviews: 86,
+    reviews: 146,
     price: 49,
     discountedPrice: 39.2,
     id: 171,
@@ -2908,7 +2908,7 @@ export const shopData = [
   },
   {
     title: "FIORANO RELAXED FIT SHIRT IN WHITE",
-    reviews: 113,
+    reviews: 39,
     price: 52,
     discountedPrice: 41.6,
     id: 172,
@@ -2925,7 +2925,7 @@ export const shopData = [
   },
   {
     title: "FIORANO RELAXED FIT SHIRT IN SAGE",
-    reviews: 152,
+    reviews: 22,
     price: 52,
     discountedPrice: 41.6,
     id: 173,
@@ -2942,7 +2942,7 @@ export const shopData = [
   },
   {
     title: "NAMMOS PURE LINEN TAILORED SHIRT IN OLIVE",
-    reviews: 12,
+    reviews: 190,
     price: 65,
     discountedPrice: 52,
     id: 174,
@@ -2959,7 +2959,7 @@ export const shopData = [
   },
   {
     title: "NAMMOS PURE LINEN TAILORED SHIRT IN CANYON",
-    reviews: 180,
+    reviews: 21,
     price: 65,
     discountedPrice: 52,
     id: 175,
@@ -2976,7 +2976,7 @@ export const shopData = [
   },
   {
     title: "KANDIMA RELAXED FIT LINEN BLEND FLORAL SHIRT IN CREAM",
-    reviews: 7,
+    reviews: 34,
     price: 57,
     discountedPrice: 45.6,
     id: 176,
@@ -2993,7 +2993,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA RELAXED FIT SHIRT IN STORM BLUE",
-    reviews: 146,
+    reviews: 150,
     price: 49,
     discountedPrice: 39.2,
     id: 177,
@@ -3010,7 +3010,7 @@ export const shopData = [
   },
   {
     title: "RELAXED FIT WAVE SHIRT IN BLUE",
-    reviews: 97,
+    reviews: 177,
     price: 52,
     discountedPrice: 41.6,
     id: 178,
@@ -3027,7 +3027,7 @@ export const shopData = [
   },
   {
     title: "EIVISSA RELAXED FIT SHIRT IN RUST",
-    reviews: 46,
+    reviews: 169,
     price: 49,
     discountedPrice: 39.2,
     id: 179,
@@ -3044,7 +3044,7 @@ export const shopData = [
   },
   {
     title: "PHOENIX RELAXED FIT WATERCOLOUR CRINKLE SHIRT IN IVORY",
-    reviews: 143,
+    reviews: 21,
     price: 55,
     discountedPrice: 44,
     id: 180,
@@ -3061,7 +3061,7 @@ export const shopData = [
   },
   {
     title: "BORA RELAXED FIT DOVE SHIRT IN BLACK AND WHITE",
-    reviews: 62,
+    reviews: 136,
     price: 55,
     discountedPrice: 44,
     id: 181,
@@ -3078,7 +3078,7 @@ export const shopData = [
   },
   {
     title: "KALAHARI RELAXED FIT BLURRED FLORAL SHIRT",
-    reviews: 47,
+    reviews: 104,
     price: 55,
     discountedPrice: 44,
     id: 182,
@@ -3095,7 +3095,7 @@ export const shopData = [
   },
   {
     title: "ATACAMA RELAXED FIT FLORAL SHIRT IN GREY AND CREAM",
-    reviews: 162,
+    reviews: 8,
     price: 55,
     discountedPrice: 44,
     id: 183,
@@ -3112,7 +3112,7 @@ export const shopData = [
   },
   {
     title: "MORENO RELAXED FIT LIGHTWEIGHT CROCHET SHIRT IN BLUE",
-    reviews: 159,
+    reviews: 102,
     price: 52,
     discountedPrice: 41.6,
     id: 184,
@@ -3129,7 +3129,7 @@ export const shopData = [
   },
   {
     title: "RELAXED FIT WAVE SHIRT IN SAGE",
-    reviews: 171,
+    reviews: 187,
     price: 52,
     discountedPrice: 41.6,
     id: 185,
@@ -3146,7 +3146,7 @@ export const shopData = [
   },
   {
     title: "ARLINGTON SLIM OVERSHIRT IN SLATE",
-    reviews: 125,
+    reviews: 141,
     price: 55,
     discountedPrice: 44,
     id: 186,
@@ -3163,7 +3163,7 @@ export const shopData = [
   },
   {
     title: "RUSTIQUE OVERSIZED LUXE RIB REVERE SHIRT IN RUST",
-    reviews: 123,
+    reviews: 32,
     price: 52,
     discountedPrice: 41.6,
     id: 187,
@@ -3180,7 +3180,7 @@ export const shopData = [
   },
   {
     title: "TERAZZO SLIM KNIT SHIRT IN TAUPE",
-    reviews: 199,
+    reviews: 72,
     price: 59,
     discountedPrice: 47.2,
     id: 188,
@@ -3197,7 +3197,7 @@ export const shopData = [
   },
   {
     title: "SALERNO SLIM SHIRT IN BEIGE",
-    reviews: 153,
+    reviews: 163,
     price: 55,
     discountedPrice: 44,
     id: 189,
@@ -3214,7 +3214,7 @@ export const shopData = [
   },
   {
     title: "JOHONA LONG SLEEVE STRIPE SHIRT IN BROWN",
-    reviews: 39,
+    reviews: 180,
     price: 55,
     discountedPrice: 44,
     id: 190,
@@ -3231,7 +3231,7 @@ export const shopData = [
   },
   {
     title: "NAMMOS PURE LINEN TAILORED SHIRT IN BLUE",
-    reviews: 31,
+    reviews: 143,
     price: 65,
     discountedPrice: 52,
     id: 191,
@@ -3248,7 +3248,7 @@ export const shopData = [
   },
   {
     title: "ARUBA TEXTURED RELAXED FIT KNITTED SHIRT IN BEIGE",
-    reviews: 184,
+    reviews: 42,
     price: 59,
     discountedPrice: 47.2,
     id: 192,
@@ -3265,7 +3265,7 @@ export const shopData = [
   },
   {
     title: "TABO TOILE DE JOUY PRINT SHIRT IN BLUE",
-    reviews: 43,
+    reviews: 182,
     price: 57,
     discountedPrice: 45.6,
     id: 193,
@@ -3282,7 +3282,7 @@ export const shopData = [
   },
   {
     title: "TULUM RELAXED CHECKED CROCHET SHIRT IN BEIGE",
-    reviews: 71,
+    reviews: 121,
     price: 65,
     discountedPrice: 52,
     id: 194,
@@ -3299,7 +3299,7 @@ export const shopData = [
   },
   {
     title: "SANTINO LUXURY EMBROIDERED RELAXED SHIRT IN WHITE",
-    reviews: 74,
+    reviews: 40,
     price: 59,
     discountedPrice: 47.2,
     id: 195,
@@ -3316,7 +3316,7 @@ export const shopData = [
   },
   {
     title: "MORENO RELAXED FIT LIGHTWEIGHT CROCHET SHIRT IN BLACK",
-    reviews: 54,
+    reviews: 103,
     price: 52,
     discountedPrice: 41.6,
     id: 196,
@@ -3333,7 +3333,7 @@ export const shopData = [
   },
   {
     title: "SAHARA RELAXED FIT WIDE STRIPE SHIRT IN BLUE",
-    reviews: 21,
+    reviews: 71,
     price: 52,
     discountedPrice: 41.6,
     id: 197,
@@ -3350,7 +3350,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO LONG SLEEVE SLIM KNIT SHIRT IN BEIGE",
-    reviews: 61,
+    reviews: 44,
     price: 57,
     discountedPrice: 45.6,
     id: 198,
@@ -3367,7 +3367,7 @@ export const shopData = [
   },
   {
     title: "ARIENZO LONG SLEEVE STRIPE SHIRT IN BEIGE",
-    reviews: 186,
+    reviews: 103,
     price: 55,
     discountedPrice: 44,
     id: 199,
@@ -3384,7 +3384,7 @@ export const shopData = [
   },
   {
     title: "ARLINGTON SLIM OVERSHIRT IN TAUPE",
-    reviews: 11,
+    reviews: 117,
     price: 55,
     discountedPrice: 44,
     id: 200,
@@ -3401,7 +3401,7 @@ export const shopData = [
   },
   {
     title: "LUCIANO LONG SLEEVE SLIM KNIT SHIRT IN BURGUNDY",
-    reviews: 135,
+    reviews: 7,
     price: 57,
     discountedPrice: 45.6,
     id: 201,
@@ -3418,7 +3418,7 @@ export const shopData = [
   },
   {
     title: "RELAXED FIT WAVE SHIRT IN STONE",
-    reviews: 65,
+    reviews: 193,
     price: 52,
     discountedPrice: 41.6,
     id: 202,
@@ -3435,7 +3435,7 @@ export const shopData = [
   },
   {
     title: "VINCENT SLIM GRID SHIRT IN CHAMPAGNE DOGTOOTH",
-    reviews: 170,
+    reviews: 135,
     price: 52,
     discountedPrice: 41.6,
     id: 203,
@@ -3452,7 +3452,7 @@ export const shopData = [
   },
   {
     title: "CARLTON REGULAR WAVE KNIT SHIRT IN BLACK",
-    reviews: 149,
+    reviews: 146,
     price: 55,
     discountedPrice: 44,
     id: 204,
@@ -3469,7 +3469,7 @@ export const shopData = [
   },
   {
     title: "RICCIO SLIM KNIT TIPPED TEE IN TAUPE",
-    reviews: 16,
+    reviews: 147,
     price: 55,
     discountedPrice: 44,
     id: 205,
@@ -3486,7 +3486,7 @@ export const shopData = [
   },
   {
     title: "RICCIO SLIM KNIT TIPPED TEE IN BLACK",
-    reviews: 152,
+    reviews: 164,
     price: 55,
     discountedPrice: 44,
     id: 206,
@@ -3503,7 +3503,7 @@ export const shopData = [
   },
   {
     title: "ARLIO TEXTURED RELAXED BOXY TEE IN BEIGE",
-    reviews: 100,
+    reviews: 154,
     price: 45,
     discountedPrice: 36,
     id: 207,
@@ -3520,7 +3520,7 @@ export const shopData = [
   },
   {
     title: "CEDRO SLIM TEXTURED TEE IN WHITE",
-    reviews: 97,
+    reviews: 182,
     price: 42,
     discountedPrice: 33.6,
     id: 208,
@@ -3537,7 +3537,7 @@ export const shopData = [
   },
   {
     title: "CEDRO SLIM TEXTURED TEE IN BLACK",
-    reviews: 139,
+    reviews: 143,
     price: 42,
     discountedPrice: 33.6,
     id: 209,
@@ -3554,7 +3554,7 @@ export const shopData = [
   },
   {
     title: "FRANCO SLIM KNIT TEE IN WHITE",
-    reviews: 123,
+    reviews: 112,
     price: 49,
     discountedPrice: 39.2,
     id: 210,
@@ -3571,7 +3571,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM TEE IN BLACK",
-    reviews: 99,
+    reviews: 145,
     price: 40,
     discountedPrice: 32,
     id: 211,
@@ -3588,7 +3588,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE VEST IN BLACK",
-    reviews: 105,
+    reviews: 72,
     price: 25,
     discountedPrice: 20,
     id: 212,
@@ -3605,7 +3605,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE VEST IN CANYON",
-    reviews: 155,
+    reviews: 83,
     price: 25,
     discountedPrice: 20,
     id: 213,
@@ -3622,7 +3622,7 @@ export const shopData = [
   },
   {
     title: "CEDRO SLIM TEXTURED TEE IN CARAMEL",
-    reviews: 45,
+    reviews: 127,
     price: 42,
     discountedPrice: 33.6,
     id: 214,
@@ -3639,7 +3639,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM TEE IN BEIGE",
-    reviews: 179,
+    reviews: 157,
     price: 40,
     discountedPrice: 32,
     id: 215,
@@ -3656,7 +3656,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM TEE IN BLUE",
-    reviews: 123,
+    reviews: 134,
     price: 40,
     discountedPrice: 32,
     id: 216,
@@ -3673,7 +3673,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE ZIP TEE IN MONACO BEIGE",
-    reviews: 132,
+    reviews: 141,
     price: 39,
     discountedPrice: 31.2,
     id: 217,
@@ -3690,7 +3690,7 @@ export const shopData = [
   },
   {
     title: "ZAMAS POINTELLE VEST IN BEIGE",
-    reviews: 7,
+    reviews: 103,
     price: 29,
     discountedPrice: 23.2,
     id: 218,
@@ -3707,7 +3707,7 @@ export const shopData = [
   },
   {
     title: "ZAMAS POINTELLE VEST IN BLACK",
-    reviews: 29,
+    reviews: 164,
     price: 29,
     discountedPrice: 23.2,
     id: 219,
@@ -3724,7 +3724,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE VEST IN WHITE",
-    reviews: 49,
+    reviews: 148,
     price: 25,
     discountedPrice: 20,
     id: 220,
@@ -3741,7 +3741,7 @@ export const shopData = [
   },
   {
     title: "TAPED TEE IN WHITE",
-    reviews: 138,
+    reviews: 99,
     price: 30,
     discountedPrice: 24,
     id: 221,
@@ -3758,7 +3758,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE OVERSIZED TEE IN STONE",
-    reviews: 65,
+    reviews: 38,
     price: 25,
     discountedPrice: 20,
     id: 222,
@@ -3775,7 +3775,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM TEE IN WHITE",
-    reviews: 195,
+    reviews: 40,
     price: 40,
     discountedPrice: 32,
     id: 223,
@@ -3792,7 +3792,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SLIM TEE IN ECRU",
-    reviews: 62,
+    reviews: 192,
     price: 25,
     discountedPrice: 20,
     id: 224,
@@ -3809,7 +3809,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SLIM TEE IN STONE",
-    reviews: 180,
+    reviews: 98,
     price: 25,
     discountedPrice: 20,
     id: 225,
@@ -3826,7 +3826,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE OVERSIZED TEE IN WHITE",
-    reviews: 81,
+    reviews: 97,
     price: 25,
     discountedPrice: 20,
     id: 226,
@@ -3843,7 +3843,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE OVERSIZED TEE IN BLACK",
-    reviews: 104,
+    reviews: 76,
     price: 25,
     discountedPrice: 20,
     id: 227,
@@ -3860,7 +3860,7 @@ export const shopData = [
   },
   {
     title: "FRANCO SLIM KNIT TEE IN KHAKI",
-    reviews: 117,
+    reviews: 143,
     price: 49,
     discountedPrice: 39.2,
     id: 228,
@@ -3877,7 +3877,7 @@ export const shopData = [
   },
   {
     title: "LAKE-SIDE LIQUIDITY OVERSIZED TEE IN BLACK",
-    reviews: 172,
+    reviews: 196,
     price: 49,
     discountedPrice: 39.2,
     id: 229,
@@ -3894,7 +3894,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SLIM TEE IN BLACK",
-    reviews: 99,
+    reviews: 20,
     price: 25,
     discountedPrice: 20,
     id: 230,
@@ -3911,7 +3911,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE VEST IN TRUFFLE",
-    reviews: 191,
+    reviews: 161,
     price: 25,
     discountedPrice: 20,
     id: 231,
@@ -3928,7 +3928,7 @@ export const shopData = [
   },
   {
     title: "TANAMI TEXTURED STRETCH SLIM TEE IN CANYON",
-    reviews: 160,
+    reviews: 20,
     price: 40,
     discountedPrice: 32,
     id: 232,
@@ -3945,7 +3945,7 @@ export const shopData = [
   },
   {
     title: "SIGNATURE SLIM TEE IN WHITE",
-    reviews: 172,
+    reviews: 113,
     price: 25,
     discountedPrice: 20,
     id: 233,
@@ -3962,7 +3962,7 @@ export const shopData = [
   },
   {
     title: "COMO RELAXED FIT PLEATED TAILORED TROUSERS IN TAUPE",
-    reviews: 33,
+    reviews: 188,
     price: 59,
     discountedPrice: 47.2,
     id: 234,
@@ -3979,7 +3979,7 @@ export const shopData = [
   },
   {
     title: "COMO RELAXED FIT PLEATED TAILORED TROUSERS IN BEIGE",
-    reviews: 144,
+    reviews: 185,
     price: 59,
     discountedPrice: 47.2,
     id: 235,
@@ -3995,8 +3995,8 @@ export const shopData = [
     }
   },
   {
-    title: "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN BLACK",
-    reviews: 197,
+    title: "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN BEIGE",
+    reviews: 174,
     price: 49,
     discountedPrice: 39.2,
     id: 236,
@@ -4012,8 +4012,8 @@ export const shopData = [
     }
   },
   {
-    title: "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN BEIGE",
-    reviews: 138,
+    title: "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN NAVY",
+    reviews: 93,
     price: 49,
     discountedPrice: 39.2,
     id: 237,
@@ -4029,8 +4029,8 @@ export const shopData = [
     }
   },
   {
-    title: "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN NAVY",
-    reviews: 170,
+    title: "BEAUFORT STRETCH CHINOS IN NAVY",
+    reviews: 166,
     price: 49,
     discountedPrice: 39.2,
     id: 238,
@@ -4046,8 +4046,8 @@ export const shopData = [
     }
   },
   {
-    title: "BEAUFORT STRETCH CHINOS IN NAVY",
-    reviews: 24,
+    title: "BEAUFORT STRETCH CHINOS IN BLACK",
+    reviews: 16,
     price: 49,
     discountedPrice: 39.2,
     id: 239,
@@ -4063,8 +4063,8 @@ export const shopData = [
     }
   },
   {
-    title: "ASTER TAILORED STRETCH SLIM LEG TROUSERS IN GREY",
-    reviews: 45,
+    title: "BEAUFORT STRETCH CHINOS IN BEIGE",
+    reviews: 148,
     price: 49,
     discountedPrice: 39.2,
     id: 240,
@@ -4080,25 +4080,25 @@ export const shopData = [
     }
   },
   {
-    title: "BEAUFORT STRETCH CHINOS IN BLACK",
-    reviews: 197,
+    title: "LEANDRE STRAIGHT LEG PREMIUM TEXTURED JOGGER IN TAUPE",
+    reviews: 195,
     price: 49,
     discountedPrice: 39.2,
     id: 241,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00241.jpg",
-        "/images/products/SKU-00241.jpg"
+        "/images/products/SKU-00241.png",
+        "/images/products/SKU-00241.png"
       ],
       previews: [
-        "/images/products/SKU-00241.jpg",
-        "/images/products/SKU-00241.jpg"
+        "/images/products/SKU-00241.png",
+        "/images/products/SKU-00241.png"
       ]
     }
   },
   {
-    title: "BEAUFORT STRETCH CHINOS IN BEIGE",
-    reviews: 12,
+    title: "BEAUFORT STRETCH CHINOS IN WHITE",
+    reviews: 144,
     price: 49,
     discountedPrice: 39.2,
     id: 242,
@@ -4114,27 +4114,27 @@ export const shopData = [
     }
   },
   {
-    title: "LEANDRE STRAIGHT LEG PREMIUM TEXTURED JOGGER IN TAUPE",
-    reviews: 150,
+    title: "LEANDRE STRAIGHT LEG PREMIUM TEXTURED JOGGER IN BLACK",
+    reviews: 17,
     price: 49,
     discountedPrice: 39.2,
     id: 243,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00243.png",
-        "/images/products/SKU-00243.png"
+        "/images/products/SKU-00243.jpg",
+        "/images/products/SKU-00243.jpg"
       ],
       previews: [
-        "/images/products/SKU-00243.png",
-        "/images/products/SKU-00243.png"
+        "/images/products/SKU-00243.jpg",
+        "/images/products/SKU-00243.jpg"
       ]
     }
   },
   {
-    title: "BEAUFORT STRETCH CHINOS IN WHITE",
-    reviews: 13,
-    price: 49,
-    discountedPrice: 39.2,
+    title: "BLANTON SLIM TUX CHINO TROUSERS IN BLACK",
+    reviews: 108,
+    price: 55,
+    discountedPrice: 44,
     id: 244,
     imgs: {
       thumbnails: [
@@ -4148,8 +4148,8 @@ export const shopData = [
     }
   },
   {
-    title: "LEANDRE STRAIGHT LEG PREMIUM TEXTURED JOGGER IN BLACK",
-    reviews: 137,
+    title: "SIGNATURE HYBRID TROUSERS IN KHAKI",
+    reviews: 178,
     price: 49,
     discountedPrice: 39.2,
     id: 245,
@@ -4165,10 +4165,10 @@ export const shopData = [
     }
   },
   {
-    title: "BLANTON SLIM TUX CHINO TROUSERS IN BLACK",
-    reviews: 86,
-    price: 55,
-    discountedPrice: 44,
+    title: "SIGNATURE HALF BELT TROUSERS IN NAVY",
+    reviews: 82,
+    price: 49,
+    discountedPrice: 39.2,
     id: 246,
     imgs: {
       thumbnails: [
@@ -4182,8 +4182,8 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE HYBRID TROUSERS IN KHAKI",
-    reviews: 164,
+    title: "SIGNATURE TROUSERS WITH TONAL HALF BELT IN BLACK",
+    reviews: 45,
     price: 49,
     discountedPrice: 39.2,
     id: 247,
@@ -4199,10 +4199,10 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE HALF BELT TROUSERS IN NAVY",
-    reviews: 82,
-    price: 49,
-    discountedPrice: 39.2,
+    title: "LOWELL SLIM PIPING JOGGERS IN BLACK",
+    reviews: 62,
+    price: 52,
+    discountedPrice: 41.6,
     id: 248,
     imgs: {
       thumbnails: [
@@ -4216,8 +4216,8 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE TROUSERS WITH TONAL HALF BELT IN BLACK",
-    reviews: 73,
+    title: "BEAUFORT STRETCH CHINOS IN KHAKI",
+    reviews: 139,
     price: 49,
     discountedPrice: 39.2,
     id: 249,
@@ -4233,8 +4233,8 @@ export const shopData = [
     }
   },
   {
-    title: "LOWELL SLIM PIPING JOGGERS IN BLACK",
-    reviews: 47,
+    title: "LOWELL SLIM PIPING JOGGERS IN TAUPE",
+    reviews: 155,
     price: 52,
     discountedPrice: 41.6,
     id: 250,
@@ -4250,78 +4250,78 @@ export const shopData = [
     }
   },
   {
-    title: "BEAUFORT STRETCH CHINOS IN KHAKI",
-    reviews: 61,
+    title: "FIORANO RELAXED FIT TROUSERS IN BLACK",
+    reviews: 102,
     price: 49,
     discountedPrice: 39.2,
     id: 251,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00251.jpg",
-        "/images/products/SKU-00251.jpg"
+        "/images/products/SKU-00251.png",
+        "/images/products/SKU-00251.png"
       ],
       previews: [
-        "/images/products/SKU-00251.jpg",
-        "/images/products/SKU-00251.jpg"
-      ]
-    }
-  },
-  {
-    title: "LOWELL SLIM PIPING JOGGERS IN TAUPE",
-    reviews: 129,
-    price: 52,
-    discountedPrice: 41.6,
-    id: 252,
-    imgs: {
-      thumbnails: [
-        "/images/products/SKU-00252.jpg",
-        "/images/products/SKU-00252.jpg"
-      ],
-      previews: [
-        "/images/products/SKU-00252.jpg",
-        "/images/products/SKU-00252.jpg"
-      ]
-    }
-  },
-  {
-    title: "FIORANO RELAXED FIT TROUSERS IN BLACK",
-    reviews: 23,
-    price: 49,
-    discountedPrice: 39.2,
-    id: 253,
-    imgs: {
-      thumbnails: [
-        "/images/products/SKU-00253.png",
-        "/images/products/SKU-00253.png"
-      ],
-      previews: [
-        "/images/products/SKU-00253.png",
-        "/images/products/SKU-00253.png"
+        "/images/products/SKU-00251.png",
+        "/images/products/SKU-00251.png"
       ]
     }
   },
   {
     title: "FIORANO TROUSERS IN TAUPE",
-    reviews: 155,
+    reviews: 122,
     price: 49,
     discountedPrice: 39.2,
-    id: 254,
+    id: 252,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00254.png",
-        "/images/products/SKU-00254.png"
+        "/images/products/SKU-00252.png",
+        "/images/products/SKU-00252.png"
       ],
       previews: [
-        "/images/products/SKU-00254.png",
-        "/images/products/SKU-00254.png"
+        "/images/products/SKU-00252.png",
+        "/images/products/SKU-00252.png"
       ]
     }
   },
   {
     title: "NAMMOS PURE LINEN TAILORED TROUSERS IN BEIGE",
-    reviews: 61,
+    reviews: 122,
     price: 59,
     discountedPrice: 47.2,
+    id: 253,
+    imgs: {
+      thumbnails: [
+        "/images/products/SKU-00253.jpg",
+        "/images/products/SKU-00253.jpg"
+      ],
+      previews: [
+        "/images/products/SKU-00253.jpg",
+        "/images/products/SKU-00253.jpg"
+      ]
+    }
+  },
+  {
+    title: "NAMMOS PURE LINEN TAILORED TROUSERS IN OLIVE",
+    reviews: 80,
+    price: 59,
+    discountedPrice: 47.2,
+    id: 254,
+    imgs: {
+      thumbnails: [
+        "/images/products/SKU-00254.jpg",
+        "/images/products/SKU-00254.jpg"
+      ],
+      previews: [
+        "/images/products/SKU-00254.jpg",
+        "/images/products/SKU-00254.jpg"
+      ]
+    }
+  },
+  {
+    title: "DEVERON TAILORED DRAWSTRING TROUSERS IN BLACK",
+    reviews: 153,
+    price: 52,
+    discountedPrice: 41.6,
     id: 255,
     imgs: {
       thumbnails: [
@@ -4335,27 +4335,27 @@ export const shopData = [
     }
   },
   {
-    title: "NAMMOS PURE LINEN TAILORED TROUSERS IN OLIVE",
-    reviews: 151,
-    price: 59,
-    discountedPrice: 47.2,
+    title: "FIORANO RELAXED FIT TROUSERS IN SAGE",
+    reviews: 127,
+    price: 49,
+    discountedPrice: 39.2,
     id: 256,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00256.jpg",
-        "/images/products/SKU-00256.jpg"
+        "/images/products/SKU-00256.png",
+        "/images/products/SKU-00256.png"
       ],
       previews: [
-        "/images/products/SKU-00256.jpg",
-        "/images/products/SKU-00256.jpg"
+        "/images/products/SKU-00256.png",
+        "/images/products/SKU-00256.png"
       ]
     }
   },
   {
-    title: "DEVERON TAILORED DRAWSTRING TROUSERS IN BLACK",
-    reviews: 162,
-    price: 52,
-    discountedPrice: 41.6,
+    title: "SIGNATURE HYBRID TROUSERS IN GREY",
+    reviews: 45,
+    price: 49,
+    discountedPrice: 39.2,
     id: 257,
     imgs: {
       thumbnails: [
@@ -4369,8 +4369,8 @@ export const shopData = [
     }
   },
   {
-    title: "FIORANO RELAXED FIT TROUSERS IN SAGE",
-    reviews: 118,
+    title: "FIORANO RELAXED FIT TROUSERS IN STORM",
+    reviews: 141,
     price: 49,
     discountedPrice: 39.2,
     id: 258,
@@ -4386,8 +4386,8 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE HYBRID TROUSERS IN GREY",
-    reviews: 184,
+    title: "SIGNATURE HYBRID TROUSERS IN TAUPE",
+    reviews: 62,
     price: 49,
     discountedPrice: 39.2,
     id: 259,
@@ -4403,25 +4403,25 @@ export const shopData = [
     }
   },
   {
-    title: "FIORANO RELAXED FIT TROUSERS IN STORM",
-    reviews: 91,
+    title: "SIGNATURE CHECK TROUSERS WITH HALF BELT",
+    reviews: 62,
     price: 49,
     discountedPrice: 39.2,
     id: 260,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00260.png",
-        "/images/products/SKU-00260.png"
+        "/images/products/SKU-00260.jpg",
+        "/images/products/SKU-00260.jpg"
       ],
       previews: [
-        "/images/products/SKU-00260.png",
-        "/images/products/SKU-00260.png"
+        "/images/products/SKU-00260.jpg",
+        "/images/products/SKU-00260.jpg"
       ]
     }
   },
   {
-    title: "SIGNATURE HYBRID TROUSERS IN TAUPE",
-    reviews: 95,
+    title: "SIGNATURE HALF BELT TROUSERS IN BLACK PINSTRIPE",
+    reviews: 65,
     price: 49,
     discountedPrice: 39.2,
     id: 261,
@@ -4437,8 +4437,8 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE CHECK TROUSERS WITH HALF BELT",
-    reviews: 23,
+    title: "SIGNATURE HALF BELT TROUSERS IN GREY PINSTRIPE",
+    reviews: 145,
     price: 49,
     discountedPrice: 39.2,
     id: 262,
@@ -4454,8 +4454,8 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE HALF BELT TROUSERS IN BLACK PINSTRIPE",
-    reviews: 70,
+    title: "BEAUFORT STRETCH CHINOS IN TAUPE",
+    reviews: 53,
     price: 49,
     discountedPrice: 39.2,
     id: 263,
@@ -4471,76 +4471,76 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE HALF BELT TROUSERS IN GREY PINSTRIPE",
-    reviews: 57,
-    price: 49,
-    discountedPrice: 39.2,
+    title: "SAVILE SLIM PINSTRIPE CHINO TROUSERS IN BLACK",
+    reviews: 67,
+    price: 55,
+    discountedPrice: 44,
     id: 264,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00264.jpg",
-        "/images/products/SKU-00264.jpg"
+        "/images/products/SKU-00264.png",
+        "/images/products/SKU-00264.png"
       ],
       previews: [
-        "/images/products/SKU-00264.jpg",
-        "/images/products/SKU-00264.jpg"
-      ]
-    }
-  },
-  {
-    title: "BEAUFORT STRETCH CHINOS IN TAUPE",
-    reviews: 158,
-    price: 49,
-    discountedPrice: 39.2,
-    id: 265,
-    imgs: {
-      thumbnails: [
-        "/images/products/SKU-00265.jpg",
-        "/images/products/SKU-00265.jpg"
-      ],
-      previews: [
-        "/images/products/SKU-00265.jpg",
-        "/images/products/SKU-00265.jpg"
-      ]
-    }
-  },
-  {
-    title: "SAVILE SLIM PINSTRIPE CHINO TROUSERS IN BLACK",
-    reviews: 96,
-    price: 55,
-    discountedPrice: 44,
-    id: 266,
-    imgs: {
-      thumbnails: [
-        "/images/products/SKU-00266.png",
-        "/images/products/SKU-00266.png"
-      ],
-      previews: [
-        "/images/products/SKU-00266.png",
-        "/images/products/SKU-00266.png"
+        "/images/products/SKU-00264.png",
+        "/images/products/SKU-00264.png"
       ]
     }
   },
   {
     title: "MONACO TROUSERS WITH HALF BELT IN BEIGE",
-    reviews: 39,
+    reviews: 28,
     price: 49,
     discountedPrice: 39.2,
-    id: 267,
+    id: 265,
     imgs: {
       thumbnails: [
-        "/images/products/SKU-00267.png",
-        "/images/products/SKU-00267.png"
+        "/images/products/SKU-00265.png",
+        "/images/products/SKU-00265.png"
       ],
       previews: [
-        "/images/products/SKU-00267.png",
-        "/images/products/SKU-00267.png"
+        "/images/products/SKU-00265.png",
+        "/images/products/SKU-00265.png"
       ]
     }
   },
   {
     title: "PINSTRIPE TROUSERS WITH HALF BELT IN GREY",
-    reviews: 113,
+    reviews: 122,
+    price: 49,
+    discountedPrice: 39.2,
+    id: 266,
+    imgs: {
+      thumbnails: [
+        "/images/products/SKU-00266.jpg",
+        "/images/products/SKU-00266.jpg"
+      ],
+      previews: [
+        "/images/products/SKU-00266.jpg",
+        "/images/products/SKU-00266.jpg"
+      ]
+    }
+  },
+  {
+    title: "RUSTIQUE STRAIGHT LEG LUXE RIB TROUSERS IN RUST",
+    reviews: 96,
+    price: 52,
+    discountedPrice: 41.6,
+    id: 267,
+    imgs: {
+      thumbnails: [
+        "/images/products/SKU-00267.jpg",
+        "/images/products/SKU-00267.jpg"
+      ],
+      previews: [
+        "/images/products/SKU-00267.jpg",
+        "/images/products/SKU-00267.jpg"
+      ]
+    }
+  },
+  {
+    title: "TRIBECA LUXE PLEAT TROUSERS IN TAUPE",
+    reviews: 134,
     price: 49,
     discountedPrice: 39.2,
     id: 268,
@@ -4556,10 +4556,10 @@ export const shopData = [
     }
   },
   {
-    title: "RUSTIQUE STRAIGHT LEG LUXE RIB TROUSERS IN RUST",
-    reviews: 199,
-    price: 52,
-    discountedPrice: 41.6,
+    title: "ZIG ZAG PREMIUM TROUSERS IN TAUPE",
+    reviews: 168,
+    price: 49,
+    discountedPrice: 39.2,
     id: 269,
     imgs: {
       thumbnails: [
@@ -4573,8 +4573,8 @@ export const shopData = [
     }
   },
   {
-    title: "TRIBECA LUXE PLEAT TROUSERS IN TAUPE",
-    reviews: 196,
+    title: "SIGNATURE TROUSERS WITH HALF BELT IN MONACO BEIGE",
+    reviews: 20,
     price: 49,
     discountedPrice: 39.2,
     id: 270,
@@ -4590,8 +4590,8 @@ export const shopData = [
     }
   },
   {
-    title: "ZIG ZAG PREMIUM TROUSERS IN TAUPE",
-    reviews: 156,
+    title: "SIGNATURE HYBRID TROUSERS IN BLACK",
+    reviews: 118,
     price: 49,
     discountedPrice: 39.2,
     id: 271,
@@ -4607,10 +4607,10 @@ export const shopData = [
     }
   },
   {
-    title: "SIGNATURE TROUSERS WITH HALF BELT IN MONACO BEIGE",
-    reviews: 167,
-    price: 49,
-    discountedPrice: 39.2,
+    title: "SAVILE SLIM PINSTRIPE CHINO TROUSERS IN BLUE",
+    reviews: 73,
+    price: 55,
+    discountedPrice: 44,
     id: 272,
     imgs: {
       thumbnails: [
@@ -4620,40 +4620,6 @@ export const shopData = [
       previews: [
         "/images/products/SKU-00272.jpg",
         "/images/products/SKU-00272.jpg"
-      ]
-    }
-  },
-  {
-    title: "SIGNATURE HYBRID TROUSERS IN BLACK",
-    reviews: 157,
-    price: 49,
-    discountedPrice: 39.2,
-    id: 273,
-    imgs: {
-      thumbnails: [
-        "/images/products/SKU-00273.jpg",
-        "/images/products/SKU-00273.jpg"
-      ],
-      previews: [
-        "/images/products/SKU-00273.jpg",
-        "/images/products/SKU-00273.jpg"
-      ]
-    }
-  },
-  {
-    title: "SAVILE SLIM PINSTRIPE CHINO TROUSERS IN BLUE",
-    reviews: 55,
-    price: 55,
-    discountedPrice: 44,
-    id: 274,
-    imgs: {
-      thumbnails: [
-        "/images/products/SKU-00274.jpg",
-        "/images/products/SKU-00274.jpg"
-      ],
-      previews: [
-        "/images/products/SKU-00274.jpg",
-        "/images/products/SKU-00274.jpg"
       ]
     }
   }
