@@ -3,11 +3,8 @@ import { ChatOpenAI } from "@langchain/openai";
 import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { SystemMessage } from "@langchain/core/messages";
 import { 
-  basePrompt, 
-  recreateThisLookBlock, 
-  occasionBlock, 
-  recreateThisLookRestrictions,
-  occasionRestrictions 
+  basePrompt,
+  mauvaisStyleGuard
 } from "./prompts/prompts";
 import { createSearchProductsTool } from "./tools/searchProducts";
 
@@ -24,7 +21,9 @@ export async function POST(req: Request) {
 
     const toolsByName = { searchProducts };
 
-    const systemPrompt = basePrompt;
+    const systemPrompt = basePrompt + mauvaisStyleGuard;
+
+    console.log('System Prompt: ', systemPrompt);
 
     // if (mode === "shop") {
     //   systemPrompt += recreateThisLookRestrictions;

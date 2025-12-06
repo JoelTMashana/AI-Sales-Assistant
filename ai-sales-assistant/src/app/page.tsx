@@ -156,7 +156,7 @@ export default function Home() {
   }, []);
 
   const loadInitialProducts = async () => {
-    const queries = ["t-shirts", "jackets", "jeans", "shoes", "mixed-garment-categories"];
+    const queries = ["tees", "trousers", "mixed-garment-categories"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
   
     try {

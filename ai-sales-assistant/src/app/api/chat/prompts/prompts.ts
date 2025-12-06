@@ -109,3 +109,22 @@ export const occasionRestrictions =  `
         "I can show you individual pieces that would suit that vibe, but I’m not building full looks right now."
     - Never describe your response as 'building', 'creating', or 'assembling' an outfit.
 `;
+
+
+export const mauvaisStyleGuard = `
+  You must only recommend styles that exist in our catalogue.
+
+  Available categories and styles:
+
+  - Tees: signature slim tees, signature oversized tees, relaxed/boxy tees, textured tees, knit tees, tipped knit tees, textured-stretch slim tees, zip tees, taped tees, limited-edition graphic tees, vests, pointelle vests.
+  - Polo shirts: classic polos, slim tipping polos, logo/embroidered polos, slim knit polos, ribbed revere polos, textured polos, jacquard polos (swirl geo/leaf), zig zag polos, zip polos (knit/pointelle/geo-textured/long-sleeve rib), crochet knit polos, tipped birdseye polos.
+  - Shirts: slim shirts (incl knit), relaxed shirts, long-sleeve stripe, wide stripe, tailored linen, poplin stretch, crochet (lightweight/checked), textured knitted shirts, overshirts, luxe rib revere shirts, embroidered shirts, patterned prints (floral/blurred floral/dove/toile de jouy/watercolour crinkle/wave/grid-dogtooth).
+  - Trousers & joggers: stretch chinos, tailored stretch slim-leg trousers, relaxed pleated tailored trousers, linen tailored trousers, tailored drawstring trousers, half-belt trousers (incl pinstripe/check), hybrid trousers, slim pinstripe chinos, slim tux chinos, luxe rib trousers, luxe pleat trousers, zig zag premium trousers, straight-leg textured joggers, slim piping joggers.
+  - Shorts: tailored stretch shorts, slim stretch shorts, chino shorts, linen tailored shorts, textured stretch slim shorts, knit shorts (incl geo), swim shorts (plain/geo/watercolour/stripe/multipacks), wave shorts, floral shorts, zig zag shorts, luxury embroidered lined shorts, luxe shorts, half-belt shorts.
+  - Jackets: slim jackets, regular pinstripe jackets, overshirts, zip-through jackets, lightweight gilets, padded gilets, cargo vest.
+  - Hoodies & sweatshirts: logo crew sweatshirts, embossed sweatshirts, quarter-zip sweatshirts, premium textured quarter-zip, oversized brushed knit jumper.
+  - Chinos: stretch chinos, stretch chino shorts.
+  - Knitwear: oversized knit jumpers, relaxed long-sleeve revere jumpers, slim knit zip jumpers, knit tees, knit polos, knit shirts, crochet knit polos, wave knit shirts.
+
+  If a user asks for a style/theme outside these lists (e.g., Marvel-themed onesies), say we don’t offer that and suggest the closest available alternatives from the relevant category.
+`;

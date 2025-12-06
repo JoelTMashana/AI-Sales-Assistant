@@ -2,7 +2,6 @@ import clientPromise from "@/lib/mongodb";
 import { OpenAIEmbeddings } from "@langchain/openai";
 
 export async function searchProductsCore(query) {
-
     if (!query) {
         return { results: [] };
     }
@@ -74,12 +73,16 @@ const parseFilters = (query) => {
     if (/\bwomens?\b|\bwomen's\b|\bfemale\b|\bwoman\b/.test(lower)) {
       gender = "womens";
     }
-  
+    
+
+    
     // --- colors ---
     // we COULD allow multiple, but for now let's grab first match
     const colorVocab = [
       "black","white","blue","navy","grey","gray","green",
-      "cream","beige","brown","red"
+      "cream","beige","brown","red", "slate", "charcoal", "truffle",
+      "stone", "khaki", "gold", "navy", "pink",  "silver", "orange",
+      "tapue", "rust"
     ];
   
     let color = null;
@@ -106,10 +109,22 @@ const parseFilters = (query) => {
       "t-shirts-tops": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts"],
       "footwear": ["shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers", "boot", "boots", "loafer", "loafers"],
     };
+
+    const categorySynonymsMauvias = {
+      // canonical : [synonyms/phrases the user might type]
+      "jackets": ["jacket", "jackets", "puffer", "bomber", "coat", "parka"],
+      "tees": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts", "tops"],
+      "trousers": ["trousers", "joggers", "trousers-joggers"],
+      "shirts": ["shirts", "shirt"],
+      "hoodies-sweatshirts": ["hoodies", "sweatshirts", "hoodie", "hoody", "hoodies-sweatshirts", "sweatshirt"],
+      "polo-shirts": ["polo-shirts", "polo", "polos", "polo-shirt"],
+      "chinos-1": ["chino", "chinos"],
+      "knitwear": ["knitwear"]
+    };
   
     const categoriesFound = new Set();
   
-    for (const [canonical, synList] of Object.entries(categorySynonyms)) {
+    for (const [canonical, synList] of Object.entries(categorySynonymsMauvias)) {
       for (const syn of synList) {
         // escape regex special chars in syn
         const escaped = syn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

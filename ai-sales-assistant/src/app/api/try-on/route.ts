@@ -117,7 +117,8 @@ export async function POST(req: NextRequest) {
       Assume the user is 6 feet tall, unless specified otherwise.
 
     BEAUTFIY
-
+        Apply a soft glam to the users face.
+        
         When rendering the user, subtly enhance their existing attractive traits without changing who they are.
         When the subject is female, or feminine:
           If present, gently accentuate:
