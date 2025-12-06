@@ -66,4 +66,4 @@ const scrapeDescriptions = async (gender, cat) => {
   console.log(`\nDone! Saved ${results.length} records to ${outputFile}`);
 }
 
-scrapeDescriptions("mens", "t-shirts-tops");
+scrapeDescriptions("mens", "footwear");

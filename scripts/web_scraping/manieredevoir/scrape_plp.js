@@ -35,7 +35,7 @@ const scrapeCategory = async (gender, category) => {
       const BASE_URL = "https://www.manieredevoir.com";
 
       return Array.from(items).map((el) => {
-        const title = el.querySelector(".main-product-content .main-product-title h5")?.innerText.trim() || "";
+        const title = el.querySelector(".main-product-content .main-product-title a h5")?.innerText.trim() || "";
         const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
         const price = el.querySelector(".main-product-content .main-product-price .product_price_wrap .money")?.innerText.trim() || "";
         const image = el.querySelector(".main-product-image img")?.src || "";
@@ -72,7 +72,7 @@ const scrapeCategory = async (gender, category) => {
   console.log(`Saved ${filename}`);
 };
 
-scrapeCategory("mens", "t-shirts-tops").catch((err) => {
+scrapeCategory("mens", "footwear").catch((err) => {
   console.error("Scrape failed:", err?.message || err);
   process.exit(1);
 });
