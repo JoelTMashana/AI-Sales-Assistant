@@ -1,0 +1,7 @@
+{
+  "rule": "option1_value.lowercase === last token of url handle",
+  "original": 221,
+  "valid": 208,
+  "invalid": 13,
+  "removed": 13
+}
