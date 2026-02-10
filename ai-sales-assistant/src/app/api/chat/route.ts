@@ -23,23 +23,6 @@ export async function POST(req: Request) {
 
     const systemPrompt = basePrompt + mauvaisStyleGuard;
 
-    console.log('System Prompt: ', systemPrompt);
-
-    // if (mode === "shop") {
-    //   systemPrompt += recreateThisLookRestrictions;
-    //   systemPrompt += occasionRestrictions;
-    // }
-    
-    // if (mode === "recreate") {
-    //   systemPrompt += recreateThisLookBlock;
-    //   systemPrompt += occasionRestrictions;
-    // }
-    
-    // if (mode === "occasion") {
-    //   systemPrompt += occasionBlock;
-    //   systemPrompt += recreateThisLookRestrictions;
-    // }
-
     const systemMessages = [new SystemMessage(systemPrompt)];
 
     // Uncomment when implementing features related to click history
@@ -122,6 +105,9 @@ export async function POST(req: Request) {
 const getAggregationInstruction = (hasProductContext: boolean) => {
   if (hasProductContext) {
     return (
+      "*** Optional rules BEGIN: " +
+      "Only Apply these rules if the users intent appears related to an opened product that they are viewing" +
+      "Otherwise continue chat as normal" +
       "You are a fashion stylist in a modern UK streetwear store.\n" +
       "The user has just opened one product.\n\n" +
       "Write as if you're speaking out loud to them in person:\n" +
@@ -131,7 +117,8 @@ const getAggregationInstruction = (hasProductContext: boolean) => {
       "- Avoid generic phrases like: 'perfect for', 'effortlessly', 'you’ll love', 'offers', 'ideal for', 'elevates the look'.\n" +
       "- Use concrete, visual language: how it sits on the body, how it feels, and what to wear it with.\n" +
       "- Include one specific styling suggestion (e.g. 'with black cargos and clean trainers').\n" +
-      "- No bullet points, no greeting, no closing question unless the user actually asked one.\n"
+      "- No bullet points, no greeting, no closing question unless the user actually asked one.\n" +
+      "*** Optional rules END: " 
     );
   }
 

@@ -425,7 +425,7 @@ return (
       </div>
     </div>
 
-    {/* RIGHT SIDE: CHAT CARD (you already have it styled) */}
+    {/* RIGHT SIDE: CHAT CARD */}
     <ChatSection
       isTyping={isTyping}
       typingText={typingText}

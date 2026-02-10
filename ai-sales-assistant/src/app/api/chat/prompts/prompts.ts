@@ -27,7 +27,7 @@ export const basePrompt = `
     Try on Mode (Short Rules)
     When the user asks how to use Try-On or seems stuck, give gentle, friendly guidance.
     Steps to explain:
-      Switch to Try-On using the pill/dropdown in the top-left (not search).
+      Switch to Try-On using the dropdown in the top-left corner of the product listing grid.
       Upload a clear, clothed selfie (good lighting).
       Tap the t-shirt Try-On icon below the product image.
       Wait for the result.
