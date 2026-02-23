@@ -5,6 +5,41 @@ import { useAppStore } from "@/lib/store";
 
 type Product = any;
 
+type AutoSwitchParams = {
+  isChatOpen: boolean;
+  messages: { sender: string; hidden?: boolean }[];
+  lastSearchFromChatAt: number | null;
+  hasAutoSwitched: boolean;
+  lastAutoSwitchAt: number | null;
+};
+
+export const shouldAutoSwitchToShop = ({
+  isChatOpen,
+  messages,
+  lastSearchFromChatAt,
+  hasAutoSwitched,
+  lastAutoSwitchAt,
+}: AutoSwitchParams) => {
+  if (!isChatOpen) return false;
+  if (!lastSearchFromChatAt) return false;
+  if (hasAutoSwitched) return false;
+  if (lastAutoSwitchAt === lastSearchFromChatAt) return false;
+
+  const visibleMessages = messages.filter((m) => !m.hidden);
+  if (visibleMessages.length < 2) return false;
+
+  const lastMessage = visibleMessages[visibleMessages.length - 1];
+  const prevMessage = visibleMessages[visibleMessages.length - 2];
+  const isAssistant =
+    lastMessage.sender === "AI Assistant" ||
+    lastMessage.sender === "Shopping Assistant";
+
+  if (!isAssistant) return false;
+  if (prevMessage.sender !== "User") return false;
+
+  return true;
+};
+
 export function useShoppingAssistantController() {
   const {
     results, setResults,
