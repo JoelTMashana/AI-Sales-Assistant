@@ -87,7 +87,7 @@ export default function Home() {
           className="
             flex flex-col relative
             h-[95vh] max-h-[95vh] w-full
-            rounded-3xl border border-neutral-200
+            rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200
             bg-white/90 shadow-sm
             overflow-hidden
           "
