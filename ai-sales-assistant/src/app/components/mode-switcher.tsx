@@ -9,6 +9,8 @@ type Mode = "search" | "try-on";
 type ModeSwitcherProps = {
   mode: Mode;
   setMode: (mode: Mode) => void;
+  placement?: "floating" | "inline";
+  className?: string;
 };
 
 const MODE_LABELS: Record<Mode, string> = {
@@ -16,7 +18,12 @@ const MODE_LABELS: Record<Mode, string> = {
   "try-on": "Try On",
 };
 
-export const ModeSwitcher = ({ mode, setMode }: ModeSwitcherProps) => {
+export const ModeSwitcher = ({
+  mode,
+  setMode,
+  placement = "floating",
+  className,
+}: ModeSwitcherProps) => {
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
@@ -50,10 +57,15 @@ export const ModeSwitcher = ({ mode, setMode }: ModeSwitcherProps) => {
   };
 
 
+  const placementClass =
+    placement === "inline"
+      ? "relative z-30"
+      : "absolute top-8 left-8 z-20";
+
   return (
     <div
       ref={wrapperRef}
-      className="absolute top-8 left-8 z-20"
+      className={`${placementClass} ${className ?? ""}`.trim()}
     >
       {/* Pill trigger with halo + shimmer */}
       <div className="relative inline-block group">
@@ -108,50 +120,50 @@ export const ModeSwitcher = ({ mode, setMode }: ModeSwitcherProps) => {
       </div>
 
       {/* Dropdown card */}
-{open && (
-  <div
-    className="
-      mt-2 w-52
-      rounded-2xl border border-neutral-200
-      bg-white shadow-lg shadow-black/5
-      text-[11px] text-neutral-800
-      overflow-hidden
-      animate-dropdown
-    "
-  >
-    {/* gradient accent bar */}
-    <div className="h-[2px] w-full bg-[linear-gradient(120deg,#ff6fd8,#7356ff,#4fd1ff,#ff6fd8)]" />
-
-    <div className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-wide text-neutral-400">
-      Mode
-    </div>
-    <div className="h-px bg-neutral-100" />
-
-    {(["search", "try-on"] as Mode[]).map((m) => {
-      const isActive = m === mode;
-      return (
-        <button
-          key={m}
-          type="button"
-          onClick={() => handleSelect(m)}
-          className={`
-            flex w-full items-center justify-between
-            px-3 py-2 text-left
-            transition-colors
-            ${
-              isActive
-                ? "bg-violet-50/70 font-semibold text-neutral-900"
-                : "hover:bg-neutral-100"
-            }
-          `}
+      {open && (
+        <div
+          className="
+            absolute left-0 top-full mt-2 w-52
+            rounded-2xl border border-neutral-200
+            bg-white shadow-lg shadow-black/5
+            text-[11px] text-neutral-800
+            overflow-hidden
+            animate-dropdown
+          "
         >
-          <span>{MODE_LABELS[m]}</span>
-          {isActive && <Check className="w-3 h-3 text-neutral-900" />}
-        </button>
-      );
-    })}
-  </div>
-)}
+          {/* gradient accent bar */}
+          <div className="h-[2px] w-full bg-[linear-gradient(120deg,#ff6fd8,#7356ff,#4fd1ff,#ff6fd8)]" />
+
+          <div className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-wide text-neutral-400">
+            Mode
+          </div>
+          <div className="h-px bg-neutral-100" />
+
+          {(["search", "try-on"] as Mode[]).map((m) => {
+            const isActive = m === mode;
+            return (
+              <button
+                key={m}
+                type="button"
+                onClick={() => handleSelect(m)}
+                className={`
+                  flex w-full items-center justify-between
+                  px-3 py-2 text-left
+                  transition-colors
+                  ${
+                    isActive
+                      ? "bg-violet-50/70 font-semibold text-neutral-900"
+                      : "hover:bg-neutral-100"
+                  }
+                `}
+              >
+                <span>{MODE_LABELS[m]}</span>
+                {isActive && <Check className="w-3 h-3 text-neutral-900" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   )
 };

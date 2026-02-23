@@ -58,11 +58,11 @@ export const ChatSection = (props: ChatSectionProps) => {
   };
 
   return (
-    <section className="w-full lg:w-[25%] h-screen flex flex-col justify-center px-4">
+    <section className="w-full h-[calc(100dvh-5.5rem)] lg:h-screen flex flex-col justify-start lg:justify-center px-0 lg:px-4">
       {/* Wrapper is relative so X can sit ABOVE the card */}
       <div
         ref={scrollTrapRef}
-        className="relative w-full h-[80vh] max-h-[80vh]"
+        className="relative w-full h-full lg:h-[80vh] lg:max-h-[80vh]"
       >
           {/* Close button above top-right of card */}
           <button

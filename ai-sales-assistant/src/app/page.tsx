@@ -34,8 +34,12 @@ export default function Home() {
         "
         aria-label="Primary"
       >
-        <div className="text-sm font-semibold tracking-wide text-neutral-900">
-          AI Sales Assistant
+        <div className="flex items-center gap-2">
+          <ModeSwitcher
+            mode={shoppingAssistantController.mode}
+            setMode={shoppingAssistantController.setMode}
+            placement="inline"
+          />
         </div>
         <div className="flex items-center gap-2 text-xs">
           <button
@@ -68,7 +72,12 @@ export default function Home() {
             overflow-hidden
           "
         >
-          <ModeSwitcher mode={shoppingAssistantController.mode} setMode={shoppingAssistantController.setMode} />
+          <div className="hidden lg:block">
+            <ModeSwitcher
+              mode={shoppingAssistantController.mode}
+              setMode={shoppingAssistantController.setMode}
+            />
+          </div>
 
           <ProductListingGrid
             isLoading={shoppingAssistantController.isLoading}
@@ -95,7 +104,9 @@ export default function Home() {
           />
         </div>
       </div>
-      <div className={`${isChatOpen ? "block" : "hidden"} lg:block`}>
+      <div
+        className={`${isChatOpen ? "block" : "hidden"} lg:block w-full lg:w-[25%]`}
+      >
         <ChatSection
           isTyping={shoppingAssistantController.isTyping}
           typingText={shoppingAssistantController.typingText}
