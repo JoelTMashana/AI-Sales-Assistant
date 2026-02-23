@@ -87,7 +87,7 @@ export const MobileNav = ({
           "
           aria-label="Close"
         >
-          X
+          ✕
         </button>
       </div>
     </nav>

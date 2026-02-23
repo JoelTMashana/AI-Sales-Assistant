@@ -27,14 +27,18 @@ export default function Home() {
     const isTabletOrSmaller =
       typeof window !== "undefined" &&
       window.matchMedia("(max-width: 1399px)").matches;
+
     if (isTabletOrSmaller) setIsChatOpen(true);
+
   }, []);
 
   useEffect(() => {
     const isTabletOrSmaller =
       typeof window !== "undefined" &&
       window.matchMedia("(max-width: 1399px)").matches;
+
     if (!isTabletOrSmaller) return;
+    
     const shouldAutoSwitch = shouldAutoSwitchToShop({
       isChatOpen,
       messages: shoppingAssistantController.messages,
@@ -42,6 +46,7 @@ export default function Home() {
       hasAutoSwitched: hasAutoSwitchedRef.current,
       lastAutoSwitchAt: lastAutoSwitchRef.current,
     });
+
     if (!shouldAutoSwitch) return;
 
     lastAutoSwitchRef.current = shoppingAssistantController.lastSearchFromChatAt;
