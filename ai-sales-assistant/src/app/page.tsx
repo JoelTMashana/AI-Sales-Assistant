@@ -47,7 +47,7 @@ export default function Home() {
     const prevMessage =
       shoppingAssistantController.messages[shoppingAssistantController.messages.length - 2];
 
-    if (lastMessage.sender !== "AI Assistant") return;
+    if (lastMessage.sender !== "AI Assistant") return; // This might cause a bug if API fails to return message
     if (prevMessage.sender !== "User") return;
 
     lastAutoSwitchRef.current = shoppingAssistantController.lastSearchFromChatAt;
@@ -211,6 +211,11 @@ export default function Home() {
       </div>
 
       <Toast />
+      {shoppingAssistantController.isTryingOn && (
+        <div className="fixed bottom-0 left-0 right-0 z-50">
+          <div className="tryon-progress" />
+        </div>
+      )}
     </main>
   );
 }

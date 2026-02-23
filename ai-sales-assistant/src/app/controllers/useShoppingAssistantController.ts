@@ -336,6 +336,7 @@ export function useShoppingAssistantController() {
     messages,
     isLoading,
     isTyping,
+    isTryingOn,
     mode,
     setMode,
     visibleResults,

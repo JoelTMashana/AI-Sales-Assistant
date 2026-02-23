@@ -292,3 +292,20 @@ body {
   animation: dropdown 140ms ease-out forwards;
 }
 
+.tryon-progress {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(120deg, #ff6fd8, #7356ff, #4fd1ff, #ff6fd8);
+  background-size: 300% 100%;
+  animation: tryon-progress 1.2s linear infinite;
+}
+
+@keyframes tryon-progress {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
