@@ -13,7 +13,7 @@ export const ProductListingGrid = ({
   tryOnCache,
 }) => {
   const gridBase =
-    "grid grid-cols-1 sm:grid-cols-3 p-3 sm:p-6 gap-3 sm:gap-6";
+    "grid grid-cols-1 sm:grid-cols-3 p-3 sm:p-6 pb-10 sm:pb-6 gap-3 sm:gap-6";
 
   return (
     <section

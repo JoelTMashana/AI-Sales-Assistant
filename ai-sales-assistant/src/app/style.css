@@ -9,10 +9,18 @@ body {
 html,
 body {
   height: 100%;
+  width: 100%;
   margin: 0;
   overscroll-behavior: contain; /* or 'none' if you prefer */
+  overflow-x: hidden;
+  overflow-y: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
+body {
+  position: fixed;
+  inset: 0;
+}
 
 /* =========================================================
    CHATSC0PE – GLOBAL OVERRIDES
@@ -76,6 +84,7 @@ body {
 .cs-message-input__content-editor-container,
 .cs-message-input__content-editor {
   background-color: #fff;
+  font-size: 16px;
 }
 
 /* Single outgoing messages: slightly rounded corners */
@@ -111,6 +120,7 @@ body {
 .cs-message-list {
   background: #ffffff;
   border-radius: 18px;
+  overflow-x: hidden;
 }
 
 .cs-message-list__scroll-wrapper {
