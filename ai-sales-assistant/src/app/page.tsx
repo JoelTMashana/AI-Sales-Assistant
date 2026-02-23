@@ -8,20 +8,57 @@ import { Toast } from "./components/toast";
 import { ModeSwitcher } from "./components/mode-switcher";
 import { useShoppingAssistantController } from "./controllers/useShoppingAssistantController";
 import "./style.css";
+import { useState } from "react";
 
 export default function Home() {
-  const c = useShoppingAssistantController();
+  const shoppingAssistantController = useShoppingAssistantController();
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
     <main
       className="
-        flex h-screen w-full
+        flex flex-col lg:flex-row
         overflow-hidden
         bg-transparent font-sans
-        max-w-[2200px] mx-auto px-6
+        max-w-[2200px] mx-auto px-3 sm:px-6
       "
     >
-      <div className="flex-1 flex items-center justify-center px-4">
+      <nav
+        className="
+          lg:hidden sticky top-3 z-40
+          flex items-center justify-between
+          rounded-2xl border border-neutral-200
+          bg-white/95 px-4 py-3
+          shadow-sm backdrop-blur
+          mb-4
+        "
+        aria-label="Primary"
+      >
+        <div className="text-sm font-semibold tracking-wide text-neutral-900">
+          AI Sales Assistant
+        </div>
+        <div className="flex items-center gap-2 text-xs">
+          <button
+            type="button"
+            onClick={() => setIsChatOpen(false)}
+            className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-neutral-700 shadow-sm"
+          >
+            Shop
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsChatOpen(true)}
+            className="rounded-full border border-neutral-200 bg-neutral-900 px-3 py-1.5 text-white shadow-sm"
+          >
+            Chat
+          </button>
+        </div>
+      </nav>
+      <div
+        className={`flex-1 items-center justify-center px-0 lg:px-4 ${
+          isChatOpen ? "hidden lg:flex" : "flex"
+        }`}
+      >
         <div
           className="
             flex flex-col relative
@@ -31,43 +68,44 @@ export default function Home() {
             overflow-hidden
           "
         >
-          <ModeSwitcher mode={c.mode} setMode={c.setMode} />
+          <ModeSwitcher mode={shoppingAssistantController.mode} setMode={shoppingAssistantController.setMode} />
 
           <ProductListingGrid
-            isLoading={c.isLoading}
-            isTransitioning={c.isTransitioning}
-            incomingResults={c.incomingResults}
-            visibleResults={c.visibleResults}
-            gridContainerRef={c.gridContainerRef}
-            sendItemToBasket={c.sendItemToBasket}
-            onProductClick={c.handleProductClick}
-            onTryOnReady={c.handleTryOnReady}
-            tryOnCache={c.tryOnCache}
+            isLoading={shoppingAssistantController.isLoading}
+            isTransitioning={shoppingAssistantController.isTransitioning}
+            incomingResults={shoppingAssistantController.incomingResults}
+            visibleResults={shoppingAssistantController.visibleResults}
+            gridContainerRef={shoppingAssistantController.gridContainerRef}
+            sendItemToBasket={shoppingAssistantController.sendItemToBasket}
+            onProductClick={shoppingAssistantController.handleProductClick}
+            onTryOnReady={shoppingAssistantController.handleTryOnReady}
+            tryOnCache={shoppingAssistantController.tryOnCache}
           />
 
           <ProductOverlay
-            open={c.isOverlayOpen}
-            product={c.selectedProduct}
-            onClose={c.handleCloseOverlay}
+            open={shoppingAssistantController.isOverlayOpen}
+            product={shoppingAssistantController.selectedProduct}
+            onClose={shoppingAssistantController.handleCloseOverlay}
           />
 
           <TryOnOverlay
-            open={c.isTryOnOverlayOpen}
-            imageBlob={c.tryOnBlob}
-            onClose={c.handleCloseTryOnOverlay}
+            open={shoppingAssistantController.isTryOnOverlayOpen}
+            imageBlob={shoppingAssistantController.tryOnBlob}
+            onClose={shoppingAssistantController.handleCloseTryOnOverlay}
           />
         </div>
       </div>
-
-      <ChatSection
-        isTyping={c.isTyping}
-        typingText={c.typingText}
-        messages={c.messages}
-        placeholderText={c.placeholderText}
-        query={c.query}
-        setQuery={c.setQuery}
-        sendChat={c.sendChat}
-      />
+      <div className={`${isChatOpen ? "block" : "hidden"} lg:block`}>
+        <ChatSection
+          isTyping={shoppingAssistantController.isTyping}
+          typingText={shoppingAssistantController.typingText}
+          messages={shoppingAssistantController.messages}
+          placeholderText={shoppingAssistantController.placeholderText}
+          query={shoppingAssistantController.query}
+          setQuery={shoppingAssistantController.setQuery}
+          sendChat={shoppingAssistantController.sendChat}
+        />
+      </div>
 
       <Toast />
     </main>

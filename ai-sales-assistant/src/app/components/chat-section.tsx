@@ -58,7 +58,7 @@ export const ChatSection = (props: ChatSectionProps) => {
   };
 
   return (
-    <section className="w-[25%] h-screen flex flex-col justify-center px-4">
+    <section className="w-full lg:w-[25%] h-screen flex flex-col justify-center px-4">
       {/* Wrapper is relative so X can sit ABOVE the card */}
       <div
         ref={scrollTrapRef}
@@ -69,7 +69,8 @@ export const ChatSection = (props: ChatSectionProps) => {
             type="button"
             onClick={handleCloseClick}
             className="
-              absolute -top-20 right-4 z-20
+              fixed top-4 right-4 z-50
+              lg:absolute lg:-top-20 lg:right-4
               flex items-center justify-center
               w-8 h-8 rounded-full
               border border-neutral-200
