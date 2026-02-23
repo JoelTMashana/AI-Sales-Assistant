@@ -1,8 +1,8 @@
 (function () {
 
-  if (window.matchMedia && !window.matchMedia("(min-width: 1280px)").matches) {
-    return;
-  }
+  // if (window.matchMedia && !window.matchMedia("(min-width: 1280px)").matches) {
+  //   return;
+  // }
 
   const IFRAME_URL = "https://ai-sales-assistant-brown.vercel.app/embed";
   const IFRAME_ORIGIN = new URL(IFRAME_URL).origin;
@@ -26,6 +26,7 @@
     -webkit-backdrop-filter: blur(12px);
     z-index: 2147483646;
   `;
+  overlay.style.display = "none";
 
   // ---- FULLSCREEN IFRAME ----
   const iframe = document.createElement("iframe");
@@ -126,8 +127,18 @@
   document.head.appendChild(style);
   document.body.appendChild(overlay);
 
+  let closeTimer = null;
+
   function openAssistant() {
-    overlay.classList.add("ai-open");
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    overlay.style.display = "block";
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      overlay.classList.add("ai-open");
+    });
     bubble.style.display = "none";
   }
 
@@ -135,6 +146,10 @@
     overlay.classList.remove("ai-open");
     document.body.style.overflow = "";
     bubble.style.display = "flex";
+    closeTimer = setTimeout(() => {
+      overlay.style.display = "none";
+      closeTimer = null;
+    }, 260);
   }
 
   bubble.addEventListener("click", openAssistant);

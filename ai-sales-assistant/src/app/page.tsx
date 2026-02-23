@@ -13,6 +13,9 @@ import { useState } from "react";
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const handleCloseClick = () => {
+    window.parent.postMessage({ type: "AI_ASSISTANT_CLOSE" }, "*");
+  };
 
   return (
     <main
@@ -55,6 +58,22 @@ export default function Home() {
             className="rounded-full border border-neutral-200 bg-neutral-900 px-3 py-1.5 text-white shadow-sm"
           >
             Chat
+          </button>
+          <button
+            type="button"
+            onClick={handleCloseClick}
+            className="
+              flex items-center justify-center
+              w-8 h-8 rounded-full
+              border border-neutral-200
+              bg-white/95 text-neutral-500
+              hover:bg-neutral-50 hover:text-neutral-900
+              shadow-sm text-sm
+              cursor-pointer
+            "
+            aria-label="Close"
+          >
+            X
           </button>
         </div>
       </nav>
@@ -115,6 +134,7 @@ export default function Home() {
           query={shoppingAssistantController.query}
           setQuery={shoppingAssistantController.setQuery}
           sendChat={shoppingAssistantController.sendChat}
+          onClose={handleCloseClick}
         />
       </div>
 

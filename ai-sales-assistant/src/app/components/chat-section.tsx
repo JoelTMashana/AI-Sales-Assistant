@@ -20,6 +20,7 @@ type ChatSectionProps = {
   query: string;
   setQuery: (val: string) => void;
   sendChat: () => void;
+  onClose?: () => void;
 };
 
 export const ChatSection = (props: ChatSectionProps) => {
@@ -53,9 +54,11 @@ export const ChatSection = (props: ChatSectionProps) => {
     if (file) setUserImage(file);
   };
 
-  const handleCloseClick = () => {
-    window.parent.postMessage({ type: "AI_ASSISTANT_CLOSE" }, "*");
-  };
+  const handleCloseClick =
+    props.onClose ??
+    (() => {
+      window.parent.postMessage({ type: "AI_ASSISTANT_CLOSE" }, "*");
+    });
 
   return (
     <section className="w-full h-[calc(100dvh-5.5rem)] lg:h-screen flex flex-col justify-start lg:justify-center px-0 lg:px-4">
@@ -71,6 +74,7 @@ export const ChatSection = (props: ChatSectionProps) => {
             className="
               fixed top-4 right-4 z-50
               lg:absolute lg:-top-20 lg:right-4
+              hidden lg:flex
               flex items-center justify-center
               w-8 h-8 rounded-full
               border border-neutral-200
