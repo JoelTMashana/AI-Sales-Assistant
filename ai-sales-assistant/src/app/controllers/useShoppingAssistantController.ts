@@ -45,8 +45,9 @@ export function useShoppingAssistantController() {
   };
 
   const handleProductClick = (product: any) => {
-    setSelectedProduct(product);
-    setIsOverlayOpen(true);
+    const isPhone =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px)").matches;
 
     setViewedProducts((prev) => {
       if (prev.find((p) => p.id === product.id)) return prev;
@@ -60,6 +61,11 @@ export function useShoppingAssistantController() {
         },
       ];
     });
+
+    if (isPhone) return;
+
+    setSelectedProduct(product);
+    setIsOverlayOpen(true);
   };
 
   const handleCloseOverlay = () => {
