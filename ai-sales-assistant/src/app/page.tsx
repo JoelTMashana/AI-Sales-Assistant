@@ -8,7 +8,7 @@ import { Toast } from "./components/toast";
 import { ModeSwitcher } from "./components/mode-switcher";
 import { useShoppingAssistantController } from "./controllers/useShoppingAssistantController";
 import "./style.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
@@ -16,6 +16,13 @@ export default function Home() {
   const handleCloseClick = () => {
     window.parent.postMessage({ type: "AI_ASSISTANT_CLOSE" }, "*");
   };
+
+  useEffect(() => {
+    const isTabletOrSmaller =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 1023px)").matches;
+    if (isTabletOrSmaller) setIsChatOpen(true);
+  }, []);
 
   return (
     <main
