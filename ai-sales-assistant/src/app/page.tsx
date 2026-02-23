@@ -48,14 +48,38 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setIsChatOpen(false)}
-            className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-neutral-700 shadow-sm"
+            className={`
+              inline-flex items-center justify-center
+              h-8 rounded-full border border-neutral-200
+              px-3 text-xs font-medium
+              shadow-sm transition
+              focus:outline-none focus:ring-2 focus:ring-neutral-300
+              active:translate-y-[1px]
+              ${
+                isChatOpen
+                  ? "bg-white text-neutral-700 hover:bg-neutral-50"
+                  : "bg-neutral-900 text-white hover:bg-neutral-800"
+              }
+            `}
           >
             Shop
           </button>
           <button
             type="button"
             onClick={() => setIsChatOpen(true)}
-            className="rounded-full border border-neutral-200 bg-neutral-900 px-3 py-1.5 text-white shadow-sm"
+            className={`
+              inline-flex items-center justify-center
+              h-8 rounded-full border border-neutral-200
+              px-3 text-xs font-medium
+              shadow-sm transition
+              focus:outline-none focus:ring-2 focus:ring-neutral-300
+              active:translate-y-[1px]
+              ${
+                isChatOpen
+                  ? "bg-neutral-900 text-white hover:bg-neutral-800"
+                  : "bg-white text-neutral-700 hover:bg-neutral-50"
+              }
+            `}
           >
             Chat
           </button>
@@ -66,9 +90,11 @@ export default function Home() {
               flex items-center justify-center
               w-8 h-8 rounded-full
               border border-neutral-200
-              bg-white/95 text-neutral-500
+              bg-white text-neutral-600
               hover:bg-neutral-50 hover:text-neutral-900
-              shadow-sm text-sm
+              shadow-sm text-sm transition
+              focus:outline-none focus:ring-2 focus:ring-neutral-300
+              active:translate-y-[1px]
               cursor-pointer
             "
             aria-label="Close"
