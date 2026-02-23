@@ -8,11 +8,13 @@ import { Toast } from "./components/toast";
 import { ModeSwitcher } from "./components/mode-switcher";
 import { useShoppingAssistantController } from "./controllers/useShoppingAssistantController";
 import "./style.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const lastAutoSwitchRef = useRef<number | null>(null);
+  const hasAutoSwitchedRef = useRef(false);
   const handleCloseClick = () => {
     window.parent.postMessage({ type: "AI_ASSISTANT_CLOSE" }, "*");
   };
@@ -20,14 +22,51 @@ export default function Home() {
   useEffect(() => {
     const isTabletOrSmaller =
       typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 1023px)").matches;
+      window.matchMedia("(max-width: 1399px)").matches;
     if (isTabletOrSmaller) setIsChatOpen(true);
   }, []);
+
+  useEffect(() => {
+    const isTabletOrSmaller =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 1399px)").matches;
+    if (!isTabletOrSmaller) return;
+    if (!isChatOpen) return;
+    if (!shoppingAssistantController.lastSearchFromChatAt) return;
+    if (hasAutoSwitchedRef.current) return;
+    if (
+      lastAutoSwitchRef.current ===
+      shoppingAssistantController.lastSearchFromChatAt
+    ) {
+      return;
+    }
+    if (shoppingAssistantController.messages.length < 2) return;
+
+    const lastMessage =
+      shoppingAssistantController.messages[shoppingAssistantController.messages.length - 1];
+    const prevMessage =
+      shoppingAssistantController.messages[shoppingAssistantController.messages.length - 2];
+
+    if (lastMessage.sender !== "AI Assistant") return;
+    if (prevMessage.sender !== "User") return;
+
+    lastAutoSwitchRef.current = shoppingAssistantController.lastSearchFromChatAt;
+    const timer = setTimeout(() => {
+      setIsChatOpen(false);
+      hasAutoSwitchedRef.current = true;
+    }, 1600);
+
+    return () => clearTimeout(timer);
+  }, [
+    isChatOpen,
+    shoppingAssistantController.messages,
+    shoppingAssistantController.lastSearchFromChatAt,
+  ]);
 
   return (
     <main
       className="
-        flex flex-col lg:flex-row
+        flex flex-col min-[1400px]:flex-row
         overflow-hidden
         bg-transparent font-sans
         max-w-[2200px] mx-auto px-3 sm:px-6
@@ -35,7 +74,7 @@ export default function Home() {
     >
       <nav
         className="
-          lg:hidden sticky top-3 z-40
+          min-[1400px]:hidden sticky top-3 z-40
           flex items-center justify-between
           rounded-2xl border border-neutral-200
           bg-white/95 px-4 py-3
@@ -111,8 +150,8 @@ export default function Home() {
         </div>
       </nav>
       <div
-        className={`flex-1 items-center justify-center px-0 lg:px-4 ${
-          isChatOpen ? "hidden lg:flex" : "flex"
+        className={`flex-1 items-center justify-center px-0 min-[1400px]:px-4 ${
+          isChatOpen ? "hidden min-[1400px]:flex" : "flex"
         }`}
       >
         <div
@@ -124,7 +163,7 @@ export default function Home() {
             overflow-hidden
           "
         >
-          <div className="hidden lg:block">
+          <div className="hidden min-[1400px]:block">
             <ModeSwitcher
               mode={shoppingAssistantController.mode}
               setMode={shoppingAssistantController.setMode}
@@ -157,7 +196,7 @@ export default function Home() {
         </div>
       </div>
       <div
-        className={`${isChatOpen ? "block" : "hidden"} lg:block w-full lg:w-[25%]`}
+        className={`${isChatOpen ? "block" : "hidden"} min-[1400px]:block w-full min-[1400px]:w-[25%]`}
       >
         <ChatSection
           isTyping={shoppingAssistantController.isTyping}

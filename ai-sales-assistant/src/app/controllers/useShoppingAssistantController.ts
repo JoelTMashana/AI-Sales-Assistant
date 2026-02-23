@@ -30,6 +30,7 @@ export function useShoppingAssistantController() {
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
   const [isTryOnOverlayOpen, setIsTryOnOverlayOpen] = useState(false);
   const [tryOnCache, setTryOnCache] = useState<Record<string, Blob>>({});
+  const [lastSearchFromChatAt, setLastSearchFromChatAt] = useState<number | null>(null);
 
   const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -236,7 +237,10 @@ export function useShoppingAssistantController() {
 
       const data = await res.json();
 
-      if (data.results?.length) setResults(data.results);
+      if (data.results?.length) {
+        setResults(data.results);
+        setLastSearchFromChatAt(Date.now());
+      }
 
       const delay = 600 + Math.random() * 900;
       await sleep(delay);
@@ -351,6 +355,7 @@ export function useShoppingAssistantController() {
     // derived UI strings
     typingText: typingTextByMode[mode],
     placeholderText: placeholderByMode[mode],
+    lastSearchFromChatAt,
 
     // handlers
     sendChat,
