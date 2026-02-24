@@ -5,7 +5,6 @@ import {
   MessageList,
   Message,
   MessageInput,
-  TypingIndicator,
 } from "@chatscope/chat-ui-kit-react";
 import ReactMarkdown from "react-markdown";
 import { useRef, useEffect } from "react";
@@ -14,7 +13,6 @@ import { useAppStore } from "@/lib/store";
 
 type ChatSectionProps = {
   isTyping: boolean;
-  typingText: string;
   messages: { message: string; sender: string; hidden?: boolean }[];
   placeholderText: string;
   query: string;
@@ -24,7 +22,7 @@ type ChatSectionProps = {
 };
 
 export const ChatSection = (props: ChatSectionProps) => {
-  const { isTyping, typingText, messages, placeholderText, query, setQuery, sendChat } =
+  const { isTyping, messages, placeholderText, query, setQuery, sendChat } =
     props;
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -61,7 +59,11 @@ export const ChatSection = (props: ChatSectionProps) => {
     });
 
   return (
-    <section className="w-full h-[calc(100dvh-5.5rem)] min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
+    <section
+      className={`w-full h-[calc(100dvh-5.5rem)] min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4 ${
+        isTyping ? "chat-typing" : ""
+      }`}
+    >
       {/* Wrapper is relative so X can sit ABOVE the card */}
       <div
         ref={scrollTrapRef}
@@ -90,12 +92,7 @@ export const ChatSection = (props: ChatSectionProps) => {
         <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
           <MainContainer style={{ height: "100%", width: "100%" }}>
             <ChatContainer>
-              <MessageList
-                typingIndicator={
-                  isTyping ? <TypingIndicator content={typingText} /> : null
-                }
-                autoScrollToBottom
-              >
+              <MessageList autoScrollToBottom>
                 {Array.isArray(messages) &&
                   messages
                     .filter((m) => !m.hidden)
@@ -135,7 +132,7 @@ export const ChatSection = (props: ChatSectionProps) => {
                 onChange={(val) => setQuery(val)}
                 onSend={sendChat}
                 attachButton={true}
-                sendButton={false}
+                sendButton={true}
                 onAttachClick={() => fileInputRef.current?.click()}
                 className="
                   !rounded-full

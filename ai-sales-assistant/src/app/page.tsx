@@ -129,7 +129,6 @@ export default function Home() {
       >
         <ChatSection
           isTyping={shoppingAssistantController.isTyping}
-          typingText={shoppingAssistantController.typingText}
           messages={shoppingAssistantController.messages}
           placeholderText={shoppingAssistantController.placeholderText}
           query={shoppingAssistantController.query}

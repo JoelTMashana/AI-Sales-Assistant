@@ -359,7 +359,7 @@ export function useShoppingAssistantController() {
   };
 
   const placeholderByMode: Record<string, string> = {
-    search: "Tell me what you’re looking for…",
+    search: "What are you looking for?...",
     "try-on": "Upload a clear selfie for try on...",
   };
 

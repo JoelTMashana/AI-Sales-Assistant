@@ -154,6 +154,23 @@ body {
   );
 }
 
+.cs-message-input {
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-typing .cs-message-input::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ff6fd8, #7356ff, #4fd1ff, #ff6fd8);
+  background-size: 300% 100%;
+  animation: tryon-progress 1.2s linear infinite;
+}
 
 /* =========================================================
    PRODUCT GRID – NATIVE SCROLLBAR
