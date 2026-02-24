@@ -2,6 +2,7 @@
 
 import { ProductListingGrid } from "./components/product-listing-grid";
 import { ChatSection } from "./components/chat-section";
+import { VoicePanel } from "./components/voice-panel";
 import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
@@ -16,7 +17,9 @@ import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
-  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<"shop" | "chat" | "voice">(
+    "shop"
+  );
   const lastAutoSwitchRef = useRef<number | null>(null);
   const hasAutoSwitchedRef = useRef(false);
   const handleCloseClick = () => {
@@ -28,9 +31,13 @@ export default function Home() {
       typeof window !== "undefined" &&
       window.matchMedia("(max-width: 1399px)").matches;
 
-    if (isTabletOrSmaller) setIsChatOpen(true);
+    if (isTabletOrSmaller) setActivePanel("chat");
 
   }, []);
+
+  useEffect(() => {
+    console.log("[nav] activePanel:", activePanel);
+  }, [activePanel]);
 
   useEffect(() => {
     const isTabletOrSmaller =
@@ -38,9 +45,10 @@ export default function Home() {
       window.matchMedia("(max-width: 1399px)").matches;
 
     if (!isTabletOrSmaller) return;
+    if (activePanel !== "chat") return;
     
     const shouldAutoSwitch = shouldAutoSwitchToShop({
-      isChatOpen,
+      isChatOpen: activePanel === "chat",
       messages: shoppingAssistantController.messages,
       lastSearchFromChatAt: shoppingAssistantController.lastSearchFromChatAt,
       hasAutoSwitched: hasAutoSwitchedRef.current,
@@ -51,13 +59,13 @@ export default function Home() {
 
     lastAutoSwitchRef.current = shoppingAssistantController.lastSearchFromChatAt;
     const timer = setTimeout(() => {
-      setIsChatOpen(false);
+      setActivePanel("shop");
       hasAutoSwitchedRef.current = true;
     }, 1600);
 
     return () => clearTimeout(timer);
   }, [
-    isChatOpen,
+    activePanel,
     shoppingAssistantController.messages,
     shoppingAssistantController.lastSearchFromChatAt,
   ]);
@@ -72,15 +80,15 @@ export default function Home() {
       "
     >
       <MobileNav
-        isChatOpen={isChatOpen}
-        setIsChatOpen={setIsChatOpen}
+        activePanel={activePanel}
+        setActivePanel={setActivePanel}
         mode={shoppingAssistantController.mode}
         setMode={shoppingAssistantController.setMode}
         onClose={handleCloseClick}
       />
       <div
         className={`flex-1 items-center justify-center px-0 min-[1400px]:px-4 ${
-          isChatOpen ? "hidden min-[1400px]:flex" : "flex"
+          activePanel === "shop" ? "flex" : "hidden min-[1400px]:flex"
         }`}
       >
         <div
@@ -125,17 +133,23 @@ export default function Home() {
         </div>
       </div>
       <div
-        className={`${isChatOpen ? "block" : "hidden"} min-[1400px]:block w-full min-[1400px]:w-[25%]`}
+        className={`${
+          activePanel === "chat" || activePanel === "voice" ? "block" : "hidden"
+        } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
       >
-        <ChatSection
-          isTyping={shoppingAssistantController.isTyping}
-          messages={shoppingAssistantController.messages}
-          placeholderText={shoppingAssistantController.placeholderText}
-          query={shoppingAssistantController.query}
-          setQuery={shoppingAssistantController.setQuery}
-          sendChat={shoppingAssistantController.sendChat}
-          onClose={handleCloseClick}
-        />
+        {activePanel === "voice" ? (
+          <VoicePanel />
+        ) : (
+          <ChatSection
+            isTyping={shoppingAssistantController.isTyping}
+            messages={shoppingAssistantController.messages}
+            placeholderText={shoppingAssistantController.placeholderText}
+            query={shoppingAssistantController.query}
+            setQuery={shoppingAssistantController.setQuery}
+            sendChat={shoppingAssistantController.sendChat}
+            onClose={handleCloseClick}
+          />
+        )}
       </div>
 
       <Toast />

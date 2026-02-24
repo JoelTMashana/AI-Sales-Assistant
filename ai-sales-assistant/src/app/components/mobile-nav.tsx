@@ -3,16 +3,16 @@
 import { ModeSwitcher } from "./mode-switcher";
 
 type MobileNavProps = {
-  isChatOpen: boolean;
-  setIsChatOpen: (open: boolean) => void;
+  activePanel: "shop" | "chat" | "voice";
+  setActivePanel: (panel: "shop" | "chat" | "voice") => void;
   mode: "search" | "try-on";
   setMode: (mode: "search" | "try-on") => void;
   onClose: () => void;
 };
 
 export const MobileNav = ({
-  isChatOpen,
-  setIsChatOpen,
+  activePanel,
+  setActivePanel,
   mode,
   setMode,
   onClose,
@@ -35,7 +35,7 @@ export const MobileNav = ({
       <div className="flex items-center gap-2 text-xs">
         <button
           type="button"
-          onClick={() => setIsChatOpen(false)}
+          onClick={() => setActivePanel("shop")}
           className={`
             inline-flex items-center justify-center
             h-8 rounded-full border border-neutral-200
@@ -44,9 +44,9 @@ export const MobileNav = ({
             focus:outline-none focus:ring-2 focus:ring-neutral-300
             active:translate-y-[1px]
             ${
-              isChatOpen
-                ? "bg-white text-neutral-700 hover:bg-neutral-50"
-                : "bg-neutral-900 text-white hover:bg-neutral-800"
+              activePanel === "shop"
+                ? "bg-neutral-900 text-white hover:bg-neutral-800"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
             }
           `}
         >
@@ -54,7 +54,7 @@ export const MobileNav = ({
         </button>
         <button
           type="button"
-          onClick={() => setIsChatOpen(true)}
+          onClick={() => setActivePanel("voice")}
           className={`
             inline-flex items-center justify-center
             h-8 rounded-full border border-neutral-200
@@ -63,7 +63,26 @@ export const MobileNav = ({
             focus:outline-none focus:ring-2 focus:ring-neutral-300
             active:translate-y-[1px]
             ${
-              isChatOpen
+              activePanel === "voice"
+                ? "bg-neutral-900 text-white hover:bg-neutral-800"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
+            }
+          `}
+        >
+          Voice
+        </button>
+        <button
+          type="button"
+          onClick={() => setActivePanel("chat")}
+          className={`
+            inline-flex items-center justify-center
+            h-8 rounded-full border border-neutral-200
+            px-3 text-xs font-medium
+            shadow-sm transition
+            focus:outline-none focus:ring-2 focus:ring-neutral-300
+            active:translate-y-[1px]
+            ${
+              activePanel === "chat"
                 ? "bg-neutral-900 text-white hover:bg-neutral-800"
                 : "bg-white text-neutral-700 hover:bg-neutral-50"
             }
