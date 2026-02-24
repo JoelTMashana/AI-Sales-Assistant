@@ -32,6 +32,7 @@
   const iframe = document.createElement("iframe");
   iframe.id = "ai-assistant-iframe";
   iframe.src = IFRAME_URL;
+  iframe.allow = "microphone";
   iframe.style = `
     position: absolute;
     top: 0;

@@ -4,6 +4,28 @@ export type PlaybackHandle = {
   stop: () => void;
 };
 
-export function playAudio(_audioUrl: string): PlaybackHandle {
-  throw new Error("Not implemented");
+type PlayAudioOptions = {
+  onEnded?: () => void;
+};
+
+export function playAudio(audioUrl: string, options: PlayAudioOptions = {}): PlaybackHandle {
+  const audio = new Audio(audioUrl);
+  const handleEnded = () => {
+    options.onEnded?.();
+    URL.revokeObjectURL(audioUrl);
+  };
+
+  audio.addEventListener("ended", handleEnded);
+  audio.play().catch(() => {
+    handleEnded();
+  });
+
+  return {
+    stop: () => {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.removeEventListener("ended", handleEnded);
+      URL.revokeObjectURL(audioUrl);
+    },
+  };
 }

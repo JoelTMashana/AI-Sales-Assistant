@@ -107,7 +107,6 @@ export const ProductCard = ({
     }
   };
 
-
   const isReady = !!cachedBlob; // keep for button styling
 
   return (

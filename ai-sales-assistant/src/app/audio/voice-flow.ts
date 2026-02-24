@@ -1,3 +1,9 @@
+import { createRecorder } from "@/app/audio/recorder";
+import { playAudio, PlaybackHandle } from "@/app/audio/player";
+import { getAssistantReply } from "@/app/services/llm";
+import { transcribeAudio } from "@/app/services/stt";
+import { synthesizeSpeech } from "@/app/services/tts";
+
 // Voice flow state machine coordinating record -> transcribe -> respond -> speak.
 // TODO: Implement orchestration and state updates.
 export type VoiceFlowState =
@@ -15,6 +21,112 @@ export type VoiceFlow = {
   cancel: () => void;
 };
 
-export function createVoiceFlow(): VoiceFlow {
-  throw new Error("Not implemented");
+type VoiceFlowOptions = {
+  enableAssistantReply?: boolean;
+  onStateChange?: (state: VoiceFlowState) => void;
+  onTranscript?: (text: string) => void;
+  onReply?: (text: string) => void;
+  onError?: (error: unknown) => void;
+  onDebug?: (info: {
+    mimeType: string;
+    blobType: string;
+    size: number;
+  }) => void;
+};
+
+export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
+  const {
+    enableAssistantReply = true,
+    onStateChange,
+    onTranscript,
+    onReply,
+    onError,
+    onDebug,
+  } = options;
+
+  // Single recorder instance per flow to avoid overlapping tracks.
+  const recorder = createRecorder();
+  let state: VoiceFlowState = "idle";
+  let playback: PlaybackHandle | null = null;
+
+  const setState = (next: VoiceFlowState) => {
+    state = next;
+    flow.state = next;
+    onStateChange?.(next);
+  };
+
+  const flow: VoiceFlow = {
+    state,
+    start: async () => {
+      // Only start from idle to avoid re-entrancy while transcribing/speaking.
+      if (state !== "idle") return;
+      setState("recording");
+      try {
+        await recorder.start();
+      } catch (err) {
+        setState("error");
+        onError?.(err);
+      }
+    },
+    stop: async () => {
+      // Stop only when actively recording.
+      if (state !== "recording") return;
+      setState("transcribing");
+      try {
+        const recording = await recorder.stop();
+        onDebug?.({
+          mimeType: recording.mimeType,
+          blobType: recording.blob.type,
+          size: recording.blob.size,
+        });
+        const transcript = await transcribeAudio(
+          recording.blob,
+          recording.mimeType
+        );
+        onTranscript?.(transcript);
+
+        if (!transcript.trim()) {
+          setState("idle");
+          return;
+        }
+
+        // Allow chat to consume transcript without TTS.
+        if (!enableAssistantReply) {
+          setState("idle");
+          return;
+        }
+
+        setState("responding");
+        const reply = await getAssistantReply(transcript);
+        onReply?.(reply);
+
+        setState("speaking");
+        const speechBlob = await synthesizeSpeech(reply);
+        const audioUrl = URL.createObjectURL(speechBlob);
+        // Stop any prior playback before starting a new response.
+        playback?.stop();
+        playback = playAudio(audioUrl, {
+          onEnded: () => {
+            playback = null;
+            setState("idle");
+          },
+        });
+      } catch (err) {
+        setState("error");
+        onError?.(err);
+      }
+    },
+    cancel: () => {
+      try {
+        recorder.cancel();
+      } catch {
+        // ignore
+      }
+      playback?.stop();
+      playback = null;
+      setState("idle");
+    },
+  };
+
+  return flow;
 }

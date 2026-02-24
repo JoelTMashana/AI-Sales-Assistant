@@ -220,7 +220,7 @@ export function useShoppingAssistantController() {
     return () => window.removeEventListener("message", handler);
   }, [setMessages]);
 
-  const sendChat = async () => {
+  const sendChat = async (messageOverride?: string) => {
     if (isTryingOn) {
       setToast({
         type: "info",
@@ -229,10 +229,11 @@ export function useShoppingAssistantController() {
       return;
     }
 
-    if (!query.trim()) return;
+    const messageText = (messageOverride ?? query).trim();
+    if (!messageText) return;
 
     const userMessage = {
-      message: query,
+      message: messageText,
       sentTime: "just now",
       sender: "User",
       direction: "outgoing",
