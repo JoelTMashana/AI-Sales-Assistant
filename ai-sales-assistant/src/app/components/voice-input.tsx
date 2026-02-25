@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
 
 type VoiceInputProps = {
@@ -8,6 +8,7 @@ type VoiceInputProps = {
 };
 
 export const VoiceInput = ({ onTranscript }: VoiceInputProps) => {
+  const pointerIdRef = useRef<number | null>(null);
   const handleTranscript = useCallback(
     (text: string) => {
       console.log("[voice] transcript:", text);
@@ -32,21 +33,27 @@ export const VoiceInput = ({ onTranscript }: VoiceInputProps) => {
     <div className="voice-mic-wrap">
       <button
         type="button"
-        className="
+        className={`
           voice-mic
           inline-flex items-center justify-center
           rounded-full
-          border border-neutral-200
+          border
           shadow-sm
-          bg-white
-          text-neutral-800
           hover:bg-neutral-50
           active:scale-[0.98]
-        "
+          transition-all duration-200 ease-out
+          ${
+            isRecording
+              ? "bg-neutral-900 text-white border-neutral-900 scale-[1.07]"
+              : "bg-white text-neutral-800 border-neutral-200"
+          }
+        `}
         aria-label="Hold to talk"
         aria-pressed={isRecording}
-        onPointerDown={() => {
+        onPointerDown={(event) => {
           console.log("[voice] down", { isRecording, state });
+          pointerIdRef.current = event.pointerId;
+          event.currentTarget.setPointerCapture(event.pointerId);
           if (isBusy || state === "error") {
             // Reset stuck states before starting a new recording.
             console.log("[voice] reset()");
@@ -54,16 +61,18 @@ export const VoiceInput = ({ onTranscript }: VoiceInputProps) => {
           }
           start();
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
           console.log("[voice] up", { isRecording, state });
+          if (pointerIdRef.current !== event.pointerId) return;
+          event.currentTarget.releasePointerCapture(event.pointerId);
+          pointerIdRef.current = null;
           if (isRecording) stop();
         }}
-        onPointerCancel={() => {
+        onPointerCancel={(event) => {
           console.log("[voice] cancel", { isRecording, state });
-          if (isRecording) cancel();
-        }}
-        onPointerLeave={() => {
-          console.log("[voice] leave", { isRecording, state });
+          if (pointerIdRef.current !== event.pointerId) return;
+          event.currentTarget.releasePointerCapture(event.pointerId);
+          pointerIdRef.current = null;
           if (isRecording) cancel();
         }}
       >
