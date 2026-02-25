@@ -22,6 +22,25 @@ body {
   inset: 0;
 }
 
+/* iOS Safari can choke on body:fixed + dvh. Use safe defaults. */
+@supports (-webkit-touch-callout: none) {
+  body {
+    position: relative;
+    inset: auto;
+  }
+}
+
+/* Chat shell height with dvh fallback for older iOS. */
+.chat-shell {
+  height: calc(100vh - 5.5rem);
+}
+
+@supports (height: 100dvh) {
+  .chat-shell {
+    height: calc(100dvh - 5.5rem);
+  }
+}
+
 /* =========================================================
    CHATSC0PE – GLOBAL OVERRIDES
    ========================================================= */

@@ -1,5 +1,6 @@
 "use client";
 
+import "../style.css";
 import Home from "../page";
 
 export default function EmbedPage() {

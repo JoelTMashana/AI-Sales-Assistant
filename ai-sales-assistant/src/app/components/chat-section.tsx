@@ -1,4 +1,3 @@
-import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import {
   MainContainer,
   ChatContainer,
@@ -76,7 +75,7 @@ export const ChatSection = (props: ChatSectionProps) => {
 
   return (
     <section
-      className={`w-full h-[calc(100dvh-5.5rem)] min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4 ${
+      className={`w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4 ${
         isTyping ? "chat-typing" : ""
       }`}
     >

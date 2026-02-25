@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
+import "./style.css";
 import { Inter } from "next/font/google";
 import { Pacifico } from "next/font/google";
 import { Plus_Jakarta_Sans } from "next/font/google";

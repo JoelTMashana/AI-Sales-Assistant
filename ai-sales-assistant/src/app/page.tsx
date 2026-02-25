@@ -12,7 +12,6 @@ import {
   shouldAutoSwitchToShop,
   useShoppingAssistantController,
 } from "./controllers/useShoppingAssistantController";
-import "./style.css";
 import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
