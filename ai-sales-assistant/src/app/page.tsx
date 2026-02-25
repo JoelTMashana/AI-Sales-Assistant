@@ -7,10 +7,7 @@ import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
 import { MobileNav } from "./components/mobile-nav";
-import {
-  shouldAutoSwitchToShop,
-  useShoppingAssistantController,
-} from "./controllers/useShoppingAssistantController";
+import { useShoppingAssistantController } from "./controllers/useShoppingAssistantController";
 import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
@@ -19,8 +16,11 @@ export default function Home() {
     "chat"
   );
   const [highlightBrowse, setHighlightBrowse] = useState(false);
-  const lastAutoSwitchRef = useRef<number | null>(null);
-  const hasAutoSwitchedRef = useRef(false);
+  const [isVoiceSpeaking, setIsVoiceSpeaking] = useState(false);
+  const hasHighlightedRef = useRef(false);
+  const pendingHighlightRef = useRef(false);
+  const highlightDelayRef = useRef<number | null>(null);
+  const highlightHideRef = useRef<number | null>(null);
   const handleCloseClick = () => {
     window.parent.postMessage({ type: "AI_ASSISTANT_CLOSE" }, "*");
   };
@@ -38,37 +38,57 @@ export default function Home() {
     console.log("[nav] activePanel:", activePanel);
   }, [activePanel]);
 
-  useEffect(() => {
-    const isTabletOrSmaller =
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 1399px)").matches;
-
-    if (!isTabletOrSmaller) return;
-    if (activePanel !== "chat") return;
-    
-    const shouldAutoSwitch = shouldAutoSwitchToShop({
-      isChatOpen: activePanel === "chat",
-      messages: shoppingAssistantController.messages,
-      lastSearchFromChatAt: shoppingAssistantController.lastSearchFromChatAt,
-      hasAutoSwitched: hasAutoSwitchedRef.current,
-      lastAutoSwitchAt: lastAutoSwitchRef.current,
-    });
-
-    if (!shouldAutoSwitch) return;
-
-    lastAutoSwitchRef.current = shoppingAssistantController.lastSearchFromChatAt;
-    hasAutoSwitchedRef.current = true;
+  const startHighlight = () => {
     setHighlightBrowse(true);
-    const timer = setTimeout(() => {
+    if (highlightHideRef.current) {
+      window.clearTimeout(highlightHideRef.current);
+    }
+    highlightHideRef.current = window.setTimeout(() => {
       setHighlightBrowse(false);
     }, 10000);
+  };
 
-    return () => clearTimeout(timer);
-  }, [
-    activePanel,
-    shoppingAssistantController.messages,
-    shoppingAssistantController.lastSearchFromChatAt,
-  ]);
+  const queueHighlight = () => {
+    if (hasHighlightedRef.current) return;
+    hasHighlightedRef.current = true;
+    if (highlightDelayRef.current) {
+      window.clearTimeout(highlightDelayRef.current);
+    }
+    highlightDelayRef.current = window.setTimeout(() => {
+      startHighlight();
+    }, 1000);
+  };
+
+  useEffect(() => {
+    if (!shoppingAssistantController.lastSearchFromChatAt) return;
+    if (hasHighlightedRef.current) return;
+
+    if (isVoiceSpeaking) {
+      pendingHighlightRef.current = true;
+      return;
+    }
+
+    queueHighlight();
+  }, [isVoiceSpeaking, shoppingAssistantController.lastSearchFromChatAt]);
+
+  useEffect(() => {
+    if (isVoiceSpeaking) return;
+    if (!pendingHighlightRef.current) return;
+
+    pendingHighlightRef.current = false;
+    queueHighlight();
+  }, [isVoiceSpeaking]);
+
+  useEffect(() => {
+    return () => {
+      if (highlightDelayRef.current) {
+        window.clearTimeout(highlightDelayRef.current);
+      }
+      if (highlightHideRef.current) {
+        window.clearTimeout(highlightHideRef.current);
+      }
+    };
+  }, []);
 
   return (
     <main
@@ -135,6 +155,7 @@ export default function Home() {
               if (!text.trim()) return;
               shoppingAssistantController.sendChat(text);
             }}
+            onSpeakingChange={setIsVoiceSpeaking}
           />
         ) : (
           <ChatSection

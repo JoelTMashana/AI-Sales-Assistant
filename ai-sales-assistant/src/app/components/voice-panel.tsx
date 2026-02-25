@@ -5,9 +5,10 @@ import { VoiceOrb } from "./voice-orb";
 
 type VoicePanelProps = {
   onTranscript?: (text: string) => void;
+  onSpeakingChange?: (isSpeaking: boolean) => void;
 };
 
-export const VoicePanel = ({ onTranscript }: VoicePanelProps) => {
+export const VoicePanel = ({ onTranscript, onSpeakingChange }: VoicePanelProps) => {
   const transcriptRef = useRef(onTranscript);
 
   useEffect(() => {
@@ -30,6 +31,10 @@ export const VoicePanel = ({ onTranscript }: VoicePanelProps) => {
     onTranscript: handleTranscript,
     onError: handleError,
   });
+
+  useEffect(() => {
+    onSpeakingChange?.(state === "speaking");
+  }, [onSpeakingChange, state]);
 
   const isRecording = state === "recording";
   const isBusy =

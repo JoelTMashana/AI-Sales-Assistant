@@ -268,9 +268,9 @@ export function useShoppingAssistantController() {
 
       const data = await res.json();
 
-      if (data.results?.length) {
+      const hasResults = Array.isArray(data.results) && data.results.length > 0;
+      if (hasResults) {
         setResults(data.results);
-        setLastSearchFromChatAt(Date.now());
       }
 
       const delay = 600 + Math.random() * 900;
@@ -285,6 +285,7 @@ export function useShoppingAssistantController() {
       } as const;
 
       setMessages((prev) => [...prev, aiMessage]);
+      if (hasResults) setLastSearchFromChatAt(Date.now());
     } catch (err) {
       console.log("Some error: ", err);
     } finally {
