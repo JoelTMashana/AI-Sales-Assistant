@@ -78,7 +78,11 @@ export const VoiceInput = ({
           <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V18H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.1a5 5 0 0 0 4-4.9z" />
         </svg>
       </button>
-      <p className="text-sm text-neutral-500">Hold to talk</p>
+      <p className="text-sm text-neutral-500">
+        {state === "responding" || state === "speaking"
+          ? "Got it!"
+          : "Hold to talk"}
+      </p>
     </div>
   );
 };
