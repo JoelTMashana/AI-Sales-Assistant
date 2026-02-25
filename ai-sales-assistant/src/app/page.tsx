@@ -17,6 +17,7 @@ export default function Home() {
   );
   const [highlightBrowse, setHighlightBrowse] = useState(false);
   const [isVoiceSpeaking, setIsVoiceSpeaking] = useState(false);
+  const [hasVoiceAwakened, setHasVoiceAwakened] = useState(false);
   const hasHighlightedRef = useRef(false);
   const pendingHighlightRef = useRef(false);
   const highlightDelayRef = useRef<number | null>(null);
@@ -155,6 +156,8 @@ export default function Home() {
               shoppingAssistantController.sendChat(text);
             }}
             onSpeakingChange={setIsVoiceSpeaking}
+            hasAwakened={hasVoiceAwakened}
+            onAwakenComplete={() => setHasVoiceAwakened(true)}
           />
         ) : (
           <ChatSection

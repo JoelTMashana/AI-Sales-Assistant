@@ -134,6 +134,21 @@ body {
     voice-orb-pulse 3.2s ease-in-out infinite;
 }
 
+.voice-orb--dormant {
+  animation: none;
+  transform: scale(0.5);
+  opacity: 0.2;
+}
+
+.voice-orb--awakening {
+  animation: voice-orb-awaken 1.8s ease-out forwards;
+}
+
+.voice-orb--dormant .voice-orb__fast-pulse,
+.voice-orb--awakening .voice-orb__fast-pulse {
+  opacity: 0;
+}
+
 .voice-orb__fast-pulse {
   position: absolute;
   inset: 0;
@@ -342,6 +357,17 @@ body {
   }
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes voice-orb-awaken {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 

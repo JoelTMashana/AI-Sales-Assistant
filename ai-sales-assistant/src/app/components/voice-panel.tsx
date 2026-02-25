@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
 import { VoiceInput } from "./voice-input";
 import { VoiceOrb } from "./voice-orb";
@@ -6,14 +6,45 @@ import { VoiceOrb } from "./voice-orb";
 type VoicePanelProps = {
   onTranscript?: (text: string) => void;
   onSpeakingChange?: (isSpeaking: boolean) => void;
+  hasAwakened: boolean;
+  onAwakenComplete: () => void;
 };
 
-export const VoicePanel = ({ onTranscript, onSpeakingChange }: VoicePanelProps) => {
+export const VoicePanel = ({
+  onTranscript,
+  onSpeakingChange,
+  hasAwakened,
+  onAwakenComplete,
+}: VoicePanelProps) => {
   const transcriptRef = useRef(onTranscript);
+  const [awakeningState, setAwakeningState] = useState<
+    "dormant" | "awakening" | "done"
+  >(hasAwakened ? "done" : "dormant");
 
   useEffect(() => {
     transcriptRef.current = onTranscript;
   }, [onTranscript]);
+
+  useEffect(() => {
+    if (hasAwakened) {
+      setAwakeningState("done");
+      return;
+    }
+
+    let awakenTimer: number | undefined;
+    const delayTimer = window.setTimeout(() => {
+      setAwakeningState("awakening");
+      awakenTimer = window.setTimeout(() => {
+        setAwakeningState("done");
+        onAwakenComplete();
+      }, 1800);
+    }, 800);
+
+    return () => {
+      window.clearTimeout(delayTimer);
+      if (awakenTimer) window.clearTimeout(awakenTimer);
+    };
+  }, [hasAwakened, onAwakenComplete]);
 
   const handleTranscript = useCallback(
     (text: string) => {
@@ -51,7 +82,7 @@ export const VoicePanel = ({ onTranscript, onSpeakingChange }: VoicePanelProps) 
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
         <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
           <div className="w-full h-full relative px-6 pt-16 pb-12">
-            <VoiceOrb mode={orbMode} />
+            <VoiceOrb mode={orbMode} awakeningState={awakeningState} />
             <VoiceInput
               isRecording={isRecording}
               isBusy={isBusy}
