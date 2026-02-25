@@ -6,7 +6,6 @@ import { VoicePanel } from "./components/voice-panel";
 import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
-import { ModeSwitcher } from "./components/mode-switcher";
 import { MobileNav } from "./components/mobile-nav";
 import {
   shouldAutoSwitchToShop,
@@ -81,8 +80,6 @@ export default function Home() {
       <MobileNav
         activePanel={activePanel}
         setActivePanel={setActivePanel}
-        mode={shoppingAssistantController.mode}
-        setMode={shoppingAssistantController.setMode}
         onClose={handleCloseClick}
       />
       <div
@@ -99,13 +96,6 @@ export default function Home() {
             overflow-hidden
           "
         >
-          <div className="hidden min-[1400px]:block">
-            <ModeSwitcher
-              mode={shoppingAssistantController.mode}
-              setMode={shoppingAssistantController.setMode}
-            />
-          </div>
-
           <ProductListingGrid
             isLoading={shoppingAssistantController.isLoading}
             isTransitioning={shoppingAssistantController.isTransitioning}
