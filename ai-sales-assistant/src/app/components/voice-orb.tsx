@@ -1,7 +1,20 @@
-export const VoiceOrb = () => {
+type VoiceOrbProps = {
+  mode?: "idle" | "busy" | "speaking";
+};
+
+export const VoiceOrb = ({ mode = "idle" }: VoiceOrbProps) => {
   return (
     <div className="voice-orb-wrap">
-      <div className="voice-orb" aria-hidden="true" />
+      <div
+        className={`voice-orb ${
+          mode === "speaking"
+            ? "voice-orb--speaking"
+            : mode === "busy"
+            ? "voice-orb--busy"
+            : ""
+        }`}
+        aria-hidden="true"
+      />
     </div>
   );
 };

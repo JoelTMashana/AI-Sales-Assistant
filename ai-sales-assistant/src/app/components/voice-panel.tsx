@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useRef } from "react";
+import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
 import { VoiceInput } from "./voice-input";
 import { VoiceOrb } from "./voice-orb";
 
@@ -6,13 +8,53 @@ type VoicePanelProps = {
 };
 
 export const VoicePanel = ({ onTranscript }: VoicePanelProps) => {
+  const transcriptRef = useRef(onTranscript);
+
+  useEffect(() => {
+    transcriptRef.current = onTranscript;
+  }, [onTranscript]);
+
+  const handleTranscript = useCallback(
+    (text: string) => {
+      console.log("[voice] transcript:", text);
+      transcriptRef.current?.(text);
+    },
+    []
+  );
+
+  const handleError = useCallback((message: string) => {
+    console.error("[voice] error:", message);
+  }, []);
+
+  const { state, start, stop, cancel, isPlaying } = useVoiceAssistant({
+    onTranscript: handleTranscript,
+    onError: handleError,
+  });
+
+  const isRecording = state === "recording";
+  const isBusy =
+    state === "transcribing" || state === "responding" || state === "speaking";
+  const orbMode =
+    state === "speaking"
+      ? "speaking"
+      : state === "recording" || state === "transcribing" || state === "responding"
+      ? "busy"
+      : "idle";
+
   return (
     <section className="w-full h-[calc(100dvh-5.5rem)] min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
         <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
           <div className="w-full h-full relative px-6 pt-16 pb-12">
-            <VoiceOrb />
-            <VoiceInput onTranscript={onTranscript} />
+            <VoiceOrb mode={orbMode} />
+            <VoiceInput
+              isRecording={isRecording}
+              isBusy={isBusy}
+              state={state}
+              start={start}
+              stop={stop}
+              cancel={cancel}
+            />
           </div>
         </div>
       </div>

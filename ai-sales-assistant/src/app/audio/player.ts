@@ -6,6 +6,8 @@ export type PlaybackHandle = {
 
 type PlayAudioOptions = {
   onEnded?: () => void;
+  onPlay?: () => void;
+  onError?: () => void;
 };
 
 export function playAudio(audioUrl: string, options: PlayAudioOptions = {}): PlaybackHandle {
@@ -15,8 +17,22 @@ export function playAudio(audioUrl: string, options: PlayAudioOptions = {}): Pla
     URL.revokeObjectURL(audioUrl);
   };
 
+  const handlePlay = () => {
+    console.log("[voice][player] playing");
+    options.onPlay?.();
+  };
+
+  const handleError = () => {
+    console.log("[voice][player] error");
+    options.onError?.();
+    URL.revokeObjectURL(audioUrl);
+  };
+
+  audio.addEventListener("playing", handlePlay);
   audio.addEventListener("ended", handleEnded);
-  audio.play().catch(() => {
+  audio.addEventListener("error", handleError);
+  audio.play().catch((err) => {
+    console.log("[voice][player] play() failed", err);
     handleEnded();
   });
 
@@ -24,7 +40,9 @@ export function playAudio(audioUrl: string, options: PlayAudioOptions = {}): Pla
     stop: () => {
       audio.pause();
       audio.currentTime = 0;
+      audio.removeEventListener("playing", handlePlay);
       audio.removeEventListener("ended", handleEnded);
+      audio.removeEventListener("error", handleError);
       URL.revokeObjectURL(audioUrl);
     },
   };

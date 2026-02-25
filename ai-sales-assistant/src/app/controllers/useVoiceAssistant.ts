@@ -28,6 +28,7 @@ export function useVoiceAssistant(options: VoiceAssistantOptions = {}) {
     blobType: string;
     size: number;
   } | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const flowRef = useRef<VoiceFlow | null>(null);
 
   useEffect(() => {
@@ -52,6 +53,8 @@ export function useVoiceAssistant(options: VoiceAssistantOptions = {}) {
         setDebugInfo(info);
         onDebug?.(info);
       },
+      onPlaybackStart: () => setIsPlaying(true),
+      onPlaybackEnd: () => setIsPlaying(false),
     });
 
     return () => {
@@ -80,6 +83,7 @@ export function useVoiceAssistant(options: VoiceAssistantOptions = {}) {
     reply,
     error,
     debugInfo,
+    isPlaying,
     start,
     stop,
     cancel,

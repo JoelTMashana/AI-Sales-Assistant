@@ -1,33 +1,25 @@
 "use client";
 
-import { useCallback, useRef } from "react";
-import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
+import { useRef } from "react";
 
 type VoiceInputProps = {
-  onTranscript?: (text: string) => void;
+  isRecording: boolean;
+  isBusy: boolean;
+  state: string;
+  start: () => void;
+  stop: () => void;
+  cancel: () => void;
 };
 
-export const VoiceInput = ({ onTranscript }: VoiceInputProps) => {
+export const VoiceInput = ({
+  isRecording,
+  isBusy,
+  state,
+  start,
+  stop,
+  cancel,
+}: VoiceInputProps) => {
   const pointerIdRef = useRef<number | null>(null);
-  const handleTranscript = useCallback(
-    (text: string) => {
-      console.log("[voice] transcript:", text);
-      onTranscript?.(text);
-    },
-    [onTranscript]
-  );
-
-  const handleError = useCallback((message: string) => {
-    console.error("[voice] error:", message);
-  }, []);
-
-  const { state, start, stop, cancel, transcript } = useVoiceAssistant({
-    onTranscript: handleTranscript,
-    onError: handleError,
-  });
-  const isRecording = state === "recording";
-  const isBusy =
-    state === "transcribing" || state === "responding" || state === "speaking";
 
   return (
     <div className="voice-mic-wrap">

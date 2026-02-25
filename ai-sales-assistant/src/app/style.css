@@ -112,6 +112,18 @@ body {
   animation: voice-orb 6s ease-in-out infinite;
 }
 
+.voice-orb--speaking {
+  animation:
+    voice-orb 6s ease-in-out infinite,
+    voice-orb-pulse-speak 0.95s ease-in-out infinite;
+}
+
+.voice-orb--busy {
+  animation:
+    voice-orb 6s ease-in-out infinite,
+    voice-orb-pulse 2.4s ease-in-out infinite;
+}
+
 .voice-orb-wrap {
   position: absolute;
   left: 50%;
@@ -155,6 +167,48 @@ body {
   }
   100% {
     background-position: center, center, 0% 50%;
+  }
+}
+
+@keyframes voice-orb-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.45);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+  }
+}
+
+@keyframes voice-orb-pulse-speak {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+  }
+  22% {
+    transform: scale(1.05);
+    box-shadow: 0 13px 38px rgba(15, 23, 42, 0.42);
+  }
+  41% {
+    transform: scale(1.02);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.38);
+  }
+  63% {
+    transform: scale(1.07);
+    box-shadow: 0 15px 42px rgba(15, 23, 42, 0.46);
+  }
+  82% {
+    transform: scale(1.03);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.4);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
   }
 }
 

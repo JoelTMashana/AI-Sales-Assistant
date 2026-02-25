@@ -32,6 +32,8 @@ type VoiceFlowOptions = {
     blobType: string;
     size: number;
   }) => void;
+  onPlaybackStart?: () => void;
+  onPlaybackEnd?: () => void;
 };
 
 export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
@@ -42,6 +44,8 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
     onReply,
     onError,
     onDebug,
+    onPlaybackStart,
+    onPlaybackEnd,
   } = options;
 
   // Single recorder instance per flow to avoid overlapping tracks.
@@ -133,8 +137,21 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
         // Stop any prior playback before starting a new response.
         playback?.stop();
         playback = playAudio(audioUrl, {
+          onPlay: () => {
+            console.log("[voice][flow] playback start");
+            setState("speaking");
+            onPlaybackStart?.();
+          },
           onEnded: () => {
+            console.log("[voice][flow] playback ended");
             playback = null;
+            onPlaybackEnd?.();
+            setState("idle");
+          },
+          onError: () => {
+            console.log("[voice][flow] playback error");
+            playback = null;
+            onPlaybackEnd?.();
             setState("idle");
           },
         });
