@@ -72,11 +72,6 @@ export const VoiceInput = ({ onTranscript }: VoiceInputProps) => {
         </svg>
       </button>
       <p className="text-sm text-neutral-500">Hold to talk</p>
-      {transcript && (
-        <p className="text-xs text-neutral-400 max-w-[220px] text-center">
-          Last heard: {transcript}
-        </p>
-      )}
     </div>
   );
 };

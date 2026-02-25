@@ -85,7 +85,34 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
         );
         onTranscript?.(transcript);
 
-        if (!transcript.trim()) {
+        const normalizedTranscript = transcript
+          .trim()
+          .toLowerCase()
+          .replace(/[^\w\s]/g, "")
+          .replace(/\s+/g, " ");
+        const looksLikeFalsePositive =
+          normalizedTranscript.length === 0 ||
+          normalizedTranscript === "you" ||
+          normalizedTranscript === "thank you" ||
+          normalizedTranscript === "thankyou" ||
+          normalizedTranscript === "thanks";
+
+        if (looksLikeFalsePositive || recording.durationMs < 600) {
+          // Speak a gentle prompt when nothing was captured.
+          if (enableAssistantReply) {
+            setState("speaking");
+            const prompt = "I didn't catch that. Please try again.";
+            const speechBlob = await synthesizeSpeech(prompt);
+            const audioUrl = URL.createObjectURL(speechBlob);
+            playback?.stop();
+            playback = playAudio(audioUrl, {
+              onEnded: () => {
+                playback = null;
+                setState("idle");
+              },
+            });
+            return;
+          }
           setState("idle");
           return;
         }
