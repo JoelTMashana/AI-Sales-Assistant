@@ -20,6 +20,7 @@ export const VoiceInput = ({
   cancel,
 }: VoiceInputProps) => {
   const pointerIdRef = useRef<number | null>(null);
+  const isDisabled = state === "speaking";
 
   return (
     <div className="voice-mic-wrap">
@@ -35,13 +36,16 @@ export const VoiceInput = ({
           active:scale-[0.98]
           transition-all duration-200 ease-out
           ${
-            isRecording
+            isDisabled
+              ? "bg-neutral-200 text-neutral-500 border-neutral-200"
+              : isRecording
               ? "bg-neutral-900 text-white border-neutral-900 scale-[1.07]"
               : "bg-white text-neutral-800 border-neutral-200"
           }
         `}
         aria-label="Hold to talk"
         aria-pressed={isRecording}
+        disabled={isDisabled}
         onPointerDown={(event) => {
           console.log("[voice] down", { isRecording, state });
           pointerIdRef.current = event.pointerId;
