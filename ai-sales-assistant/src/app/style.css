@@ -464,3 +464,65 @@ body {
   }
 }
 
+.nav-pill-highlight {
+  position: relative;
+  z-index: 0;
+}
+
+.nav-pill-highlight::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  padding: 2px;
+  background: linear-gradient(120deg, #ff6fd8, #7356ff, #4fd1ff, #ff6fd8);
+  background-size: 300% 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation:
+    nav-pill-border 10s linear,
+    nav-pill-pulse 2.4s ease-in-out infinite,
+    nav-pill-fade 10s ease-in-out forwards;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes nav-pill-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes nav-pill-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes nav-pill-fade {
+  0% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+

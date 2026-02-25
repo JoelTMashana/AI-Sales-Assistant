@@ -16,8 +16,9 @@ import { useEffect, useRef, useState } from "react";
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
   const [activePanel, setActivePanel] = useState<"shop" | "chat" | "voice">(
-    "shop"
+    "chat"
   );
+  const [highlightBrowse, setHighlightBrowse] = useState(false);
   const lastAutoSwitchRef = useRef<number | null>(null);
   const hasAutoSwitchedRef = useRef(false);
   const handleCloseClick = () => {
@@ -56,10 +57,11 @@ export default function Home() {
     if (!shouldAutoSwitch) return;
 
     lastAutoSwitchRef.current = shoppingAssistantController.lastSearchFromChatAt;
+    hasAutoSwitchedRef.current = true;
+    setHighlightBrowse(true);
     const timer = setTimeout(() => {
-      setActivePanel("shop");
-      hasAutoSwitchedRef.current = true;
-    }, 1600);
+      setHighlightBrowse(false);
+    }, 10000);
 
     return () => clearTimeout(timer);
   }, [
@@ -80,6 +82,7 @@ export default function Home() {
       <MobileNav
         activePanel={activePanel}
         setActivePanel={setActivePanel}
+        highlightBrowse={highlightBrowse}
         onClose={handleCloseClick}
       />
       <div

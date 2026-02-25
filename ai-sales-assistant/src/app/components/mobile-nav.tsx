@@ -3,12 +3,14 @@
 type MobileNavProps = {
   activePanel: "shop" | "chat" | "voice";
   setActivePanel: (panel: "shop" | "chat" | "voice") => void;
+  highlightBrowse: boolean;
   onClose: () => void;
 };
 
 export const MobileNav = ({
   activePanel,
   setActivePanel,
+  highlightBrowse,
   onClose,
 }: MobileNavProps) => {
   return (
@@ -77,9 +79,10 @@ export const MobileNav = ({
                 ? "bg-neutral-900 text-white hover:bg-neutral-800"
                 : "bg-white text-neutral-700 hover:bg-neutral-50"
             }
+            ${highlightBrowse ? "nav-pill-highlight" : ""}
           `}
         >
-          Browse
+          Explore
         </button>
         <button
           type="button"
