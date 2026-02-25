@@ -9,11 +9,10 @@ export const ProductCard = ({
   onTryOnReady,
   cachedBlob,
 }) => {
-  const mode = useAppStore((s) => s.mode);
   const userImage = useAppStore((s) => s.userImage);
   const setToast = useAppStore((s) => s.setToast);
 
-  const tryOnEnabled = mode === "try-on";
+  const tryOnEnabled = !!userImage;
   
   const isTryingOn = useAppStore((s) => s.isTryingOn);
   const setIsTryingOn = useAppStore((s) => s.setIsTryingOn);
@@ -21,14 +20,6 @@ export const ProductCard = ({
 
   const handleTryOnClick = async (e: React.MouseEvent) => {
   e.stopPropagation();
-
-  if (!tryOnEnabled) {
-    setToast({
-      type: "info",
-      message: "Switch to Try-On mode first to use this.",
-    });
-    return;
-  }
 
   if (!userImage) {
     setToast({
@@ -39,10 +30,7 @@ export const ProductCard = ({
   }
 
   if (!r.image) {
-    setToast({
-      type: "error",
-      message: "This product has no image available for try-on.",
-    });
+    console.warn("Try-on unavailable: product has no image.");
     return;
   }
 
@@ -83,8 +71,7 @@ export const ProductCard = ({
         }
       }
 
-      console.error("try-on failed", res.status);
-      setToast({ type: "error", message });
+      console.error("try-on failed", res.status, message);
       return;
     }
 
@@ -98,10 +85,6 @@ export const ProductCard = ({
       // setToast({ type: "success", message: "Try-on ready!" });
     } catch (err) {
       console.error("try-on error", err);
-      setToast({
-        type: "error",
-        message: "Something went wrong with try-on. Please try again.",
-      });
     } finally {
       setIsTryingOn(false);
     }

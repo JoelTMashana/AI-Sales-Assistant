@@ -52,7 +52,6 @@ export function useShoppingAssistantController() {
     isTyping, setIsTyping,
     mode, setMode,
     isTryingOn,
-    setToast,
   } = useAppStore();
 
   const initialLoadRef = useRef(true);
@@ -145,7 +144,7 @@ export function useShoppingAssistantController() {
 
     const welcome = {
       message:
-        "Hey — I’m your shopping assistant. Tell me what you’re after and I’ll pull options. Turn on Try-On and upload a selfie to see the pieces on you.",
+        "Hey — I’m your shopping assistant. Tell me what you’re after and I’ll pull options. Upload a clear selfie any time to try pieces on.",
       sentTime: new Date().toISOString(),
       sender: "AI Assistant",
       direction: "incoming",
@@ -222,10 +221,6 @@ export function useShoppingAssistantController() {
 
   const sendChat = async (messageOverride?: string) => {
     if (isTryingOn) {
-      setToast({
-        type: "info",
-        message: "Please wait for the try-on to finish before sending a new message.",
-      });
       return;
     }
 

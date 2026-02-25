@@ -28,7 +28,6 @@ export const ModeSwitcher = ({
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
   const isTryingOn = useAppStore((s) => s.isTryingOn);
-  const setToast = useAppStore((s) => s.setToast);
 
   // Close on click outside
   useEffect(() => {
@@ -46,10 +45,6 @@ export const ModeSwitcher = ({
 
   const handleSelect = (nextMode: Mode) => {
     if (isTryingOn) {
-      setToast({
-        type: "info",
-        message: "Please wait for the try-on to finish before changing mode.",
-      });
       return;
     }
     setMode(nextMode);
