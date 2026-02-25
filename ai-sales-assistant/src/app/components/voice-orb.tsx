@@ -14,7 +14,13 @@ export const VoiceOrb = ({ mode = "idle" }: VoiceOrbProps) => {
             : ""
         }`}
         aria-hidden="true"
-      />
+      >
+        <span
+          className={`voice-orb__fast-pulse ${
+            mode === "speaking" ? "is-active" : ""
+          }`}
+        />
+      </div>
     </div>
   );
 };
