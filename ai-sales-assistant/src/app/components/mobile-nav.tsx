@@ -28,33 +28,13 @@ export const MobileNav = ({
       <div className="mx-auto flex items-center gap-2 text-xs">
         <button
           type="button"
-          onClick={() => setActivePanel("chat")}
-          className={`
-            inline-flex items-center justify-center
-            h-8 rounded-full border border-neutral-200
-            px-3 text-xs font-medium
-            shadow-sm transition
-            focus:outline-none focus:ring-2 focus:ring-neutral-300
-            active:translate-y-[1px]
-            ${
-              activePanel === "chat"
-                ? "bg-neutral-900 text-white hover:bg-neutral-800"
-                : "bg-white text-neutral-700 hover:bg-neutral-50"
-            }
-          `}
-        >
-          Style
-        </button>
-        <button
-          type="button"
           onClick={() => setActivePanel("voice")}
           className={`
             inline-flex items-center justify-center
             h-8 rounded-full border border-neutral-200
             px-3 text-xs font-medium
-            shadow-sm transition
+            shadow-sm transition-colors
             focus:outline-none focus:ring-2 focus:ring-neutral-300
-            active:translate-y-[1px]
             ${
               activePanel === "voice"
                 ? "bg-neutral-900 text-white hover:bg-neutral-800"
@@ -66,14 +46,31 @@ export const MobileNav = ({
         </button>
         <button
           type="button"
+          onClick={() => setActivePanel("chat")}
+          className={`
+            inline-flex items-center justify-center
+            h-8 rounded-full border border-neutral-200
+            px-3 text-xs font-medium
+            shadow-sm transition-colors
+            focus:outline-none focus:ring-2 focus:ring-neutral-300
+            ${
+              activePanel === "chat"
+                ? "bg-neutral-900 text-white hover:bg-neutral-800"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
+            }
+          `}
+        >
+          Style
+        </button>
+        <button
+          type="button"
           onClick={() => setActivePanel("shop")}
           className={`
             inline-flex items-center justify-center
             h-8 rounded-full border border-neutral-200
             px-3 text-xs font-medium
-            shadow-sm transition
+            shadow-sm transition-colors
             focus:outline-none focus:ring-2 focus:ring-neutral-300
-            active:translate-y-[1px]
             ${
               activePanel === "shop"
                 ? "bg-neutral-900 text-white hover:bg-neutral-800"

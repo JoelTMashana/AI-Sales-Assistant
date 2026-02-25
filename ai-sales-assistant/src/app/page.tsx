@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
   const [activePanel, setActivePanel] = useState<"shop" | "chat" | "voice">(
-    "chat"
+    "voice"
   );
   const [highlightBrowse, setHighlightBrowse] = useState(false);
   const [isVoiceSpeaking, setIsVoiceSpeaking] = useState(false);
@@ -30,8 +30,7 @@ export default function Home() {
       typeof window !== "undefined" &&
       window.matchMedia("(max-width: 1399px)").matches;
 
-    if (isTabletOrSmaller) setActivePanel("chat");
-
+    if (isTabletOrSmaller) setActivePanel("voice");
   }, []);
 
   useEffect(() => {
