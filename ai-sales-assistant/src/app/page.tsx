@@ -149,7 +149,11 @@ export default function Home() {
           activePanel === "chat" || activePanel === "voice" ? "block" : "hidden"
         } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
       >
-        {activePanel === "voice" ? (
+        <div
+          className={`${
+            activePanel === "voice" ? "block" : "hidden"
+          } min-[1400px]:hidden`}
+        >
           <VoicePanel
             onTranscript={(text) => {
               if (!text.trim()) return;
@@ -159,7 +163,12 @@ export default function Home() {
             hasAwakened={hasVoiceAwakened}
             onAwakenComplete={() => setHasVoiceAwakened(true)}
           />
-        ) : (
+        </div>
+        <div
+          className={`${
+            activePanel === "chat" ? "block" : "hidden"
+          } min-[1400px]:block`}
+        >
           <ChatSection
             isTyping={shoppingAssistantController.isTyping}
             messages={shoppingAssistantController.messages}
@@ -169,7 +178,7 @@ export default function Home() {
             sendChat={shoppingAssistantController.sendChat}
             onClose={handleCloseClick}
           />
-        )}
+        </div>
       </div>
 
       <Toast />
