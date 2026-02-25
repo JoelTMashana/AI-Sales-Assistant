@@ -3,17 +3,24 @@
 import { useCallback } from "react";
 import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
 
-export const VoiceInput = () => {
-  const handleTranscript = useCallback((text: string) => {
-    console.log("[voice] transcript:", text);
-  }, []);
+type VoiceInputProps = {
+  onTranscript?: (text: string) => void;
+};
+
+export const VoiceInput = ({ onTranscript }: VoiceInputProps) => {
+  const handleTranscript = useCallback(
+    (text: string) => {
+      console.log("[voice] transcript:", text);
+      onTranscript?.(text);
+    },
+    [onTranscript]
+  );
 
   const handleError = useCallback((message: string) => {
     console.error("[voice] error:", message);
   }, []);
 
-  const { state, start, stop, cancel, transcript, error, debugInfo } =
-    useVoiceAssistant({
+  const { state, start, stop, cancel, transcript } = useVoiceAssistant({
     onTranscript: handleTranscript,
     onError: handleError,
   });
@@ -36,22 +43,28 @@ export const VoiceInput = () => {
           hover:bg-neutral-50
           active:scale-[0.98]
         "
-        aria-label="Toggle recording"
+        aria-label="Hold to talk"
         aria-pressed={isRecording}
-        onClick={() => {
-          console.log("[voice] click", { isRecording, state });
-          if (isRecording) {
-            console.log("[voice] stop()");
-            stop();
-          } else if (isBusy || state === "error") {
+        onPointerDown={() => {
+          console.log("[voice] down", { isRecording, state });
+          if (isBusy || state === "error") {
             // Reset stuck states before starting a new recording.
             console.log("[voice] reset()");
             cancel();
-            start();
-          } else {
-            console.log("[voice] start()");
-            start();
           }
+          start();
+        }}
+        onPointerUp={() => {
+          console.log("[voice] up", { isRecording, state });
+          if (isRecording) stop();
+        }}
+        onPointerCancel={() => {
+          console.log("[voice] cancel", { isRecording, state });
+          if (isRecording) cancel();
+        }}
+        onPointerLeave={() => {
+          console.log("[voice] leave", { isRecording, state });
+          if (isRecording) cancel();
         }}
       >
         <svg viewBox="0 0 24 24" className="w-8 h-8" fill="currentColor">
@@ -62,17 +75,6 @@ export const VoiceInput = () => {
       {transcript && (
         <p className="text-xs text-neutral-400 max-w-[220px] text-center">
           Last heard: {transcript}
-        </p>
-      )}
-      <p className="text-[11px] text-neutral-400">State: {state}</p>
-      {error && (
-        <p className="text-[11px] text-red-500 max-w-[220px] text-center">
-          Error: {error}
-        </p>
-      )}
-      {debugInfo && (
-        <p className="text-[11px] text-neutral-400 max-w-[240px] text-center">
-          Format: {debugInfo.mimeType || "unknown"} / {debugInfo.blobType || "unknown"} / {debugInfo.size} bytes
         </p>
       )}
     </div>

@@ -138,7 +138,12 @@ export default function Home() {
         } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
       >
         {activePanel === "voice" ? (
-          <VoicePanel />
+          <VoicePanel
+            onTranscript={(text) => {
+              if (!text.trim()) return;
+              shoppingAssistantController.sendChat(text);
+            }}
+          />
         ) : (
           <ChatSection
             isTyping={shoppingAssistantController.isTyping}
