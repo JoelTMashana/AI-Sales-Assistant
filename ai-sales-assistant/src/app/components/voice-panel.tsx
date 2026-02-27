@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
 import { VoiceInput } from "./voice-input";
 import { VoiceOrb } from "./voice-orb";
+import { useAppStore } from "@/lib/store";
 
 type VoicePanelProps = {
   onTranscript?: (text: string) => void;
@@ -17,6 +18,7 @@ export const VoicePanel = ({
   onAwakenComplete,
 }: VoicePanelProps) => {
   const transcriptRef = useRef(onTranscript);
+  const setToast = useAppStore((state) => state.setToast);
   const [awakeningState, setAwakeningState] = useState<
     "dormant" | "awakening" | "done"
   >(hasAwakened ? "done" : "dormant");
@@ -54,11 +56,15 @@ export const VoicePanel = ({
     []
   );
 
-  const handleError = useCallback((message: string) => {
-    console.error("[voice] error:", message);
-  }, []);
+  const handleError = useCallback(
+    (message: string) => {
+      console.error("[voice] error:", message);
+      setToast({ type: "error", message });
+    },
+    [setToast]
+  );
 
-  const { state, start, stop, cancel, isPlaying } = useVoiceAssistant({
+  const { state, start, stop, cancel, isPlaying, error } = useVoiceAssistant({
     onTranscript: handleTranscript,
     onError: handleError,
   });
@@ -91,6 +97,11 @@ export const VoicePanel = ({
               stop={stop}
               cancel={cancel}
             />
+            {error && (
+              <div className="voice-error" role="status" aria-live="polite">
+                {error}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -11,5 +11,19 @@ export async function synthesizeSpeech(text: string): Promise<Blob> {
     throw new Error(message || "Failed to synthesize speech.");
   }
 
-  return await res.blob();
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("audio/")) {
+    const message = await res.text();
+    const details = message ? ` ${message}` : "";
+    throw new Error(
+      `TTS response was not audio (content-type: ${contentType}).${details}`
+    );
+  }
+
+  const blob = await res.blob();
+  if (!blob.size) {
+    throw new Error("TTS returned empty audio.");
+  }
+
+  return blob;
 }

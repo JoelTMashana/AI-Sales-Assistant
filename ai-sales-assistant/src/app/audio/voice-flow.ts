@@ -52,6 +52,7 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
   const recorder = createRecorder();
   let state: VoiceFlowState = "idle";
   let playback: PlaybackHandle | null = null;
+  let lastTtsInfo: { type: string; size: number } | null = null;
 
   const setState = (next: VoiceFlowState) => {
     state = next;
@@ -107,6 +108,7 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
             setState("speaking");
             const prompt = "I didn't catch that. Please try again.";
             const speechBlob = await synthesizeSpeech(prompt);
+            lastTtsInfo = { type: speechBlob.type, size: speechBlob.size };
             const audioUrl = URL.createObjectURL(speechBlob);
             playback?.stop();
             playback = playAudio(audioUrl, {
@@ -133,6 +135,7 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
 
         setState("speaking");
         const speechBlob = await synthesizeSpeech(reply);
+        lastTtsInfo = { type: speechBlob.type, size: speechBlob.size };
         const audioUrl = URL.createObjectURL(speechBlob);
         // Stop any prior playback before starting a new response.
         playback?.stop();
@@ -148,11 +151,23 @@ export function createVoiceFlow(options: VoiceFlowOptions = {}): VoiceFlow {
             onPlaybackEnd?.();
             setState("idle");
           },
-          onError: () => {
+          onError: (err) => {
             console.log("[voice][flow] playback error");
             playback = null;
             onPlaybackEnd?.();
-            setState("idle");
+            setState("error");
+            const baseMessage =
+              err instanceof Error
+                ? err.message
+                : "Audio playback failed.";
+            const ttsDetails = lastTtsInfo
+              ? ` TTS blob: ${lastTtsInfo.type || "unknown"} ${lastTtsInfo.size} bytes.`
+              : "";
+            onError?.(
+              new Error(
+                `${baseMessage}${ttsDetails} Reply is available in chat.`
+              )
+            );
           },
         });
       } catch (err) {

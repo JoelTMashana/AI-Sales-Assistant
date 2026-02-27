@@ -19,9 +19,11 @@ export async function transcribeAudio(
   const rawType = (mimeType || audio.type || "").trim();
   const normalizedType = rawType.split(";")[0] || "audio/webm";
   const ext =
-    extensionByMime[normalizedType] ||
-    normalizedType.split("/")[1] ||
-    "webm";
+    normalizedType === "audio/mp4"
+      ? "m4a"
+      : extensionByMime[normalizedType] ||
+        normalizedType.split("/")[1] ||
+        "webm";
   const formData = new FormData();
   formData.append("file", audio, `speech.${ext}`);
 
