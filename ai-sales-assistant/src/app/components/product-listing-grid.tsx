@@ -1,5 +1,6 @@
 import { LoadingCard } from "./loading-card";
 import { ProductCard } from "./product-card";
+import { useAppStore } from "@/lib/store";
 
 export const ProductListingGrid = ({
   isLoading,
@@ -12,6 +13,7 @@ export const ProductListingGrid = ({
   onTryOnReady,
   tryOnCache,
 }) => {
+  const userImage = useAppStore((s) => s.userImage);
   const gridBase =
     "grid grid-cols-1 sm:grid-cols-3 p-3 sm:p-6 pb-10 sm:pb-6 gap-3 sm:gap-6";
 
@@ -20,11 +22,13 @@ export const ProductListingGrid = ({
       className="w-full overflow-y-auto plp-scroll overscroll-contain"
       ref={gridContainerRef}
     >
-      <div className="px-3 sm:px-6 pt-3 sm:hidden">
-        <div className="text-xs text-black-500 text-center rounded-md border border-gray-200 bg-white px-3 py-2">
-          Upload a selfie in the Style tab to try on garments.
+      {!userImage && (
+        <div className="px-3 sm:px-6 pt-3 sm:hidden">
+          <div className="text-xs text-black-500 text-center rounded-md border border-gray-200 bg-white px-3 py-2">
+            Upload a selfie in the Style tab to try on garments.
+          </div>
         </div>
-      </div>
+      )}
       {isLoading ? (
         <div className={`${gridBase} animate-fadeIn`}>
           {Array.from({ length: 9 }).map((_, i) => (
