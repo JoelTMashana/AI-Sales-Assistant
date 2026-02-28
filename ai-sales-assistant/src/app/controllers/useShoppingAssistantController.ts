@@ -62,14 +62,16 @@ export function useShoppingAssistantController() {
 
   const [viewedProducts, setViewedProducts] = useState<any[]>([]);
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
+  const [tryOnProduct, setTryOnProduct] = useState<any | null>(null);
   const [isTryOnOverlayOpen, setIsTryOnOverlayOpen] = useState(false);
   const [tryOnCache, setTryOnCache] = useState<Record<string, Blob>>({});
   const [lastSearchFromChatAt, setLastSearchFromChatAt] = useState<number | null>(null);
 
   const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  const handleTryOnReady = (productId: string | number, blob: Blob) => {
-    setTryOnCache((prev) => ({ ...prev, [String(productId)]: blob }));
+  const handleTryOnReady = (product: any, blob: Blob) => {
+    setTryOnCache((prev) => ({ ...prev, [String(product.id)]: blob }));
+    setTryOnProduct(product);
     setTryOnBlob(blob);
     setIsTryOnOverlayOpen(true);
   };
@@ -77,6 +79,7 @@ export function useShoppingAssistantController() {
   const handleCloseTryOnOverlay = () => {
     setIsTryOnOverlayOpen(false);
     setTryOnBlob(null);
+    setTryOnProduct(null);
   };
 
   const handleProductClick = (product: any) => {
@@ -379,6 +382,7 @@ export function useShoppingAssistantController() {
     selectedProduct,
     isOverlayOpen,
     tryOnBlob,
+    tryOnProduct,
     isTryOnOverlayOpen,
     tryOnCache,
 

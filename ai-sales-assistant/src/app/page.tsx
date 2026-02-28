@@ -38,6 +38,17 @@ export default function Home() {
     console.log("[nav] activePanel:", activePanel);
   }, [activePanel]);
 
+  useEffect(() => {
+    if (activePanel !== "shop") return;
+    setHighlightBrowse(false);
+    if (highlightDelayRef.current) {
+      window.clearTimeout(highlightDelayRef.current);
+    }
+    if (highlightHideRef.current) {
+      window.clearTimeout(highlightHideRef.current);
+    }
+  }, [activePanel]);
+
   const startHighlight = () => {
     setHighlightBrowse(true);
     if (highlightHideRef.current) {
@@ -140,6 +151,8 @@ export default function Home() {
           <TryOnOverlay
             open={shoppingAssistantController.isTryOnOverlayOpen}
             imageBlob={shoppingAssistantController.tryOnBlob}
+            product={shoppingAssistantController.tryOnProduct}
+            onAddToCart={shoppingAssistantController.sendItemToBasket}
             onClose={shoppingAssistantController.handleCloseTryOnOverlay}
           />
         </div>

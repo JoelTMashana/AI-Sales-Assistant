@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ShoppingBasket, Shirt } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 
 export const ProductCard = ({
@@ -36,7 +35,7 @@ export const ProductCard = ({
 
   // If we already have a cached blob, just open overlay
   if (cachedBlob) {
-    onTryOnReady?.(r.id, cachedBlob);
+    onTryOnReady?.(r, cachedBlob);
     return;
   }
 
@@ -79,7 +78,7 @@ export const ProductCard = ({
     setTryOnBlob(blob);
 
     // Tell parent: cache this + open overlay
-      onTryOnReady?.(r.id, blob);
+      onTryOnReady?.(r, blob);
 
       // optional:
       // setToast({ type: "success", message: "Try-on ready!" });
@@ -101,7 +100,7 @@ export const ProductCard = ({
         bg-transparent
         "
       >
-        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-[3px] ">
+        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-[3px] mb-1">
           <img
             src={r.image || "/placeholder.png"}
             alt={r.title}
@@ -109,38 +108,38 @@ export const ProductCard = ({
           />
         </div>
 
-        <div className="flex items-center justify-between px-3 py-2 overflow-hidden">
-          <div className="flex flex-col flex-grow overflow-hidden pr-2">
-            <p className="text-sm text-gray-800 truncate">{r.title}</p>
-            <p className="text-sm text-gray-500">£{r.price}</p>
+        <div className="flex flex-col py-2 overflow-hidden">
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <p className="text-sm text-gray-800 tracking-wide capitalize leading-5 min-h-[2.5rem] max-h-[2.5rem] overflow-hidden">{r.title}</p>
+            <p className="text-sm font-semibold text-black-800 whitespace-nowrap">£{r.price}</p>
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="mt-2 flex flex-col gap-2">
+            <button
+              type="button"
+              disabled={isTryingOn} // only block clicks while request in flight
+              onClick={handleTryOnClick}
+              className={`w-full rounded-md px-3 py-2 text-xs font-medium transition ${
+                isTryingOn
+                  ? "cursor-wait border border-gray-200 bg-gray-100 text-gray-400 animate-pulse"
+                  : isReady
+                  ? "cursor-pointer bg-black text-white"
+                  : tryOnEnabled
+                  ? "cursor-pointer border border-gray-200 bg-white text-gray-900 hover:border-gray-300 hover:bg-gray-50"
+                  : "cursor-pointer border border-gray-200 bg-white text-gray-400 hover:border-gray-300 hover:bg-gray-50" // clickable but softer
+              }`}
+            >
+              {isReady ? "View try on" : "Try on"}
+            </button>
+
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 sendItemToBasket(r, 1);
               }}
-              className="cursor-pointer p-1 text-gray-500 hover:text-black transition flex-shrink-0"
+              className="w-full cursor-pointer rounded-md bg-black px-3 py-2 text-xs font-medium text-white transition hover:bg-gray-900"
             >
-              <ShoppingBasket className="w-5 h-5" />
-            </button>
-
-            <button
-              type="button"
-              disabled={isTryingOn} // ← only block clicks while request in flight
-              onClick={handleTryOnClick}
-              className={`p-1 transition flex-shrink-0 rounded-full ${
-                isTryingOn
-                  ? "cursor-wait text-gray-400 animate-pulse"
-                  : isReady
-                  ? "cursor-pointer bg-black text-white"
-                  : tryOnEnabled
-                  ? "cursor-pointer text-gray-700 hover:text-black"
-                  : "cursor-pointer text-gray-400 hover:text-gray-600" // clickable but “softer”
-              }`}
-            >
-              <Shirt className="w-5 h-5" />
+              Add to cart
             </button>
           </div>
         </div>
