@@ -17,13 +17,7 @@ export async function searchProductsCore(query) {
 
     const [queryVector] = await embeddings.embedDocuments([query]);
 
-    const { gender, color, maxPrice, categories } = parseFilters(query);
-    const filter: any = {storeId: "demo-store"}; // will be dynamic eventually
-    
-    if (gender) filter.gender = gender;
-    if (color) filter.option1_value = color;
-    if (maxPrice !== null) filter.price = { $lte: maxPrice };
-    if (categories && categories.length > 0) filter.category = { $in: categories };
+    const filter: any = {};
 
     const results = await col
       .aggregate([
@@ -116,6 +110,7 @@ const parseFilters = (query) => {
       "tees": ["t shirt", "t-shirt", "tee", "tees", "tee shirt", "t shirts", "tops"],
       "trousers-joggers": ["trousers", "joggers", "trousers-joggers"],
       "shirts": ["shirts", "shirt"],
+      "hoodies": ["hoodies", "hoodie", "hoody"],
       "hoodies-sweatshirts": ["hoodies", "sweatshirts", "hoodie", "hoody", "hoodies-sweatshirts", "sweatshirt"],
       "polo-shirts": ["polo-shirts", "polo", "polos", "polo-shirt"],
       "chinos-1": ["chino", "chinos"],

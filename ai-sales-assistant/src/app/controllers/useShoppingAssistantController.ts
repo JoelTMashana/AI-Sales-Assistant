@@ -109,7 +109,7 @@ export function useShoppingAssistantController() {
   };
 
   const loadInitialProducts = async () => {
-    const queries = ["tees", "trousers"];
+    const queries = ["hoodies", "tees", "trousers"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
     try {
