@@ -115,11 +115,6 @@ export const ProductCard = ({
           </div>
 
           <div className="mt-2 flex flex-col gap-2">
-            {!tryOnEnabled && (
-              <p className="text-xs text-gray-500">
-                Upload a selfie in the Style tab to try on garments.
-              </p>
-            )}
             <button
               type="button"
               disabled={isTryingOn} // only block clicks while request in flight
