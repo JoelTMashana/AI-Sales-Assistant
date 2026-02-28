@@ -38,6 +38,17 @@ export default function Home() {
     console.log("[nav] activePanel:", activePanel);
   }, [activePanel]);
 
+  useEffect(() => {
+    if (activePanel !== "shop") return;
+    setHighlightBrowse(false);
+    if (highlightDelayRef.current) {
+      window.clearTimeout(highlightDelayRef.current);
+    }
+    if (highlightHideRef.current) {
+      window.clearTimeout(highlightHideRef.current);
+    }
+  }, [activePanel]);
+
   const startHighlight = () => {
     setHighlightBrowse(true);
     if (highlightHideRef.current) {
