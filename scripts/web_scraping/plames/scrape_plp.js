@@ -1,0 +1,79 @@
+import fs from "fs";
+import puppeteer from "puppeteer";
+
+// Scrape again but change image to main_main 
+// and also add secondary_image
+
+// Everything else remains the same
+// Update the mongo py script to match the new fields
+// Update mongo inde
+const scrapeCategory = async (gender, category) => {
+  const g = (gender || "mens").toLowerCase();
+  const cat = (category || "Tops");
+  const URL = `https://palmes.co/${cat}`;
+
+  const browser = await puppeteer.launch({ headless: true });
+  const page = await browser.newPage();
+
+  console.log(`Scraping ${g} / ${cat} from ${URL}`);
+  await page.goto(URL, { waitUntil: "networkidle2", timeout: 60000 });
+
+  await page.waitForSelector(".ejfj2n76");
+
+  // while (await page.$(".pgn-LoadMore_Link")) {
+  //   console.log("Found Load More button, clicking...");
+  //   await page.click(".pgn-LoadMore_Link");
+  //   await new Promise((r) => setTimeout(r, 5000));
+  //   await page.waitForSelector(".prd-List_Items .prd-Card");
+  // }
+
+  console.log("All products loaded, scraping...");
+
+  const products = await page.$$eval(
+    ".ejfj2n76",
+    (items, ctx) => {
+      const BASE_URL = "https://palmes.co";
+
+      return Array.from(items).map((el) => {
+        const title = el.querySelector(".ejfj2n71")?.innerText.trim() || "";
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+        const price = el.querySelector(".ejfj2n70 .css-vurnku")?.innerText.trim() || "";
+        const image = el.querySelector(".e1bl5sed0 img")?.src || "";
+        const stock = Math.floor(Math.random() * 51);
+        //const lastWord = title.split(" ").slice(-1)[0]; // not in this site
+        //const color = lastWord.replace(/[^a-zA-Z]/g, "");
+
+        const urlSuffix = el.querySelector(".ejfj2n75")?.getAttribute("href") || "";
+        const url = urlSuffix.startsWith("http")  ? urlSuffix : `${BASE_URL}${urlSuffix}`;
+
+        return {
+          slug,
+          title,
+          description: "",
+          gender: ctx.gender,
+          category: ctx.category,
+          price,
+          //option1_name: "Color",
+          //option1_value: color,
+          stock,
+          image,
+          url,
+        };
+      });
+    },
+    { gender: g, category: cat }
+  );
+
+  console.log(`Found ${products.length} products`);
+  const filename = `${g}_${cat}_products.json`;
+  fs.writeFileSync(filename, JSON.stringify(products, null, 2), "utf-8");
+
+  await browser.close();
+  console.log(`Saved ${filename}`);
+};
+
+scrapeCategory("mens", "Tops").catch((err) => {
+  console.error("Scrape failed:", err?.message || err);
+  process.exit(1);
+});
+
