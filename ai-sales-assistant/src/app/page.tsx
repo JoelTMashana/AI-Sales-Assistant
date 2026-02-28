@@ -140,6 +140,8 @@ export default function Home() {
           <TryOnOverlay
             open={shoppingAssistantController.isTryOnOverlayOpen}
             imageBlob={shoppingAssistantController.tryOnBlob}
+            product={shoppingAssistantController.tryOnProduct}
+            onAddToCart={shoppingAssistantController.sendItemToBasket}
             onClose={shoppingAssistantController.handleCloseTryOnOverlay}
           />
         </div>

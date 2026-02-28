@@ -35,7 +35,7 @@ export const ProductCard = ({
 
   // If we already have a cached blob, just open overlay
   if (cachedBlob) {
-    onTryOnReady?.(r.id, cachedBlob);
+    onTryOnReady?.(r, cachedBlob);
     return;
   }
 
@@ -78,7 +78,7 @@ export const ProductCard = ({
     setTryOnBlob(blob);
 
     // Tell parent: cache this + open overlay
-      onTryOnReady?.(r.id, blob);
+      onTryOnReady?.(r, blob);
 
       // optional:
       // setToast({ type: "success", message: "Try-on ready!" });
