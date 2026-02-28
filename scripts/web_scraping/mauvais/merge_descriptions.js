@@ -39,5 +39,5 @@ const mergeProductDescriptions = (gender, cat) => {
   console.log(`Descriptions filled for ${merged.filter((p) => p.description).length}`);
 };
 
-mergeProductDescriptions("mens", "mens-shorts");
+mergeProductDescriptions("mens", "trousers-joggers");
 

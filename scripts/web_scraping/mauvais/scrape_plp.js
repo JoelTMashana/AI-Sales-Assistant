@@ -72,7 +72,7 @@ const scrapeCategory = async (gender, category) => {
   console.log(`Saved ${filename}`);
 };
 
-scrapeCategory("mens", "mens-shorts").catch((err) => {
+scrapeCategory("mens", "trousers-joggers").catch((err) => {
   console.error("Scrape failed:", err?.message || err);
   process.exit(1);
 });
