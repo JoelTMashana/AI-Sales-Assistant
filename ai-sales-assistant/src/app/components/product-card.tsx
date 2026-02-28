@@ -100,7 +100,7 @@ export const ProductCard = ({
         bg-transparent
         "
       >
-        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-[3px] ">
+        <div className="aspect-[2/3] bg-gray-100 flex items-center justify-center rounded-[3px] mb-1">
           <img
             src={r.image || "/placeholder.png"}
             alt={r.title}
@@ -109,8 +109,8 @@ export const ProductCard = ({
         </div>
 
         <div className="flex flex-col py-2 overflow-hidden">
-          <div className="flex items-start justify-between gap-2">
-            <p className="text-sm text-gray-800 tracking-wide capitalize">{r.title}</p>
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <p className="text-sm text-gray-800 tracking-wide capitalize leading-5 min-h-[2.5rem] max-h-[2.5rem] overflow-hidden">{r.title}</p>
             <p className="text-sm font-semibold text-black-800 whitespace-nowrap">£{r.price}</p>
           </div>
 

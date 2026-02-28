@@ -25,20 +25,19 @@ export const MobileNav = ({
       "
       aria-label="Primary"
     >
-      <div className="mx-auto flex items-center gap-2 text-xs">
+      <div className="mx-auto flex items-center gap-4 text-xs border-b border-neutral-200">
         <button
           type="button"
           onClick={() => setActivePanel("voice")}
           className={`
             inline-flex items-center justify-center
-            h-8 rounded-full border border-neutral-200
-            px-3 text-xs font-medium
-            shadow-sm transition-colors
-            focus:outline-none focus:ring-2 focus:ring-neutral-300
+            h-8 w-16 px-1 text-xs font-medium
+            border-b-2 transition-colors
+            focus:outline-none focus:ring-0
             ${
               activePanel === "voice"
-                ? "bg-neutral-900 text-white hover:bg-neutral-800"
-                : "bg-white text-neutral-700 hover:bg-neutral-50"
+                ? "border-neutral-900 text-neutral-900"
+                : "border-transparent text-neutral-500 hover:text-neutral-800"
             }
           `}
         >
@@ -49,14 +48,13 @@ export const MobileNav = ({
           onClick={() => setActivePanel("chat")}
           className={`
             inline-flex items-center justify-center
-            h-8 rounded-full border border-neutral-200
-            px-3 text-xs font-medium
-            shadow-sm transition-colors
-            focus:outline-none focus:ring-2 focus:ring-neutral-300
+            h-8 w-16 px-1 text-xs font-medium
+            border-b-2 transition-colors
+            focus:outline-none focus:ring-0
             ${
               activePanel === "chat"
-                ? "bg-neutral-900 text-white hover:bg-neutral-800"
-                : "bg-white text-neutral-700 hover:bg-neutral-50"
+                ? "border-neutral-900 text-neutral-900"
+                : "border-transparent text-neutral-500 hover:text-neutral-800"
             }
           `}
         >
@@ -67,14 +65,13 @@ export const MobileNav = ({
           onClick={() => setActivePanel("shop")}
           className={`
             inline-flex items-center justify-center
-            h-8 rounded-full border border-neutral-200
-            px-3 text-xs font-medium
-            shadow-sm transition-colors
-            focus:outline-none focus:ring-2 focus:ring-neutral-300
+            h-8 w-16 px-1 text-xs font-medium
+            border-b-2 transition-colors
+            focus:outline-none focus:ring-0
             ${
               activePanel === "shop"
-                ? "bg-neutral-900 text-white hover:bg-neutral-800"
-                : "bg-white text-neutral-700 hover:bg-neutral-50"
+                ? "border-neutral-900 text-neutral-900"
+                : "border-transparent text-neutral-500 hover:text-neutral-800"
             }
             ${highlightBrowse ? "nav-pill-highlight" : ""}
           `}
