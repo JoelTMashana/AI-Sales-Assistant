@@ -2,7 +2,6 @@
 
 import { ProductListingGrid } from "./components/product-listing-grid";
 import { ChatSection } from "./components/chat-section";
-import { VoicePanel } from "./components/voice-panel";
 import { ProductOverlay } from "./components/product-overlay";
 import { TryOnOverlay } from "./components/try-on-overlay";
 import { Toast } from "./components/toast";
@@ -12,14 +11,9 @@ import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
-  const [activePanel, setActivePanel] = useState<"shop" | "chat" | "voice">(
-    "voice"
-  );
+  const [activePanel, setActivePanel] = useState<"shop" | "chat">("chat");
   const [highlightBrowse, setHighlightBrowse] = useState(false);
-  const [isVoiceSpeaking, setIsVoiceSpeaking] = useState(false);
-  const [hasVoiceAwakened, setHasVoiceAwakened] = useState(false);
   const hasHighlightedRef = useRef(false);
-  const pendingHighlightRef = useRef(false);
   const highlightDelayRef = useRef<number | null>(null);
   const highlightHideRef = useRef<number | null>(null);
   const handleCloseClick = () => {
@@ -31,7 +25,7 @@ export default function Home() {
       typeof window !== "undefined" &&
       window.matchMedia("(max-width: 1399px)").matches;
 
-    if (isTabletOrSmaller) setActivePanel("voice");
+    if (isTabletOrSmaller) setActivePanel("chat");
   }, []);
 
   useEffect(() => {
@@ -73,22 +67,8 @@ export default function Home() {
   useEffect(() => {
     if (!shoppingAssistantController.lastSearchFromChatAt) return;
     if (hasHighlightedRef.current) return;
-
-    if (isVoiceSpeaking) {
-      pendingHighlightRef.current = true;
-      return;
-    }
-
     queueHighlight();
-  }, [isVoiceSpeaking, shoppingAssistantController.lastSearchFromChatAt]);
-
-  useEffect(() => {
-    if (isVoiceSpeaking) return;
-    if (!pendingHighlightRef.current) return;
-
-    pendingHighlightRef.current = false;
-    queueHighlight();
-  }, [isVoiceSpeaking]);
+  }, [shoppingAssistantController.lastSearchFromChatAt]);
 
   useEffect(() => {
     return () => {
@@ -159,24 +139,9 @@ export default function Home() {
       </div>
       <div
         className={`${
-          activePanel === "chat" || activePanel === "voice" ? "block" : "hidden"
+          activePanel === "chat" ? "block" : "hidden"
         } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
       >
-        <div
-          className={`${
-            activePanel === "voice" ? "block" : "hidden"
-          } min-[1400px]:hidden`}
-        >
-          <VoicePanel
-            onTranscript={(text) => {
-              if (!text.trim()) return;
-              shoppingAssistantController.sendChat(text);
-            }}
-            onSpeakingChange={setIsVoiceSpeaking}
-            hasAwakened={hasVoiceAwakened}
-            onAwakenComplete={() => setHasVoiceAwakened(true)}
-          />
-        </div>
         <div
           className={`${
             activePanel === "chat" ? "block" : "hidden"

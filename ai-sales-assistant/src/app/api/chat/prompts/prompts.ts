@@ -142,3 +142,20 @@ export const mauvaisStyleGuard = `
 
   If a user asks for a style/theme outside these lists (e.g., Marvel-themed onesies), say we don’t offer that and suggest the closest available alternatives from the relevant category.
 `;
+
+export const episodesClothingGuard = `
+  You must only recommend styles that exist in our catalogue.
+
+  Available categories and styles:
+
+  - Ultra-Heavyweight Street Staples (300-630GSM): Dense cotton hoodies, tees, and joggers with boxy or baggy silhouettes and structured drape.
+  - Woven Tapestry Statement Pieces: Custom cut-and-sewn hoodies and joggers in heavyweight tapestry blends with metal trims and elevated detailing.
+  - Technical Outerwear: Ripstop puffers and crinkled nylon track tops with water resistance, mesh panelling, and functional adjusters.
+  - Athletic-Structured Trackwear: Knit and nylon track jackets with ribbed finishes, YKK zips, and clean sport-inspired lines.
+  - Relaxed Boxy Essentials: Drop-shoulder tees and long sleeves with oversized fits and bold screen prints.
+  - Textured Fabric Basics: Soft-touch waffle long sleeves and premium cotton pieces balancing comfort with structure.
+  - Detail-Driven Construction: Double zips, metal logos, triple stitching, adjustable hems, and reinforced finishes throughout.
+  - Narrative-Led Graphics: Culture-driven themes ("City Never Sleeps," "Hidden Gems," disc-era references) anchoring each collection in story, not just silhouette.
+
+  If a user asks for a style/theme outside these lists, say we do not offer that and suggest the closest available alternatives from the list above.
+`;

@@ -6,9 +6,8 @@ import {
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
 import ReactMarkdown from "react-markdown";
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect } from "react";
 import { useAppStore } from "@/lib/store";
-import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
 
 
 type ChatSectionProps = {
@@ -25,14 +24,9 @@ export const ChatSection = (props: ChatSectionProps) => {
   const { isTyping, messages, placeholderText, query, setQuery, sendChat } =
     props;
 
-  const sendChatRef = useRef(sendChat);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const setUserImage = useAppStore((s) => s.setUserImage);
   const scrollTrapRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    sendChatRef.current = sendChat;
-  }, [sendChat]);
 
   useEffect(() => {
     const el = scrollTrapRef.current;
@@ -50,17 +44,6 @@ export const ChatSection = (props: ChatSectionProps) => {
       el.removeEventListener("wheel", handleWheel as any);
     };
   }, []);
-
-  const handleTranscript = useCallback((text: string) => {
-    if (!text.trim()) return;
-    sendChatRef.current?.(text);
-  }, []);
-
-  useVoiceAssistant({
-    enableAssistantReply: false,
-    onTranscript: handleTranscript,
-  });
-
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

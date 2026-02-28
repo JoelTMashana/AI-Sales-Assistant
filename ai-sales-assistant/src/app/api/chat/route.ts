@@ -4,7 +4,7 @@ import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { SystemMessage } from "@langchain/core/messages";
 import { 
   basePrompt,
-  mauvaisStyleGuard
+  episodesClothingGuard
 } from "./prompts/prompts";
 import { createSearchProductsTool } from "./tools/searchProducts";
 
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
     const toolsByName = { searchProducts };
 
-    const systemPrompt = basePrompt + mauvaisStyleGuard;
+    const systemPrompt = basePrompt + episodesClothingGuard;
 
     const systemMessages = [new SystemMessage(systemPrompt)];
 
