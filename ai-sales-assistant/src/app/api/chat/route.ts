@@ -14,6 +14,31 @@ import {
 } from "./prompts/prompts";
 import { createSearchProductsTool } from "./tools/searchProducts";
 
+const CHAT_ROUTE_DEBUG_PREFIX = "[api/chat]";
+const SEARCH_DEBUG_ENABLED =
+  process.env.SEARCH_DEBUG === "true" || process.env.SEARCH_DEBUG === "1";
+
+const debugLog = (...args: unknown[]) => {
+  if (SEARCH_DEBUG_ENABLED) {
+    console.log(...args);
+  }
+};
+
+const buildTraceId = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+const summarizeValueCounts = (values: unknown[]) => {
+  const counts: Record<string, number> = {};
+  for (const raw of values) {
+    const key = String(raw ?? "").trim().toLowerCase() || "<empty>";
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+
+  return Object.entries(counts)
+    .map(([value, count]) => ({ value, count }))
+    .sort((a, b) => b.count - a.count);
+};
+
 type ChatHistoryItem = {
   sender: string;
   message: string;
@@ -34,11 +59,21 @@ const curatorFewShotPrompt = new FewShotChatMessagePromptTemplate({
 const CHAT_MODEL = process.env.OPENAI_CHAT_MODEL || "gpt-4o";
 
 export async function POST(req: Request) {
+  const traceId = buildTraceId();
+  const startedAt = Date.now();
   const { message, history = [], productContext } = (await req.json()) as {
     message: string;
     history?: ChatHistoryItem[];
     productContext?: unknown;
   };
+
+  debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} request`, {
+    traceId,
+    message,
+    messageLength: typeof message === "string" ? message.length : null,
+    historyCount: history.length,
+    hasProductContext: Boolean(productContext),
+  });
 
   const llm = new ChatOpenAI({ modelName: CHAT_MODEL, temperature: 0.2 });
   const lastSearchResults: unknown[] = [];
@@ -101,16 +136,48 @@ export async function POST(req: Request) {
   const aiMessage = await llmWithTools.invoke(firstTurn);
 
   const toolCalls = aiMessage.tool_calls ?? [];
+  if (SEARCH_DEBUG_ENABLED) {
+    debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} first-llm-response`, {
+      traceId,
+      toolCallCount: toolCalls.length,
+      toolCalls: toolCalls.map((tc) => ({
+        id: tc.id,
+        name: tc.name,
+        args: tc.args,
+      })),
+      aiContentType: typeof aiMessage.content,
+    });
+  }
+
   if (toolCalls.length === 0 && !productContext) {
     const reply = typeof aiMessage.content === "string" ? aiMessage.content : "OK";
+    debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} no-tool-return`, {
+      traceId,
+      replyLength: typeof reply === "string" ? reply.length : null,
+      elapsedMs: Date.now() - startedAt,
+      resultsCount: lastSearchResults.length,
+    });
     return NextResponse.json({ reply, results: lastSearchResults });
   }
 
   const toolMessages = [];
   for (const tc of aiMessage.tool_calls ?? []) {
     const name = tc.name as keyof typeof toolsByName;
+    debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} invoking-tool`, {
+      traceId,
+      toolName: name,
+      toolCallId: tc.id,
+      toolArgs: tc.args,
+    });
     const toolMsg = await toolsByName[name].invoke(tc);
     toolMessages.push(toolMsg);
+    debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} tool-complete`, {
+      traceId,
+      toolName: name,
+      toolCallId: tc.id,
+      toolMessageType: typeof toolMsg,
+      currentResultsCount: lastSearchResults.length,
+    });
   }
 
   const aggregationInstruction = getAggregationInstruction(Boolean(productContext));
@@ -123,6 +190,29 @@ export async function POST(req: Request) {
 
   const finalResult: AIMessage = await llm.invoke(secondTurn);
   const reply = typeof finalResult.content === "string" ? finalResult.content : "OK";
+
+  if (SEARCH_DEBUG_ENABLED) {
+    debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} final-response`, {
+      traceId,
+      elapsedMs: Date.now() - startedAt,
+      replyLength: typeof reply === "string" ? reply.length : null,
+      resultsCount: lastSearchResults.length,
+      resultColorBreakdown: summarizeValueCounts(
+        lastSearchResults.map((r: any) => r?.option1_value)
+      ).slice(0, 10),
+      resultCategoryBreakdown: summarizeValueCounts(
+        lastSearchResults.map((r: any) => r?.category)
+      ).slice(0, 10),
+      topResults: lastSearchResults.slice(0, 6).map((r: any) => ({
+        id: r?.id,
+        title: r?.title,
+        category: r?.category,
+        color: r?.option1_value,
+        price: r?.price,
+        score: r?.score,
+      })),
+    });
+  }
 
   return NextResponse.json({
     reply,
