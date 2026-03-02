@@ -22,8 +22,6 @@
     position: fixed;
     inset: 0;
     background: rgba(17, 17, 17, 0.45);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     z-index: 2147483646;
   `;
   overlay.style.display = "none";

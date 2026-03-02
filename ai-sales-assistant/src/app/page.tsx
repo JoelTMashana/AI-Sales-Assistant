@@ -106,7 +106,7 @@ export default function Home() {
             flex flex-col relative
             h-[95vh] max-h-[95vh] w-full
             rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200
-            bg-white/90 shadow-sm
+            bg-white shadow-sm
             overflow-hidden
           "
         >

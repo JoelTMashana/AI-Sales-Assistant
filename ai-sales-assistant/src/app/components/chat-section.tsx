@@ -78,7 +78,7 @@ export const ChatSection = (props: ChatSectionProps) => {
               flex items-center justify-center
               w-8 h-8 rounded-full
               border border-neutral-200
-              bg-white/95 text-neutral-500
+              bg-white text-neutral-500
               hover:bg-neutral-50 hover:text-neutral-900
               shadow-sm text-sm
               cursor-pointer
@@ -87,7 +87,7 @@ export const ChatSection = (props: ChatSectionProps) => {
             ✕
           </button>
         {/* Rounded chat card */}
-        <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
+        <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden">
           <MainContainer style={{ height: "100%", width: "100%" }}>
             <ChatContainer>
               <MessageList autoScrollToBottom>

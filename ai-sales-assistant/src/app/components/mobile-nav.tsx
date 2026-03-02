@@ -19,7 +19,7 @@ export const MobileNav = ({
         min-[1400px]:hidden sticky top-3 z-40
         relative flex items-center
         rounded-t-2xl rounded-b-none border border-neutral-200
-        bg-white/95 px-4 py-3
+        bg-white px-4 py-3
         shadow-sm backdrop-blur
         mb-4
       "
