@@ -147,7 +147,7 @@ export function useShoppingAssistantController() {
 
     const welcome = {
       message:
-        "I’m your stylist. Tell me the look and I’ll curate it. Upload a selfie any time to see it on you",
+        "Tell me the look and I’ll curate it.",
       sentTime: new Date().toISOString(),
       sender: "AI Assistant",
       direction: "incoming",
