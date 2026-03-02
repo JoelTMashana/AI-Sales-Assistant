@@ -23,6 +23,7 @@
     inset: 0;
     background: rgba(17, 17, 17, 0.45);
     z-index: 2147483646;
+    backdrop-filter: blur(12px);
   `;
   overlay.style.display = "none";
 
