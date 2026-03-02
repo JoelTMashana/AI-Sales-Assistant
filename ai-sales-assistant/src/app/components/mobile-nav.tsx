@@ -30,6 +30,7 @@ export const MobileNav = ({
           type="button"
           onClick={() => setActivePanel("chat")}
           className={`
+            uppercase
             inline-flex items-center justify-center
             h-8 w-16 px-1 text-xs font-medium
             border-b-2 transition-colors
@@ -47,6 +48,7 @@ export const MobileNav = ({
           type="button"
           onClick={() => setActivePanel("shop")}
           className={`
+            uppercase
             inline-flex items-center justify-center
             h-8 w-16 px-1 text-xs font-medium
             border-b-2 transition-colors

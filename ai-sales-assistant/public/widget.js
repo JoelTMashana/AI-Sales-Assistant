@@ -52,10 +52,10 @@
     /* Aurora orb bubble */
     #ai-assistant-bubble {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 56px;
-      height: 56px;
+      bottom: 20px;
+      right: 6px;
+      width: 50px;
+      height: 50px;
       border-radius: 9999px;
       cursor: pointer;
       z-index: 2147483647;
