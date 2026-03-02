@@ -17,11 +17,14 @@ export async function searchProductsCore(query) {
 
     const [queryVector] = await embeddings.embedDocuments([query]);
     const { categories, maxPrice } = parseFilters(query);
-    const vectorLimit = maxPrice !== null ? 50 : 10;
+    const vectorLimit = 18;
 
     const filter: any = {};
     if (categories.length > 0) {
       filter.category = { $in: categories };
+    }
+    if (maxPrice !== null) {
+      filter.price = { $lte: maxPrice };
     }
 
     const pipeline: any[] = [
@@ -60,19 +63,7 @@ export async function searchProductsCore(query) {
       .aggregate(pipeline)
       .toArray();
 
-    const filteredResults =
-      maxPrice === null
-        ? results.slice(0, 10)
-        : results
-            .filter((product: any) => {
-              const numericPrice = Number(
-                String(product?.price ?? "").replace(/[^0-9.]/g, "")
-              );
-              return Number.isFinite(numericPrice) && numericPrice <= maxPrice;
-            })
-            .slice(0, 10);
-
-      return { results: filteredResults };
+      return { results };
 }
 
 const parseFilters = (query) => {
