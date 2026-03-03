@@ -29,13 +29,6 @@ export const ProductListingGrid = ({
           </div>
         </div>
       )}
-      {userImage && (
-        <div className="px-3 sm:px-6 pt-3 sm:hidden">
-          <div className="uppercase text-xs text-white text-center rounded-md border border-gray-200 bg-black px-3 py-2">
-            Free shipping on orders over £100
-          </div>
-        </div>
-      )}
       {isLoading ? (
         <div className={`${gridBase} animate-fadeIn`}>
           {Array.from({ length: 9 }).map((_, i) => (
