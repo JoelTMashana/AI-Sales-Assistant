@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { brandConfig } from "@/config/brand-config";
 
 type Product = any;
 
@@ -112,7 +113,10 @@ export function useShoppingAssistantController() {
   };
 
   const loadInitialProducts = async () => {
-    const queries = ["hoodies", "tees", "trousers"];
+    const queries =
+      brandConfig.defaultSearchQueries.length > 0
+        ? brandConfig.defaultSearchQueries
+        : ["hoodies", "tees", "trousers"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
     try {
@@ -146,8 +150,7 @@ export function useShoppingAssistantController() {
     await sleep(300);
 
     const welcome = {
-      message:
-        "Tell me the look, I’ll curate it, then you can try it on.",
+      message: brandConfig.welcomeMessage,
       sentTime: new Date().toISOString(),
       sender: "AI Assistant",
       direction: "incoming",
@@ -354,8 +357,8 @@ export function useShoppingAssistantController() {
   };
 
   const typingTextByMode: Record<string, string> = {
-    search: "Working on your request…",
-    "try-on": "Working on your request…",
+    search: "Working on your requestâ€¦",
+    "try-on": "Working on your requestâ€¦",
   };
 
   const placeholderByMode: Record<string, string> = {
@@ -403,3 +406,4 @@ export function useShoppingAssistantController() {
     handleCloseTryOnOverlay,
   };
 }
+
