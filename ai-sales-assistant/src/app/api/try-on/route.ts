@@ -1,10 +1,26 @@
 // app/api/try-on-gemini/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
+import { ObjectId } from "mongodb";
+import clientPromise from "@/lib/mongodb";
+import { findUserBySessionFromRequest } from "@/lib/auth";
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY!,
 });
+
+const DEFAULT_WEEKLY_LIMIT = Number(process.env.BETA_TRYON_WEEKLY_LIMIT ?? 10);
+
+type WeeklyCreditsDoc = {
+  _id?: ObjectId;
+  userId: ObjectId;
+  weekKey: string;
+  limit: number;
+  used: number;
+  remaining: number;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 async function fetchAsBase64(url: string) {
   const res = await fetch(url);
@@ -13,8 +29,90 @@ async function fetchAsBase64(url: string) {
   return buffer.toString("base64");
 }
 
+const toIsoWeekKey = (date = new Date()) => {
+  const d = new Date(
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+  );
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const week = Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+};
+
+async function consumeWeeklyTryOnCredit(userId: ObjectId) {
+  const client = await clientPromise;
+  const db = client.db("store");
+  const weeklyCredits = db.collection<WeeklyCreditsDoc>("weekly_credits");
+  const now = new Date();
+  const weekKey = toIsoWeekKey(now);
+
+  await weeklyCredits.updateOne(
+    { userId, weekKey },
+    {
+      $setOnInsert: {
+        userId,
+        weekKey,
+        limit: DEFAULT_WEEKLY_LIMIT,
+        used: 0,
+        remaining: DEFAULT_WEEKLY_LIMIT,
+        createdAt: now,
+      },
+      $set: {
+        updatedAt: now,
+      },
+    },
+    { upsert: true }
+  );
+
+  const consumed = await weeklyCredits.findOneAndUpdate(
+    {
+      userId,
+      weekKey,
+      remaining: { $gt: 0 },
+    },
+    {
+      $inc: {
+        used: 1,
+        remaining: -1,
+      },
+      $set: {
+        updatedAt: new Date(),
+      },
+    },
+    { returnDocument: "after" }
+  );
+
+  if (!consumed) {
+    return {
+      ok: false,
+      weekKey,
+      limit: DEFAULT_WEEKLY_LIMIT,
+      used: DEFAULT_WEEKLY_LIMIT,
+      remaining: 0,
+    };
+  }
+
+  const limit = typeof consumed.limit === "number" ? consumed.limit : DEFAULT_WEEKLY_LIMIT;
+  const used = typeof consumed.used === "number" ? consumed.used : 0;
+  const remaining = typeof consumed.remaining === "number" ? consumed.remaining : 0;
+
+  return {
+    ok: true,
+    weekKey,
+    limit,
+    used,
+    remaining,
+  };
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const sessionState = await findUserBySessionFromRequest(req);
+    if (!sessionState) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const formData = await req.formData();
 
     const userImage = formData.get("userImage");
@@ -34,6 +132,48 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const hasGarmentFile =
+      garmentImage instanceof File &&
+      garmentImage.size > 0 &&
+      garmentImage.type?.startsWith("image/");
+    const garmentImageUrl =
+      typeof garmentImageUrlEntry === "string" ? garmentImageUrlEntry.trim() : "";
+    const hasGarmentUrl = garmentImageUrl.length > 0;
+    const garmentFile = hasGarmentFile ? (garmentImage as File) : null;
+
+    if (!hasGarmentFile && !hasGarmentUrl) {
+      return NextResponse.json(
+        { error: "Missing garment image input." },
+        { status: 400 }
+      );
+    }
+
+    if (hasGarmentUrl) {
+      const garmentUrlError = validateGarmentUrl(garmentImageUrl);
+      if (garmentUrlError) {
+        return NextResponse.json(
+          { error: garmentUrlError },
+          { status: 400 }
+        );
+      }
+    }
+
+    const creditState = await consumeWeeklyTryOnCredit(sessionState.user._id);
+    if (!creditState.ok) {
+      return NextResponse.json(
+        {
+          error: "No try-on credits left this week.",
+          credits: {
+            weekKey: creditState.weekKey,
+            limit: creditState.limit,
+            used: creditState.used,
+            remaining: creditState.remaining,
+          },
+        },
+        { status: 403 }
+      );
+    }
+
     // Convert selfie file to base64
     const selfieArrayBuffer = await userImage.arrayBuffer();
     const selfieB64 = Buffer.from(selfieArrayBuffer).toString("base64");
@@ -41,26 +181,12 @@ export async function POST(req: NextRequest) {
     let garmentB64 = "";
     let garmentMimeType = "image/jpeg";
 
-    if (
-      garmentImage instanceof File &&
-      garmentImage.size > 0 &&
-      garmentImage.type?.startsWith("image/")
-    ) {
-      const garmentArrayBuffer = await garmentImage.arrayBuffer();
+    if (garmentFile) {
+      const garmentArrayBuffer = await garmentFile.arrayBuffer();
       garmentB64 = Buffer.from(garmentArrayBuffer).toString("base64");
-      garmentMimeType = garmentImage.type || "image/jpeg";
-    } else if (
-      typeof garmentImageUrlEntry === "string" &&
-      garmentImageUrlEntry.trim().length > 0
-    ) {
-      const garmentUrlError = validateGarmentUrl(garmentImageUrlEntry);
-      if (garmentUrlError) {
-        return NextResponse.json(
-          { error: garmentUrlError },
-          { status: 400 }
-        );
-      }
-      garmentB64 = await fetchAsBase64(garmentImageUrlEntry);
+      garmentMimeType = garmentFile.type || "image/jpeg";
+    } else if (hasGarmentUrl) {
+      garmentB64 = await fetchAsBase64(garmentImageUrl);
     } else {
       return NextResponse.json(
         { error: "Missing garment image input." },

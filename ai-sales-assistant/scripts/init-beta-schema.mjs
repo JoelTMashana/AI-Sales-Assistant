@@ -90,6 +90,20 @@ const run = async () => {
     const weeklyCredits = db.collection("weekly_credits");
     const tryOnEvents = db.collection("tryon_events");
 
+    // Remove legacy store-scoped weekly credits index.
+    try {
+      await weeklyCredits.dropIndex("uq_weekly_credits_user_store_week");
+    } catch {
+      // Ignore "index not found" errors to keep script idempotent.
+    }
+
+    // Replace legacy non-unique user/week index with unique index.
+    try {
+      await weeklyCredits.dropIndex("idx_weekly_credits_user_week");
+    } catch {
+      // Ignore "index not found" errors to keep script idempotent.
+    }
+
     const indexes = [];
     indexes.push({
       collection: "users",
@@ -122,15 +136,8 @@ const run = async () => {
     indexes.push({
       collection: "weekly_credits",
       index: await weeklyCredits.createIndex(
-        { userId: 1, storeId: 1, weekKey: 1 },
-        { unique: true, name: "uq_weekly_credits_user_store_week" }
-      ),
-    });
-    indexes.push({
-      collection: "weekly_credits",
-      index: await weeklyCredits.createIndex(
         { userId: 1, weekKey: 1 },
-        { name: "idx_weekly_credits_user_week" }
+        { unique: true, name: "uq_weekly_credits_user_week" }
       ),
     });
     indexes.push({
