@@ -8,6 +8,7 @@ type MobileNavProps = {
   chatLabel?: string;
   shopLabel?: string;
   loginLabel?: string;
+  showShopTab?: boolean;
   showClose?: boolean;
   showOnDesktop?: boolean;
 };
@@ -20,6 +21,7 @@ export const MobileNav = ({
   chatLabel = "Style",
   shopLabel = "Explore",
   loginLabel,
+  showShopTab = true,
   showClose = true,
   showOnDesktop = false,
 }: MobileNavProps) => {
@@ -55,25 +57,27 @@ export const MobileNav = ({
         >
           {chatLabel}
         </button>
-        <button
-          type="button"
-          onClick={() => setActivePanel("shop")}
-          className={`
-            uppercase
-            inline-flex items-center justify-center
-            h-8 w-16 px-1 text-xs font-medium
-            border-b-2 transition-colors
-            focus:outline-none focus:ring-0
-            ${
-              activePanel === "shop"
-                ? "border-neutral-900 text-neutral-900"
-                : "border-transparent text-neutral-500 hover:text-neutral-800"
-            }
-            ${highlightBrowse ? "nav-pill-highlight" : ""}
-          `}
-        >
-          {shopLabel}
-        </button>
+        {showShopTab && (
+          <button
+            type="button"
+            onClick={() => setActivePanel("shop")}
+            className={`
+              uppercase
+              inline-flex items-center justify-center
+              h-8 w-16 px-1 text-xs font-medium
+              border-b-2 transition-colors
+              focus:outline-none focus:ring-0
+              ${
+                activePanel === "shop"
+                  ? "border-neutral-900 text-neutral-900"
+                  : "border-transparent text-neutral-500 hover:text-neutral-800"
+              }
+              ${highlightBrowse ? "nav-pill-highlight" : ""}
+            `}
+          >
+            {shopLabel}
+          </button>
+        )}
         {loginLabel && (
           <button
             type="button"

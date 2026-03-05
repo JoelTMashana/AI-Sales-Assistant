@@ -2,7 +2,21 @@
 
 import { MobileNav } from "@/app/components/mobile-nav";
 import { TryOnGeneratorCard } from "@/app/components/try-on-generator-card";
-import { FormEvent, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
+
+type MePayload = {
+  user: {
+    id: string;
+    email: string;
+    status: string;
+  };
+  credits: {
+    weekKey: string;
+    limit: number;
+    used: number;
+    remaining: number;
+  };
+};
 
 export default function BetaPage() {
   const [activePanel, setActivePanel] = useState<"shop" | "chat" | "login">("chat");
@@ -12,6 +26,34 @@ export default function BetaPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authSuccess, setAuthSuccess] = useState<string | null>(null);
+  const [profile, setProfile] = useState<MePayload | null>(null);
+
+  const loadProfile = useCallback(async () => {
+    try {
+      const res = await fetch("/api/me");
+      if (!res.ok) {
+        setProfile(null);
+        return null;
+      }
+
+      const payload = (await res.json()) as MePayload;
+      setProfile(payload);
+      return payload;
+    } catch {
+      setProfile(null);
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadProfile();
+  }, [loadProfile]);
+
+  useEffect(() => {
+    if (!profile && activePanel === "shop") {
+      setActivePanel("chat");
+    }
+  }, [profile, activePanel]);
 
   const handleAuthSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -58,6 +100,7 @@ export default function BetaPage() {
       }
 
       setPassword("");
+      await loadProfile();
       setAuthSuccess(
         authMode === "register"
           ? "Account created and signed in."
@@ -70,6 +113,32 @@ export default function BetaPage() {
       setIsSubmitting(false);
     }
   };
+
+  const handleLogout = async () => {
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setAuthError(null);
+    setAuthSuccess(null);
+
+    try {
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      if (!res.ok) {
+        setAuthError("Unable to log out right now.");
+        return;
+      }
+
+      setProfile(null);
+      setAuthSuccess("Signed out successfully.");
+      setActivePanel("chat");
+    } catch {
+      setAuthError("Network error while logging out.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const isAuthenticated = Boolean(profile?.user?.id);
 
   return (
     <main
@@ -86,7 +155,8 @@ export default function BetaPage() {
         highlightBrowse={false}
         chatLabel="Try-on"
         shopLabel="History"
-        loginLabel="Login"
+        loginLabel={isAuthenticated ? "Profile" : "Login"}
+        showShopTab={isAuthenticated}
         showClose={false}
         showOnDesktop
       />
@@ -120,81 +190,115 @@ export default function BetaPage() {
             <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
               <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden p-4 sm:p-5">
                 <div className="h-full flex flex-col">
-                  <h2 className="text-lg font-semibold text-neutral-900">Login</h2>
-                  <p className="mt-1 text-xs text-neutral-600">
-                    Create an account or sign in to use try-on credits.
-                  </p>
+                  {isAuthenticated ? (
+                    <>
+                      <h2 className="text-lg font-semibold text-neutral-900">Profile</h2>
+                      <p className="mt-1 text-xs text-neutral-600">
+                        Signed in as {profile?.user.email}
+                      </p>
 
-                  <div className="mt-4 grid grid-cols-2 rounded-xl border border-neutral-200 p-1">
-                    <button
-                      type="button"
-                      onClick={() => setAuthMode("login")}
-                      className={`h-9 rounded-lg text-xs font-semibold transition-colors ${
-                        authMode === "login"
-                          ? "bg-neutral-900 text-white"
-                          : "text-neutral-700 hover:bg-neutral-100"
-                      }`}
-                    >
-                      Login
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAuthMode("register")}
-                      className={`h-9 rounded-lg text-xs font-semibold transition-colors ${
-                        authMode === "register"
-                          ? "bg-neutral-900 text-white"
-                          : "text-neutral-700 hover:bg-neutral-100"
-                      }`}
-                    >
-                      Register
-                    </button>
-                  </div>
+                      <div className="mt-4 rounded-xl border border-neutral-200 p-3">
+                        <p className="text-xs text-neutral-600">Credits this week</p>
+                        <p className="mt-1 text-sm font-semibold text-neutral-900">
+                          {profile?.credits.remaining} / {profile?.credits.limit} remaining
+                        </p>
+                        <p className="mt-1 text-[11px] text-neutral-500">
+                          Week: {profile?.credits.weekKey}
+                        </p>
+                      </div>
 
-                  <form onSubmit={handleAuthSubmit} className="mt-4 flex flex-col gap-3">
-                    <label className="text-xs font-medium text-neutral-700">
-                      Email
-                      <input
-                        type="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        className="mt-1 h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
-                        placeholder="you@example.com"
-                        required
-                      />
-                    </label>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        disabled={isSubmitting}
+                        className={`mt-4 h-10 rounded-lg text-sm font-semibold transition-colors ${
+                          isSubmitting
+                            ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
+                            : "bg-neutral-900 text-white hover:bg-neutral-800"
+                        }`}
+                      >
+                        {isSubmitting ? "Please wait..." : "Logout"}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <h2 className="text-lg font-semibold text-neutral-900">Login</h2>
+                      <p className="mt-1 text-xs text-neutral-600">
+                        Create an account or sign in to use try-on credits.
+                      </p>
 
-                    <label className="text-xs font-medium text-neutral-700">
-                      Password
-                      <input
-                        type="password"
-                        autoComplete={
-                          authMode === "register" ? "new-password" : "current-password"
-                        }
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        className="mt-1 h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
-                        placeholder="At least 8 characters"
-                        required
-                      />
-                    </label>
+                      <div className="mt-4 grid grid-cols-2 rounded-xl border border-neutral-200 p-1">
+                        <button
+                          type="button"
+                          onClick={() => setAuthMode("login")}
+                          className={`h-9 rounded-lg text-xs font-semibold transition-colors ${
+                            authMode === "login"
+                              ? "bg-neutral-900 text-white"
+                              : "text-neutral-700 hover:bg-neutral-100"
+                          }`}
+                        >
+                          Login
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setAuthMode("register")}
+                          className={`h-9 rounded-lg text-xs font-semibold transition-colors ${
+                            authMode === "register"
+                              ? "bg-neutral-900 text-white"
+                              : "text-neutral-700 hover:bg-neutral-100"
+                          }`}
+                        >
+                          Register
+                        </button>
+                      </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className={`h-10 rounded-lg text-sm font-semibold transition-colors ${
-                        isSubmitting
-                          ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
-                          : "bg-neutral-900 text-white hover:bg-neutral-800"
-                      }`}
-                    >
-                      {isSubmitting
-                        ? "Please wait..."
-                        : authMode === "register"
-                        ? "Create account"
-                        : "Sign in"}
-                    </button>
-                  </form>
+                      <form onSubmit={handleAuthSubmit} className="mt-4 flex flex-col gap-3">
+                        <label className="text-xs font-medium text-neutral-700">
+                          Email
+                          <input
+                            type="email"
+                            autoComplete="email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                            className="mt-1 h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                            placeholder="you@example.com"
+                            required
+                          />
+                        </label>
+
+                        <label className="text-xs font-medium text-neutral-700">
+                          Password
+                          <input
+                            type="password"
+                            autoComplete={
+                              authMode === "register" ? "new-password" : "current-password"
+                            }
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
+                            className="mt-1 h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                            placeholder="At least 8 characters"
+                            required
+                          />
+                        </label>
+
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className={`h-10 rounded-lg text-sm font-semibold transition-colors ${
+                            isSubmitting
+                              ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
+                              : "bg-neutral-900 text-white hover:bg-neutral-800"
+                          }`}
+                        >
+                          {isSubmitting
+                            ? "Please wait..."
+                            : authMode === "register"
+                            ? "Create account"
+                            : "Sign in"}
+                        </button>
+                      </form>
+                    </>
+                  )}
 
                   {authError && (
                     <p className="mt-3 text-xs text-red-600">{authError}</p>
