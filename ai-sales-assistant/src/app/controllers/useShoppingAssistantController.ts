@@ -53,6 +53,7 @@ export function useShoppingAssistantController() {
     isTyping, setIsTyping,
     mode, setMode,
     isTryingOn,
+    setUserImage,
   } = useAppStore();
 
   const initialLoadRef = useRef(true);
@@ -377,6 +378,7 @@ export function useShoppingAssistantController() {
     isTryingOn,
     mode,
     setMode,
+    setUserImage,
     visibleResults,
     incomingResults,
     isTransitioning,

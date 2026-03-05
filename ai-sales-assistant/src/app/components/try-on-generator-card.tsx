@@ -1,0 +1,229 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { TryOnOverlay } from "@/app/components/try-on-overlay";
+
+export const TryOnGeneratorCard = () => {
+  const [selfieImage, setSelfieImage] = useState<File | null>(null);
+  const [garmentImage, setGarmentImage] = useState<File | null>(null);
+  const [selfiePreviewUrl, setSelfiePreviewUrl] = useState<string | null>(null);
+  const [garmentPreviewUrl, setGarmentPreviewUrl] = useState<string | null>(null);
+  const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
+  const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [statusKind, setStatusKind] = useState<"error" | "success" | null>(null);
+  const selfieInputRef = useRef<HTMLInputElement | null>(null);
+  const garmentInputRef = useRef<HTMLInputElement | null>(null);
+
+  const canGenerate = Boolean(selfieImage && garmentImage) && !isGenerating;
+  const canViewTryOn = Boolean(tryOnBlob);
+
+  const clearSelfieImage = () => {
+    setSelfieImage(null);
+    if (selfieInputRef.current) {
+      selfieInputRef.current.value = "";
+    }
+  };
+
+  const clearGarmentImage = () => {
+    setGarmentImage(null);
+    if (garmentInputRef.current) {
+      garmentInputRef.current.value = "";
+    }
+  };
+
+  useEffect(() => {
+    if (!selfieImage) {
+      setSelfiePreviewUrl(null);
+      return;
+    }
+
+    const nextUrl = URL.createObjectURL(selfieImage);
+    setSelfiePreviewUrl(nextUrl);
+
+    return () => URL.revokeObjectURL(nextUrl);
+  }, [selfieImage]);
+
+  useEffect(() => {
+    if (!garmentImage) {
+      setGarmentPreviewUrl(null);
+      return;
+    }
+
+    const nextUrl = URL.createObjectURL(garmentImage);
+    setGarmentPreviewUrl(nextUrl);
+
+    return () => URL.revokeObjectURL(nextUrl);
+  }, [garmentImage]);
+
+  const handleGenerate = async () => {
+    if (!selfieImage || !garmentImage || isGenerating) {
+      return;
+    }
+
+    setIsGenerating(true);
+    setStatusKind(null);
+    setStatusMessage(null);
+    setIsOverlayOpen(false);
+
+    try {
+      const formData = new FormData();
+      formData.append("userImage", selfieImage);
+      formData.append("garmentImage", garmentImage);
+      formData.append("garmentPrompt", "Uploaded garment reference image");
+
+      const res = await fetch("/api/try-on", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) {
+        let errorMessage = "Try-on failed. Please try again.";
+        try {
+          const data = await res.json();
+          if (typeof data?.error === "string" && data.error.length > 0) {
+            errorMessage = data.error;
+          }
+        } catch {
+          // Ignore parse errors and use fallback error message
+        }
+
+        setStatusKind("error");
+        setStatusMessage(errorMessage);
+        return;
+      }
+
+      const blob = await res.blob();
+      setTryOnBlob(blob);
+      setStatusKind("success");
+      setStatusMessage("Try-on generated successfully.");
+    } catch (error) {
+      console.error("Try-on request failed:", error);
+      setStatusKind("error");
+      setStatusMessage("Network error while generating try-on.");
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  return (
+    <section className="w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
+      <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
+        <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden p-4 sm:p-5">
+          <div className="h-full flex flex-col">
+            <div className="flex flex-col items-center gap-3">
+              <label className="relative w-[86%] max-w-[380px] aspect-square rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-neutral-700 flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-neutral-100 transition-colors overflow-hidden">
+                <input
+                  ref={selfieInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => setSelfieImage(e.target.files?.[0] ?? null)}
+                />
+                {selfiePreviewUrl ? (
+                  <>
+                    <div
+                      className="absolute inset-0 bg-center bg-cover pointer-events-none"
+                      style={{ backgroundImage: `url('${selfiePreviewUrl}')` }}
+                    />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        clearSelfieImage();
+                      }}
+                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
+                      aria-label="Remove selfie image"
+                    >
+                      X
+                    </button>
+                  </>
+                ) : (
+                  "Upload selfie"
+                )}
+              </label>
+
+              <label className="relative w-[86%] max-w-[380px] aspect-square rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-neutral-700 flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-neutral-100 transition-colors overflow-hidden">
+                <input
+                  ref={garmentInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => setGarmentImage(e.target.files?.[0] ?? null)}
+                />
+                {garmentPreviewUrl ? (
+                  <>
+                    <div
+                      className="absolute inset-0 bg-center bg-cover pointer-events-none"
+                      style={{ backgroundImage: `url('${garmentPreviewUrl}')` }}
+                    />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        clearGarmentImage();
+                      }}
+                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
+                      aria-label="Remove garment image"
+                    >
+                      X
+                    </button>
+                  </>
+                ) : (
+                  "Upload garment reference image"
+                )}
+              </label>
+            </div>
+
+            <div className="mt-auto w-full">
+              <div className="flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={handleGenerate}
+                  disabled={!canGenerate}
+                  className={`w-full h-11 rounded-xl text-sm font-semibold transition-colors ${
+                    canGenerate
+                      ? "bg-neutral-900 text-white hover:bg-neutral-800"
+                      : "bg-neutral-200 text-neutral-500 cursor-not-allowed"
+                  }`}
+                >
+                  {isGenerating ? "Generating..." : "Generate"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsOverlayOpen(true)}
+                  disabled={!canViewTryOn}
+                  className={`w-full h-11 rounded-xl text-sm font-semibold transition-colors ${
+                    canViewTryOn
+                      ? "border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-50"
+                      : "border border-neutral-200 bg-neutral-100 text-neutral-400 cursor-not-allowed"
+                  }`}
+                >
+                  View try on
+                </button>
+              </div>
+              {statusMessage && (
+                <p
+                  className={`mt-2 text-xs text-center ${
+                    statusKind === "error" ? "text-red-600" : "text-green-700"
+                  }`}
+                >
+                  {statusMessage}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <TryOnOverlay
+          open={isOverlayOpen}
+          imageBlob={tryOnBlob}
+          onClose={() => setIsOverlayOpen(false)}
+        />
+      </div>
+    </section>
+  );
+};

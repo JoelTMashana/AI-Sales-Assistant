@@ -7,7 +7,6 @@ import {
 } from "@chatscope/chat-ui-kit-react";
 import ReactMarkdown from "react-markdown";
 import { useRef, useEffect } from "react";
-import { useAppStore } from "@/lib/store";
 
 
 type ChatSectionProps = {
@@ -17,6 +16,7 @@ type ChatSectionProps = {
   query: string;
   setQuery: (val: string) => void;
   sendChat: (message?: string) => void;
+  onAttachImage?: (file: File) => void;
   onClose?: () => void;
 };
 
@@ -25,7 +25,6 @@ export const ChatSection = (props: ChatSectionProps) => {
     props;
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const setUserImage = useAppStore((s) => s.setUserImage);
   const scrollTrapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -47,7 +46,7 @@ export const ChatSection = (props: ChatSectionProps) => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) setUserImage(file);
+    if (file) props.onAttachImage?.(file);
   };
 
   const handleCloseClick =

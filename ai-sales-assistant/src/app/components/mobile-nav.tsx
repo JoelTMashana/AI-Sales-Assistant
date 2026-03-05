@@ -4,7 +4,10 @@ type MobileNavProps = {
   activePanel: "shop" | "chat";
   setActivePanel: (panel: "shop" | "chat") => void;
   highlightBrowse: boolean;
-  onClose: () => void;
+  onClose?: () => void;
+  chatLabel?: string;
+  shopLabel?: string;
+  showClose?: boolean;
 };
 
 export const MobileNav = ({
@@ -12,6 +15,9 @@ export const MobileNav = ({
   setActivePanel,
   highlightBrowse,
   onClose,
+  chatLabel = "Style",
+  shopLabel = "Explore",
+  showClose = true,
 }: MobileNavProps) => {
   return (
     <nav
@@ -42,7 +48,7 @@ export const MobileNav = ({
             }
           `}
         >
-          Style
+          {chatLabel}
         </button>
         <button
           type="button"
@@ -61,27 +67,29 @@ export const MobileNav = ({
             ${highlightBrowse ? "nav-pill-highlight" : ""}
           `}
         >
-          Explore
+          {shopLabel}
         </button>
-        <button
-          type="button"
-          onClick={onClose}
-          className="
-            absolute right-4
-            flex items-center justify-center
-            w-8 h-8 rounded-full
-            border border-neutral-200
-            bg-white text-neutral-600
-            hover:bg-neutral-50 hover:text-neutral-900
-            shadow-sm text-sm transition
-            focus:outline-none focus:ring-2 focus:ring-neutral-300
-            active:translate-y-[1px]
-            cursor-pointer
-          "
-          aria-label="Close"
-        >
-          ✕
-        </button>
+        {showClose && onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="
+              absolute right-4
+              flex items-center justify-center
+              w-8 h-8 rounded-full
+              border border-neutral-200
+              bg-white text-neutral-600
+              hover:bg-neutral-50 hover:text-neutral-900
+              shadow-sm text-sm transition
+              focus:outline-none focus:ring-2 focus:ring-neutral-300
+              active:translate-y-[1px]
+              cursor-pointer
+            "
+            aria-label="Close"
+          >
+            X
+          </button>
+        )}
       </div>
     </nav>
   );

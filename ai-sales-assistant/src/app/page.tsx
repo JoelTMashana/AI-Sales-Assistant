@@ -154,6 +154,7 @@ export default function Home() {
             query={shoppingAssistantController.query}
             setQuery={shoppingAssistantController.setQuery}
             sendChat={shoppingAssistantController.sendChat}
+            onAttachImage={shoppingAssistantController.setUserImage}
             onClose={handleCloseClick}
           />
         </div>

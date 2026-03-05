@@ -18,12 +18,10 @@ export async function POST(req: NextRequest) {
     const formData = await req.formData();
 
     const userImage = formData.get("userImage");
+    const garmentImage = formData.get("garmentImage");
     const garmentImageUrlEntry = formData.get("garmentImageUrl");
     const garmentPrompt =
       (formData.get("garmentPrompt") as string | null) ?? "Clothing item";
-
-    console.log('garmentImageUrlEntry: ', garmentImageUrlEntry);
-    console.log('type: ', typeof garmentImageUrlEntry);
 
     if (
       !(userImage instanceof File) ||
@@ -36,30 +34,39 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Narrow garmentImageUrl to a string otherwise type script screams
-    if (!garmentImageUrlEntry || typeof garmentImageUrlEntry !== "string") {
-      return NextResponse.json(
-        { error: "Missing garmentImageUrl" },
-        { status: 400 }
-      );
-    }
-
-    const garmentImageUrl = garmentImageUrlEntry;
-
-    // const garmentUrlError = validateGarmentUrl(garmentImageUrl);
-    // if (garmentUrlError) {
-    //   return NextResponse.json(
-    //     { error: garmentUrlError },
-    //     { status: 400 }
-    //   );
-    // }
-
     // Convert selfie file to base64
     const selfieArrayBuffer = await userImage.arrayBuffer();
     const selfieB64 = Buffer.from(selfieArrayBuffer).toString("base64");
 
-    // Fetch garment image (URL) and convert to base64
-    const garmentB64 = await fetchAsBase64(garmentImageUrl);
+    let garmentB64 = "";
+    let garmentMimeType = "image/jpeg";
+
+    if (
+      garmentImage instanceof File &&
+      garmentImage.size > 0 &&
+      garmentImage.type?.startsWith("image/")
+    ) {
+      const garmentArrayBuffer = await garmentImage.arrayBuffer();
+      garmentB64 = Buffer.from(garmentArrayBuffer).toString("base64");
+      garmentMimeType = garmentImage.type || "image/jpeg";
+    } else if (
+      typeof garmentImageUrlEntry === "string" &&
+      garmentImageUrlEntry.trim().length > 0
+    ) {
+      const garmentUrlError = validateGarmentUrl(garmentImageUrlEntry);
+      if (garmentUrlError) {
+        return NextResponse.json(
+          { error: garmentUrlError },
+          { status: 400 }
+        );
+      }
+      garmentB64 = await fetchAsBase64(garmentImageUrlEntry);
+    } else {
+      return NextResponse.json(
+        { error: "Missing garment image input." },
+        { status: 400 }
+      );
+    }
 
     /**
      * This prompt seems to make sure model looks identical to me
@@ -145,6 +152,8 @@ export async function POST(req: NextRequest) {
             Broad shoulders, V-taper torso, athletic but realistic proportions.
             Overall facial symmetry, masculine dimorphism, and harmony of features.
             Do not invent new traits; only enhance what is already visible in the reference image.
+        
+        Garment hint: ${garmentPrompt}.
         `;
 
 
@@ -158,7 +167,7 @@ export async function POST(req: NextRequest) {
       },
       {
         inlineData: {
-          mimeType: "image/jpeg", // good enough for most product assets
+          mimeType: garmentMimeType,
           data: garmentB64,
         },
       },
