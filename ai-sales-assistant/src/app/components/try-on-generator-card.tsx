@@ -141,7 +141,12 @@ export const TryOnGeneratorCard = () => {
                     </button>
                   </>
                 ) : (
-                  "Upload selfie"
+                  <span className="flex flex-col items-center gap-1">
+                    <span>Upload selfie</span>
+                    <span className="text-[11px] font-normal text-neutral-500">
+                      Front-facing, good light. Full body works best
+                    </span>
+                  </span>
                 )}
               </label>
 
@@ -173,7 +178,12 @@ export const TryOnGeneratorCard = () => {
                     </button>
                   </>
                 ) : (
-                  "Upload garment reference image"
+                  <span className="flex flex-col items-center gap-1">
+                    <span>Upload outfit screenshot</span>
+                    <span className="text-[11px] font-normal text-neutral-500">
+                      Screenshot from any store/IG is fine
+                    </span>
+                  </span>
                 )}
               </label>
             </div>
@@ -202,7 +212,7 @@ export const TryOnGeneratorCard = () => {
                       : "border border-neutral-200 bg-neutral-100 text-neutral-400 cursor-not-allowed"
                   }`}
                 >
-                  View try on
+                  See result
                 </button>
               </div>
               {statusMessage && (
