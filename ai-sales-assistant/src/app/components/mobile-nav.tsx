@@ -1,13 +1,15 @@
 "use client";
 
 type MobileNavProps = {
-  activePanel: "shop" | "chat";
-  setActivePanel: (panel: "shop" | "chat") => void;
+  activePanel: "shop" | "chat" | "login";
+  setActivePanel: (panel: "shop" | "chat" | "login") => void;
   highlightBrowse: boolean;
   onClose?: () => void;
   chatLabel?: string;
   shopLabel?: string;
+  loginLabel?: string;
   showClose?: boolean;
+  showOnDesktop?: boolean;
 };
 
 export const MobileNav = ({
@@ -17,18 +19,21 @@ export const MobileNav = ({
   onClose,
   chatLabel = "Style",
   shopLabel = "Explore",
+  loginLabel,
   showClose = true,
+  showOnDesktop = false,
 }: MobileNavProps) => {
   return (
     <nav
-      className="
-        min-[1400px]:hidden sticky top-3 z-40
+      className={`
+        ${showOnDesktop ? "" : "min-[1400px]:hidden"}
+        sticky top-3 z-40
         relative flex items-center
         rounded-t-2xl rounded-b-none border border-neutral-200
         bg-white px-4 py-3
         shadow-sm backdrop-blur
         mb-4
-      "
+      `}
       aria-label="Primary"
     >
       <div className="mx-auto flex items-center gap-4 text-xs border-b border-neutral-200">
@@ -69,6 +74,26 @@ export const MobileNav = ({
         >
           {shopLabel}
         </button>
+        {loginLabel && (
+          <button
+            type="button"
+            onClick={() => setActivePanel("login")}
+            className={`
+              uppercase
+              inline-flex items-center justify-center
+              h-8 w-16 px-1 text-xs font-medium
+              border-b-2 transition-colors
+              focus:outline-none focus:ring-0
+              ${
+                activePanel === "login"
+                  ? "border-neutral-900 text-neutral-900"
+                  : "border-transparent text-neutral-500 hover:text-neutral-800"
+              }
+            `}
+          >
+            {loginLabel}
+          </button>
+        )}
         {showClose && onClose && (
           <button
             type="button"
