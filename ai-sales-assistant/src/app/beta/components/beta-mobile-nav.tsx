@@ -18,14 +18,14 @@ export function BetaMobileNav({
       className="
         sticky top-3 z-40
         flex items-center
-        rounded-4xl border border-neutral-200
-        bg-white px-4 py-3
+        rounded-4xl border border-[var(--beta-border)]
+        bg-[var(--beta-surface)] px-4 py-3
         shadow-sm backdrop-blur
-        mb-4
+        mb-6
       "
       aria-label="Beta primary"
     >
-      <div className="mx-auto flex items-center gap-4 text-xs border-b border-neutral-200">
+      <div className="mx-auto flex items-center gap-4 text-xs border-b border-[var(--beta-border)]">
         <button
           type="button"
           onClick={() => setActivePanel("chat")}
@@ -35,8 +35,8 @@ export function BetaMobileNav({
             border-b-2 transition-colors focus:outline-none focus:ring-0
             ${
               activePanel === "chat"
-                ? "border-neutral-900 text-neutral-900"
-                : "border-transparent text-neutral-500 hover:text-neutral-800"
+                ? "border-[var(--beta-accent-strong)] text-[var(--beta-accent-strong)]"
+                : "border-transparent text-[var(--beta-text-muted)] hover:text-[var(--beta-text-primary)]"
             }
           `}
         >
@@ -53,8 +53,8 @@ export function BetaMobileNav({
               border-b-2 transition-colors focus:outline-none focus:ring-0
               ${
                 activePanel === "shop"
-                  ? "border-neutral-900 text-neutral-900"
-                  : "border-transparent text-neutral-500 hover:text-neutral-800"
+                  ? "border-[var(--beta-accent-strong)] text-[var(--beta-accent-strong)]"
+                  : "border-transparent text-[var(--beta-text-muted)] hover:text-[var(--beta-text-primary)]"
               }
             `}
           >
@@ -71,8 +71,8 @@ export function BetaMobileNav({
             border-b-2 transition-colors focus:outline-none focus:ring-0
             ${
               activePanel === "login"
-                ? "border-neutral-900 text-neutral-900"
-                : "border-transparent text-neutral-500 hover:text-neutral-800"
+                ? "border-[var(--beta-accent-strong)] text-[var(--beta-accent-strong)]"
+                : "border-transparent text-[var(--beta-text-muted)] hover:text-[var(--beta-text-primary)]"
             }
           `}
         >

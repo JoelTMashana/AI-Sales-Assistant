@@ -134,12 +134,12 @@ export default function BetaPage() {
 
   return (
     <>
-      <main className="hidden min-[1367px]:flex min-h-screen items-center justify-center px-6">
-        <div className="w-full max-w-2xl rounded-3xl border border-neutral-200 bg-white p-10 text-center shadow-sm">
-          <h1 className="text-3xl font-semibold text-neutral-900">
+      <main className="beta-theme beta-canvas-gradient hidden min-[1367px]:flex min-h-screen items-center justify-center px-6">
+        <div className="w-full max-w-2xl rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] p-10 text-center shadow-sm">
+          <h1 className="text-3xl font-semibold text-[var(--beta-text-primary)]">
             Desktop version coming soon
           </h1>
-          <p className="mt-3 text-sm text-neutral-600">
+          <p className="mt-3 text-sm text-[var(--beta-text-secondary)]">
             Please use your phone or tablet to access the beta for now.
           </p>
         </div>
@@ -147,10 +147,12 @@ export default function BetaPage() {
 
       <main
         className="
+          beta-theme
+          beta-canvas-gradient
           min-[1367px]:hidden
-          flex flex-col min-[1400px]:flex-row
+          flex min-h-screen flex-col min-[1400px]:flex-row
           overflow-hidden
-          bg-transparent font-sans
+          font-sans
           max-w-[2200px] mx-auto px-3 sm:px-6
         "
       >

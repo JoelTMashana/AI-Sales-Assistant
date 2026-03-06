@@ -1,0 +1,75 @@
+Beta Design System
+Version: 1.0
+Scope: /src/app/beta/*
+
+Design Language
+- Direction: Editorial Neutral + Tech Teal
+- Product principle: Keep UI calm and image-first; use accent color for actions and active states.
+- Accent budget: ~10-15% of the visible UI.
+
+Color Tokens
+- --beta-canvas: #F7F7F5
+- --beta-canvas-mid: #EEF3F5
+- --beta-canvas-bottom: #E5EDF0
+- --beta-surface: #FFFFFF
+- --beta-surface-subtle: #F1F5F9
+- --beta-border: #E5E7EB
+- --beta-border-strong: #CBD5E1
+- --beta-text-primary: #0F172A
+- --beta-text-secondary: #475569
+- --beta-text-muted: #94A3B8
+- --beta-accent: #14B8A6
+- --beta-accent-strong: #0D9488
+- --beta-accent-soft: #CCFBF1
+- --beta-success: #16A34A
+- --beta-warning: #D97706
+- --beta-error: #DC2626
+- --beta-info: #0284C7
+
+Semantic Roles
+- Canvas: App/page background (gradient from --beta-canvas to --beta-canvas-bottom).
+- Surface: Cards, nav containers, modal bodies.
+- Surface subtle: Secondary sections, passive controls, hover backgrounds.
+- Border: Default dividers and card outlines.
+- Border strong: Inputs, emphasized secondary controls.
+- Text primary: Headings and critical labels.
+- Text secondary: Body labels and helper copy.
+- Text muted: Low-priority metadata and inactive nav text.
+- Accent strong: Primary CTA, active tab/underline, selected segmented control.
+- Accent: Primary hover/active interaction color.
+- Accent soft: Soft interactive preview/hover background.
+- Success/Warning/Error/Info: Status and validation messaging only.
+
+Component Mapping
+- Primary button:
+  - bg: --beta-accent-strong
+  - text: white
+  - hover: --beta-accent
+- Secondary button:
+  - bg: --beta-surface
+  - border: --beta-border-strong
+  - text: --beta-text-primary
+  - hover bg: --beta-surface-subtle
+- Disabled control:
+  - bg: --beta-border or --beta-surface-subtle
+  - text: --beta-text-muted
+- Active tab:
+  - text + underline: --beta-accent-strong
+- Inactive tab:
+  - text: --beta-text-muted
+  - hover text: --beta-text-primary
+- Upload dropzone:
+  - bg: --beta-surface-subtle
+  - border (dashed): --beta-border-strong
+  - hover bg: --beta-accent-soft
+
+Accessibility Baseline
+- Keep body text contrast >= WCAG AA (4.5:1 where applicable).
+- Do not encode meaning with color only; pair with copy/icons for errors and success.
+- Preserve visible focus indicators for keyboard users.
+
+Implementation Notes
+- Tokens live in /src/app/globals.css (:root).
+- Beta scope helper class: .beta-theme
+- Gradient helper class: .beta-canvas-gradient
+- Beta components should prefer var(--beta-*) tokens over hardcoded Tailwind neutral color classes.
