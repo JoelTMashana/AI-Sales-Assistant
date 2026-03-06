@@ -1,0 +1,107 @@
+Beta Mongo Schema
+Version: 1.0
+Scope: auth + weekly credits for /src/app/beta and related API routes
+Source of truth:
+- scripts/init-beta-schema.mjs
+- src/lib/auth.ts
+- src/app/api/me/route.ts
+- src/app/api/try-on/route.ts
+
+Database
+- Name: store
+- Note: beta currently shares the main database and uses dedicated beta collections.
+
+Collections
+
+1) users
+Purpose
+- Identity store for beta accounts.
+
+Document shape
+- _id: ObjectId
+- email: string (original casing as entered)
+- emailLower: string (normalized lowercase, used for uniqueness)
+- passwordHash: string (bcrypt hash)
+- status: string (currently "active")
+- createdAt: Date
+- updatedAt: Date
+
+Indexes
+- uq_users_emailLower (unique): { emailLower: 1 }
+
+2) sessions
+Purpose
+- Server-side sessions for logged-in users.
+
+Document shape
+- _id: ObjectId
+- userId: ObjectId (ref users._id)
+- sessionTokenHash: string (sha256 hash of raw cookie token)
+- createdAt: Date
+- expiresAt: Date
+
+Indexes
+- uq_sessions_sessionTokenHash (unique): { sessionTokenHash: 1 }
+- ttl_sessions_expiresAt (TTL): { expiresAt: 1 }, expireAfterSeconds: 0
+- idx_sessions_userId: { userId: 1 }
+
+Cookie/session behavior
+- Cookie name: beta_session
+- Cookie stores raw token; DB stores only hash.
+- Expiry is controlled by AUTH_SESSION_TTL_DAYS (default 30).
+
+3) weekly_credits
+Purpose
+- Tracks user try-on credits per ISO week.
+
+Document shape
+- _id: ObjectId
+- userId: ObjectId (ref users._id)
+- weekKey: string (format YYYY-Www, e.g. 2026-W10)
+- limit: number (weekly allowance, default from env)
+- used: number
+- remaining: number
+- createdAt: Date
+- updatedAt: Date
+
+Indexes
+- uq_weekly_credits_user_week (unique): { userId: 1, weekKey: 1 }
+
+Credit rules
+- Seeded lazily (upsert) on /api/me and /api/try-on.
+- Consume 1 credit per authenticated try-on.
+- Default weekly limit comes from BETA_TRYON_WEEKLY_LIMIT (default 10).
+
+4) tryon_events
+Purpose
+- Event log for try-on attempts/results (reserved for analytics/history).
+
+Current status
+- Collection and indexes exist, but write path is not implemented yet.
+
+Suggested document shape (when wired)
+- _id: ObjectId
+- requestId: string (idempotency/request correlation id)
+- userId: ObjectId | null (null for guest attempt, if you decide to log guests)
+- weekKey: string | null
+- status: string ("success" | "failed" | "blocked")
+- reason: string | null (e.g. no_credits, auth_required, model_error)
+- model: string | null
+- latencyMs: number | null
+- createdAt: Date
+- metadata: object (optional safe diagnostics)
+
+Indexes
+- uq_tryon_events_requestId (unique): { requestId: 1 }
+- idx_tryon_events_user_createdAt: { userId: 1, createdAt: -1 }
+- idx_tryon_events_createdAt: { createdAt: 1 }
+
+Environment Variables
+- MONGO_DB_NAME (default: store)
+- BETA_TRYON_WEEKLY_LIMIT (default: 10)
+- AUTH_SESSION_TTL_DAYS (default: 30)
+- AUTH_BCRYPT_ROUNDS (default: 12)
+
+Notes
+- No storeId linkage is required for beta users or beta credits.
+- Guest flow is cookie-based (one guest try-on), tracked via cookie, not Mongo.

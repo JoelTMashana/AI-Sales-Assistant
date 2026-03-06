@@ -52,7 +52,7 @@ export function BetaAccountPanel({
   return (
     <section className="w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
-        <div className="w-full h-full rounded-3xl min-[1400px]:rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] shadow-sm overflow-hidden p-4 sm:p-5">
+        <div className="beta-panel w-full h-full rounded-3xl min-[1400px]:rounded-3xl border overflow-hidden p-4 sm:p-5">
           <div className="h-full flex flex-col">
             {isAuthenticated ? (
               <>
@@ -61,7 +61,7 @@ export function BetaAccountPanel({
                   Signed in as {profile?.user.email}
                 </p>
 
-                <div className="mt-4 rounded-xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] p-3">
+                <div className="beta-panel-subtle mt-4 rounded-xl border p-3">
                   <p className="text-xs text-[var(--beta-text-secondary)]">Credits this week</p>
                   <p className="mt-1 text-sm font-semibold text-[var(--beta-text-primary)]">
                     {profile?.credits.remaining} / {profile?.credits.limit} remaining
@@ -90,7 +90,7 @@ export function BetaAccountPanel({
                   Sign in or create a free account to use try-on credits.
                 </p>
 
-                <div className="mt-4 grid grid-cols-2 rounded-4xl border border-[var(--beta-border)] p-1">
+                <div className="beta-panel-subtle mt-4 grid grid-cols-2 rounded-4xl border p-1">
                   <button
                     type="button"
                     onClick={() => onAuthModeChange("login")}

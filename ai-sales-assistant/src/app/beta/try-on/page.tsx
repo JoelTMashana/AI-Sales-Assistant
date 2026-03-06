@@ -1,6 +1,7 @@
 "use client";
 
 import { TryOnGeneratorCard } from "@/app/beta/components/try-on-generator-card";
+import { BetaAppAtmosphere } from "@/app/beta/components/beta-app-atmosphere";
 import { BetaMobileNav } from "@/app/beta/components/beta-mobile-nav";
 import {
   BetaAccountPanel,
@@ -134,67 +135,72 @@ export default function BetaTryOnPage() {
 
   return (
     <>
-      <main className="beta-theme beta-canvas-gradient hidden min-[1367px]:flex min-h-screen items-center justify-center px-6">
-        <div className="w-full max-w-2xl rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] p-10 text-center shadow-sm">
-          <h1 className="text-3xl font-semibold text-[var(--beta-text-primary)]">
-            Desktop version coming soon
-          </h1>
-          <p className="mt-3 text-sm text-[var(--beta-text-secondary)]">
-            Please use your phone or tablet to access the beta for now.
-          </p>
+      <main className="beta-theme beta-brand-gradient relative isolate hidden min-[1367px]:block min-h-screen overflow-hidden">
+        <BetaAppAtmosphere />
+
+        <div className="relative z-10 flex min-h-screen items-center justify-center px-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] p-10 text-center shadow-sm">
+            <h1 className="text-3xl font-semibold text-[var(--beta-text-primary)]">
+              Desktop version coming soon
+            </h1>
+            <p className="mt-3 text-sm text-[var(--beta-text-secondary)]">
+              Please use your phone or tablet to access the beta for now.
+            </p>
+          </div>
         </div>
       </main>
 
-      <main
-        className="
-          beta-theme
-          beta-canvas-gradient
-          min-[1367px]:hidden
-          flex min-h-screen flex-col min-[1400px]:flex-row
-          overflow-hidden
-          font-sans
-          max-w-[2200px] mx-auto px-3 sm:px-6
-        "
-      >
-        <BetaMobileNav
-          activePanel={activePanel}
-          setActivePanel={setActivePanel}
-          showHistory={isAuthenticated}
-          accountLabel={isAuthenticated ? "Profile" : "Account"}
-        />
+      <main className="beta-theme beta-brand-gradient relative isolate min-[1367px]:hidden min-h-screen overflow-hidden">
+        <BetaAppAtmosphere />
 
         <div
-          className={`flex-1 items-center justify-center px-0 min-[1400px]:px-4 ${
-            activePanel === "shop" ? "flex" : "hidden min-[1400px]:flex"
-          }`}
+          className="
+            relative z-10
+            mx-auto flex min-h-screen w-full max-w-[2200px] flex-col min-[1400px]:flex-row
+            px-3 sm:px-6
+            font-sans
+          "
         >
-          <BetaHistoryPanel />
-        </div>
+          <BetaMobileNav
+            activePanel={activePanel}
+            setActivePanel={setActivePanel}
+            showHistory={isAuthenticated}
+            accountLabel={isAuthenticated ? "Profile" : "Account"}
+          />
 
-        <div
-          className={`${
-            activePanel === "chat" || activePanel === "login" ? "block" : "hidden"
-          } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
-        >
-          <div className={activePanel === "login" ? "block" : "hidden"}>
-            <BetaAccountPanel
-              isAuthenticated={isAuthenticated}
-              profile={profile}
-              authMode={authMode}
-              onAuthModeChange={setAuthMode}
-              email={email}
-              onEmailChange={setEmail}
-              password={password}
-              onPasswordChange={setPassword}
-              isSubmitting={isSubmitting}
-              authError={authError}
-              authSuccess={authSuccess}
-              onSubmit={handleAuthSubmit}
-              onLogout={handleLogout}
-            />
+          <div
+            className={`w-full px-0 min-[1400px]:flex-1 min-[1400px]:px-4 ${
+              activePanel === "shop" ? "block min-[1400px]:flex" : "hidden min-[1400px]:flex"
+            }`}
+          >
+            <BetaHistoryPanel />
           </div>
-          <div className={activePanel === "chat" ? "block" : "hidden"}>
-            <TryOnGeneratorCard onAuthRequired={() => setActivePanel("login")} />
+
+          <div
+            className={`${
+              activePanel === "chat" || activePanel === "login" ? "block" : "hidden"
+            } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
+          >
+            <div className={activePanel === "login" ? "block" : "hidden"}>
+              <BetaAccountPanel
+                isAuthenticated={isAuthenticated}
+                profile={profile}
+                authMode={authMode}
+                onAuthModeChange={setAuthMode}
+                email={email}
+                onEmailChange={setEmail}
+                password={password}
+                onPasswordChange={setPassword}
+                isSubmitting={isSubmitting}
+                authError={authError}
+                authSuccess={authSuccess}
+                onSubmit={handleAuthSubmit}
+                onLogout={handleLogout}
+              />
+            </div>
+            <div className={activePanel === "chat" ? "block" : "hidden"}>
+              <TryOnGeneratorCard onAuthRequired={() => setActivePanel("login")} />
+            </div>
           </div>
         </div>
       </main>

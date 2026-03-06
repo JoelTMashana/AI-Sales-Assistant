@@ -1,63 +1,49 @@
 import Link from "next/link";
+import { BetaHeroBackdrop } from "@/app/beta/components/beta-hero-backdrop";
 
 export default function BetaPage() {
   return (
-    <main className="beta-theme beta-canvas-gradient min-h-screen px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-4xl flex-col justify-center">
-        <section className="rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] p-6 shadow-sm sm:p-10">
-          <p className="inline-flex rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--beta-text-secondary)]">
-            Beta Access
+    <main className="beta-theme beta-brand-gradient relative isolate min-h-screen overflow-hidden">
+      <BetaHeroBackdrop />
+
+      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-end px-5 pb-6 pt-24 sm:px-8 sm:pb-10 sm:pt-28 lg:px-12 lg:pb-14">
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/68 sm:text-xs">
+            AI Sales Assistant Beta
           </p>
 
-          <h1 className="mt-4 text-3xl font-semibold leading-tight text-[var(--beta-text-primary)] sm:text-5xl">
-            Try on any item in seconds.
+          <h1 className="mt-4 max-w-[11ch] text-5xl font-black leading-[0.92] tracking-[-0.05em] text-white sm:text-7xl lg:text-8xl">
+            Try on{" "}
+            <span className="bg-[linear-gradient(90deg,#ccfbf1_0%,#99f6e4_45%,#5eead4_100%)] bg-clip-text text-transparent">
+              any item
+            </span>{" "}
+            before you buy.
           </h1>
 
-          <p className="mt-4 max-w-2xl text-sm text-[var(--beta-text-secondary)] sm:text-base">
-            Upload your selfie, add a screenshot from any store or social app, and
-            instantly see how the look works on you before you buy.
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
+            Upload a selfie, drop in a screenshot from any store or social app,
+            and get a fast visual preview before you spend.
           </p>
+        </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-4 py-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--beta-text-secondary)]">
-                Any Source
-              </p>
-              <p className="mt-1 text-sm text-[var(--beta-text-primary)]">
-                Product pages, IG, TikTok, screenshots.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-4 py-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--beta-text-secondary)]">
-                Fast Preview
-              </p>
-              <p className="mt-1 text-sm text-[var(--beta-text-primary)]">
-                Get your first visual in under a minute.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-4 py-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--beta-text-secondary)]">
-                Weekly Credits
-              </p>
-              <p className="mt-1 text-sm text-[var(--beta-text-primary)]">
-                Sign in for free try-ons every week.
-              </p>
-            </div>
-          </div>
+        <div className="mt-10 w-full max-w-md">
+          <Link
+            href="/beta/try-on"
+            className="group inline-flex h-[72px] w-full items-center rounded-full bg-[linear-gradient(90deg,#0f766e_0%,#14b8a6_52%,#2dd4bf_100%)] p-2 text-white shadow-[0_18px_40px_rgba(13,148,136,0.35)] transition-transform duration-200 hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-0"
+          >
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black/20 text-base font-semibold ring-1 ring-white/15">
+              -&gt;
+            </span>
+            <span className="flex-1 pr-5 text-center text-2xl font-medium tracking-[-0.02em]">
+              Get started
+            </span>
+          </Link>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href="/beta/try-on"
-              className="inline-flex h-11 items-center justify-center rounded-4xl bg-[var(--beta-accent-strong)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--beta-accent)]"
-            >
-              Start Try-On Beta
-            </Link>
-            <p className="text-xs text-[var(--beta-text-muted)]">
-              No styling quiz. No long setup. Upload and test immediately.
-            </p>
-          </div>
-        </section>
-      </div>
+          <p className="mt-3 text-sm text-white/58">
+            No quiz. No long setup. Start with a selfie and a reference image.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

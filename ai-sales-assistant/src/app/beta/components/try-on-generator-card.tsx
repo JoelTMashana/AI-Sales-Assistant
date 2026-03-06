@@ -124,10 +124,10 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
   return (
     <section className="w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
-        <div className="w-full h-full rounded-3xl min-[1400px]:rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] shadow-sm overflow-hidden p-4 sm:p-5">
+        <div className="beta-panel w-full h-full rounded-3xl min-[1400px]:rounded-3xl border overflow-hidden p-4 sm:p-5">
           <div className="h-full min-h-0 flex flex-col">
             <div className="flex flex-col items-center gap-3">
-              <label className="relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-[var(--beta-border-strong)] bg-[var(--beta-surface-subtle)] text-[var(--beta-text-secondary)] flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-[var(--beta-accent-soft)] transition-colors overflow-hidden">
+              <label className="beta-panel-subtle relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-[var(--beta-border-strong)] text-[var(--beta-text-secondary)] flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-[var(--beta-accent-soft)] transition-colors overflow-hidden">
                 <input
                   ref={selfieInputRef}
                   type="file"
@@ -148,7 +148,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                         e.stopPropagation();
                         clearSelfieImage();
                       }}
-                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface)]/95 px-2.5 text-[10px] font-semibold  tracking-[0.08em] text-[var(--beta-text-primary)] shadow-sm transition-colors hover:bg-[var(--beta-surface-subtle)]"
+                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.95)] px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
                       aria-label="Delete selfie image"
                     >
                       Delete
@@ -164,7 +164,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                 )}
               </label>
 
-              <label className="relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-[var(--beta-border-strong)] bg-[var(--beta-surface-subtle)] text-[var(--beta-text-secondary)] flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-[var(--beta-accent-soft)] transition-colors overflow-hidden">
+              <label className="beta-panel-subtle relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-[var(--beta-border-strong)] text-[var(--beta-text-secondary)] flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-[var(--beta-accent-soft)] transition-colors overflow-hidden">
                 <input
                   ref={garmentInputRef}
                   type="file"
@@ -185,7 +185,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                         e.stopPropagation();
                         clearGarmentImage();
                       }}
-                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface)]/95 px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-sm transition-colors hover:bg-[var(--beta-surface-subtle)]"
+                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.95)] px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
                       aria-label="Delete garment image"
                     >
                       Delete
@@ -222,8 +222,8 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   disabled={!canViewTryOn}
                   className={`w-full h-11 rounded-4xl text-sm font-semibold transition-colors ${
                     canViewTryOn
-                      ? "border border-[var(--beta-border-strong)] bg-[var(--beta-surface)] text-[var(--beta-text-primary)] hover:bg-[var(--beta-surface-subtle)]"
-                      : "border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] text-[var(--beta-text-muted)] cursor-not-allowed"
+                      ? "border border-[rgba(203,213,225,0.76)] bg-[rgba(255,255,255,0.92)] text-[var(--beta-text-primary)] hover:bg-[rgba(241,245,249,0.96)]"
+                      : "border border-[rgba(203,213,225,0.66)] bg-[rgba(241,245,249,0.82)] text-[var(--beta-text-muted)] cursor-not-allowed"
                   }`}
                 >
                   See result
@@ -246,7 +246,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
 
         {isAuthPromptOpen && (
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 p-4">
-            <div className="w-full max-w-sm rounded-2xl bg-[var(--beta-surface)] p-5 shadow-xl border border-[var(--beta-border)]">
+            <div className="beta-panel w-full max-w-sm rounded-2xl border p-5 shadow-xl">
               <h3 className="text-base font-semibold text-[var(--beta-text-primary)]">
                 You are out of credits
               </h3>

@@ -56,18 +56,18 @@ export function BetaTryOnOverlay({
 
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4">
-      <div className="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] shadow-xl">
+      <div className="beta-panel flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border shadow-xl">
         <div className="relative">
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface)] text-sm font-semibold text-[var(--beta-text-secondary)] transition-colors hover:bg-[var(--beta-surface-subtle)] hover:text-[var(--beta-text-primary)]"
+            className="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.94)] text-sm font-semibold text-[var(--beta-text-secondary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)] hover:text-[var(--beta-text-primary)]"
             aria-label="Close try-on preview"
           >
             X
           </button>
 
-          <div className="max-h-[78vh] overflow-auto bg-[var(--beta-surface-subtle)]">
+          <div className="beta-panel-subtle max-h-[78vh] overflow-auto">
             <img
               src={url}
               alt="Generated try-on result"
@@ -76,7 +76,7 @@ export function BetaTryOnOverlay({
           </div>
         </div>
 
-        <div className="border-t border-[var(--beta-border)] p-3 sm:p-4">
+        <div className="border-t border-[rgba(203,213,225,0.68)] p-3 sm:p-4">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -88,7 +88,7 @@ export function BetaTryOnOverlay({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 rounded-4xl border border-[var(--beta-border-strong)] bg-[var(--beta-surface)] px-3 text-sm font-semibold text-[var(--beta-text-primary)] transition-colors hover:bg-[var(--beta-surface-subtle)]"
+              className="h-10 rounded-4xl border border-[rgba(203,213,225,0.74)] bg-[rgba(255,255,255,0.94)] px-3 text-sm font-semibold text-[var(--beta-text-primary)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
             >
               Close
             </button>

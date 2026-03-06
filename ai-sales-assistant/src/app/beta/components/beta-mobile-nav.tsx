@@ -18,14 +18,12 @@ export function BetaMobileNav({
       className="
         sticky top-3 z-40
         flex items-center
-        rounded-4xl border border-[var(--beta-border)]
-        bg-[var(--beta-surface)] px-4 py-3
-        shadow-sm backdrop-blur
+        beta-nav-shell rounded-4xl border px-4 py-3
         mb-6
       "
       aria-label="Beta primary"
     >
-      <div className="mx-auto flex items-center gap-4 text-xs border-b border-[var(--beta-border)]">
+      <div className="mx-auto flex items-center gap-4 text-xs border-b border-[rgba(148,163,184,0.34)]">
         <button
           type="button"
           onClick={() => setActivePanel("chat")}
