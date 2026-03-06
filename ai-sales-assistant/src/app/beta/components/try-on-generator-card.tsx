@@ -23,6 +23,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
 
   const canGenerate = Boolean(selfieImage && garmentImage) && !isGenerating;
   const canViewTryOn = Boolean(tryOnBlob);
+  const uploadCount = Number(Boolean(selfieImage)) + Number(Boolean(garmentImage));
 
   const clearSelfieImage = () => {
     setSelfieImage(null);
@@ -126,83 +127,167 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
         <div className="beta-panel w-full h-full rounded-3xl min-[1400px]:rounded-3xl border overflow-hidden p-4 sm:p-5">
           <div className="h-full min-h-0 flex flex-col">
-            <div className="flex flex-col items-center gap-3">
-              <label className="beta-panel-subtle relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-[var(--beta-border-strong)] text-[var(--beta-text-secondary)] flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-[var(--beta-accent-soft)] transition-colors overflow-hidden">
-                <input
-                  ref={selfieInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden rounded-4xl"
-                  onChange={(e) => setSelfieImage(e.target.files?.[0] ?? null)}
-                />
-                {selfiePreviewUrl ? (
-                  <>
-                    <div
-                      className="absolute inset-0 bg-center bg-cover pointer-events-none"
-                      style={{ backgroundImage: `url('${selfiePreviewUrl}')` }}
-                    />
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        clearSelfieImage();
-                      }}
-                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.95)] px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
-                      aria-label="Delete selfie image"
-                    >
-                      Delete
-                    </button>
-                  </>
-                ) : (
-                  <span className="flex flex-col items-center gap-1">
-                    <span>Tap to upload selfie</span>
-                    <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
-                      Front-facing, good light
-                    </span>
-                  </span>
-                )}
-              </label>
-
-              <label className="beta-panel-subtle relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-[var(--beta-border-strong)] text-[var(--beta-text-secondary)] flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-[var(--beta-accent-soft)] transition-colors overflow-hidden">
-                <input
-                  ref={garmentInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden rounded-4xl"
-                  onChange={(e) => setGarmentImage(e.target.files?.[0] ?? null)}
-                />
-                {garmentPreviewUrl ? (
-                  <>
-                    <div
-                      className="absolute inset-0 bg-center bg-cover pointer-events-none"
-                      style={{ backgroundImage: `url('${garmentPreviewUrl}')` }}
-                    />
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        clearGarmentImage();
-                      }}
-                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.95)] px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
-                      aria-label="Delete garment image"
-                    >
-                      Delete
-                    </button>
-                  </>
-                ) : (
-                  <span className="flex flex-col items-center gap-1">
-                    <span>Tap to upload outfit screenshot</span>
-                    <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
-                      Screenshot from any store/IG is fine
-                    </span>
-                  </span>
-                )}
-              </label>
+            <div className="pb-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--beta-text-secondary)]">
+                Virtual Fitting Room
+              </p>
+              <div className="mt-2 flex items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--beta-text-primary)]">
+                    Build your look
+                  </h2>
+                  <p className="mt-1 max-w-xs text-sm leading-6 text-[var(--beta-text-secondary)]">
+                    Load your selfie first, then add the outfit reference you want to test.
+                  </p>
+                </div>
+                <div className="shrink-0 rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.74)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--beta-text-secondary)]">
+                  {uploadCount}/2 ready
+                </div>
+              </div>
             </div>
 
-            <div className="mt-auto w-full">
+            <div className="flex-1 min-h-0 space-y-3 overflow-y-auto pr-1">
+              <article className="rounded-[28px] border border-[rgba(203,213,225,0.7)] bg-[rgba(241,245,249,0.84)] p-3 shadow-[0_10px_24px_rgba(15,23,42,0.04)] sm:p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--beta-accent-strong)]">
+                      Step 1
+                    </p>
+                    <h3 className="mt-1 text-base font-semibold text-[var(--beta-text-primary)]">
+                      Your selfie
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-[var(--beta-text-secondary)]">
+                      Front-facing, good light, face visible.
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                      selfiePreviewUrl
+                        ? "bg-[var(--beta-accent-soft)] text-[var(--beta-accent-strong)]"
+                        : "bg-white/70 text-[var(--beta-text-muted)]"
+                    }`}
+                  >
+                    {selfiePreviewUrl ? "Loaded" : "Needed"}
+                  </span>
+                </div>
+
+                <label className="relative mt-3 flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[var(--beta-border-strong)] bg-[rgba(255,255,255,0.76)] px-3 text-center text-sm font-medium text-[var(--beta-text-secondary)] transition-colors hover:bg-[rgba(255,255,255,0.88)]">
+                  <input
+                    ref={selfieInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden rounded-4xl"
+                    onChange={(e) => setSelfieImage(e.target.files?.[0] ?? null)}
+                  />
+                  {selfiePreviewUrl ? (
+                    <>
+                      <div
+                        className="absolute inset-0 bg-center bg-cover pointer-events-none"
+                        style={{ backgroundImage: `url('${selfiePreviewUrl}')` }}
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.18)_100%)]" />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          clearSelfieImage();
+                        }}
+                        className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.95)] px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
+                        aria-label="Delete selfie image"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  ) : (
+                    <span className="flex flex-col items-center gap-1">
+                      <span>Tap to upload selfie</span>
+                      <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
+                        JPG, PNG, HEIC
+                      </span>
+                    </span>
+                  )}
+                </label>
+              </article>
+
+              <article className="rounded-[28px] border border-[rgba(203,213,225,0.7)] bg-[rgba(241,245,249,0.84)] p-3 shadow-[0_10px_24px_rgba(15,23,42,0.04)] sm:p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--beta-accent-strong)]">
+                      Step 2
+                    </p>
+                    <h3 className="mt-1 text-base font-semibold text-[var(--beta-text-primary)]">
+                      Outfit reference
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-[var(--beta-text-secondary)]">
+                      Screenshot the exact item or look you want to test.
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                      garmentPreviewUrl
+                        ? "bg-[var(--beta-accent-soft)] text-[var(--beta-accent-strong)]"
+                        : "bg-white/70 text-[var(--beta-text-muted)]"
+                    }`}
+                  >
+                    {garmentPreviewUrl ? "Loaded" : "Needed"}
+                  </span>
+                </div>
+
+                <label className="relative mt-3 flex aspect-[5/4] w-full items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[var(--beta-border-strong)] bg-[rgba(255,255,255,0.76)] px-3 text-center text-sm font-medium text-[var(--beta-text-secondary)] transition-colors hover:bg-[rgba(255,255,255,0.88)]">
+                  <input
+                    ref={garmentInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden rounded-4xl"
+                    onChange={(e) => setGarmentImage(e.target.files?.[0] ?? null)}
+                  />
+                  {garmentPreviewUrl ? (
+                    <>
+                      <div
+                        className="absolute inset-0 bg-center bg-cover pointer-events-none"
+                        style={{ backgroundImage: `url('${garmentPreviewUrl}')` }}
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.18)_100%)]" />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          clearGarmentImage();
+                        }}
+                        className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.95)] px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-[0_8px_18px_rgba(1,15,26,0.12)] transition-colors hover:bg-[rgba(241,245,249,0.96)]"
+                        aria-label="Delete garment image"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  ) : (
+                    <span className="flex flex-col items-center gap-1">
+                      <span>Tap to upload outfit screenshot</span>
+                      <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
+                        Product page, IG or saved image
+                      </span>
+                    </span>
+                  )}
+                </label>
+              </article>
+            </div>
+
+            <div className="mt-4 w-full border-t border-[rgba(203,213,225,0.58)] pt-4">
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--beta-text-secondary)]">
+                    Generate Preview
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--beta-text-muted)]">
+                    {canGenerate
+                      ? "Both images are in place. Generate when you are ready."
+                      : "Upload both images to unlock the generator."}
+                  </p>
+                </div>
+              </div>
+
               <div className="flex flex-col gap-3">
                 <button
                   type="button"

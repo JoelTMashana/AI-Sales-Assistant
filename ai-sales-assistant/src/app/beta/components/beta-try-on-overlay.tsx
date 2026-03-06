@@ -55,7 +55,7 @@ export function BetaTryOnOverlay({
   if (!open || !imageBlob || !url) return null;
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4">
       <div className="beta-panel flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border shadow-xl">
         <div className="relative">
           <button
