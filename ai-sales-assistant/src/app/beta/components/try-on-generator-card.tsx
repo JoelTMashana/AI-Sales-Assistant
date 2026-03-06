@@ -148,10 +148,10 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                         e.stopPropagation();
                         clearSelfieImage();
                       }}
-                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-4xl bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
-                      aria-label="Remove selfie image"
+                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface)]/95 px-2.5 text-[10px] font-semibold  tracking-[0.08em] text-[var(--beta-text-primary)] shadow-sm transition-colors hover:bg-[var(--beta-surface-subtle)]"
+                      aria-label="Delete selfie image"
                     >
-                      X
+                      Delete
                     </button>
                   </>
                 ) : (
@@ -185,10 +185,10 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                         e.stopPropagation();
                         clearGarmentImage();
                       }}
-                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-4xl bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
-                      aria-label="Remove garment image"
+                      className="absolute top-2 right-2 z-20 inline-flex h-7 items-center justify-center rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface)]/95 px-2.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--beta-text-primary)] shadow-sm transition-colors hover:bg-[var(--beta-surface-subtle)]"
+                      aria-label="Delete garment image"
                     >
-                      X
+                      Delete
                     </button>
                   </>
                 ) : (
