@@ -122,7 +122,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
   };
 
   return (
-    <section className="w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
+    <section className=" mt-2 w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
         <div className="w-full h-full rounded-3xl min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden p-4 sm:p-5">
           <div className="h-full min-h-0 flex flex-col">
@@ -132,7 +132,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   ref={selfieInputRef}
                   type="file"
                   accept="image/*"
-                  className="hidden"
+                  className="hidden rounded-4xl"
                   onChange={(e) => setSelfieImage(e.target.files?.[0] ?? null)}
                 />
                 {selfiePreviewUrl ? (
@@ -148,7 +148,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                         e.stopPropagation();
                         clearSelfieImage();
                       }}
-                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
+                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-4xl bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
                       aria-label="Remove selfie image"
                     >
                       X
@@ -169,7 +169,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   ref={garmentInputRef}
                   type="file"
                   accept="image/*"
-                  className="hidden"
+                  className="hidden rounded-4xl"
                   onChange={(e) => setGarmentImage(e.target.files?.[0] ?? null)}
                 />
                 {garmentPreviewUrl ? (
@@ -185,7 +185,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                         e.stopPropagation();
                         clearGarmentImage();
                       }}
-                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
+                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-4xl bg-black/70 text-white text-xs font-semibold hover:bg-black/85"
                       aria-label="Remove garment image"
                     >
                       X
@@ -208,7 +208,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   type="button"
                   onClick={handleGenerate}
                   disabled={!canGenerate}
-                  className={`w-full h-11 rounded-xl text-sm font-semibold transition-colors ${
+                  className={`w-full h-11 rounded-4xl text-sm font-semibold transition-colors ${
                     canGenerate
                       ? "bg-neutral-900 text-white hover:bg-neutral-800"
                       : "bg-neutral-200 text-neutral-500 cursor-not-allowed"
@@ -220,7 +220,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   type="button"
                   onClick={() => setIsOverlayOpen(true)}
                   disabled={!canViewTryOn}
-                  className={`w-full h-11 rounded-xl text-sm font-semibold transition-colors ${
+                  className={`w-full h-11 rounded-4xl text-sm font-semibold transition-colors ${
                     canViewTryOn
                       ? "border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-50"
                       : "border border-neutral-200 bg-neutral-100 text-neutral-400 cursor-not-allowed"
@@ -259,14 +259,14 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                     setIsAuthPromptOpen(false);
                     onAuthRequired?.();
                   }}
-                  className="h-10 rounded-lg bg-neutral-900 text-white text-sm font-semibold hover:bg-neutral-800"
+                  className="h-10 rounded-4xl bg-neutral-900 text-white text-sm font-semibold hover:bg-neutral-800"
                 >
                   Register / Login
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsAuthPromptOpen(false)}
-                  className="h-10 rounded-lg border border-neutral-300 bg-white text-neutral-900 text-sm font-semibold hover:bg-neutral-50"
+                  className="h-10 rounded-4xl border border-neutral-300 bg-white text-neutral-900 text-sm font-semibold hover:bg-neutral-50"
                 >
                   Not now
                 </button>
@@ -284,4 +284,3 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
     </section>
   );
 };
-
