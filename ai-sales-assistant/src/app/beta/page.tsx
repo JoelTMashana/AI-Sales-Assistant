@@ -1,203 +1,63 @@
-"use client";
-
-import { TryOnGeneratorCard } from "@/app/beta/components/try-on-generator-card";
-import { BetaMobileNav } from "@/app/beta/components/beta-mobile-nav";
-import {
-  BetaAccountPanel,
-  type AuthMode,
-  type MePayload,
-} from "@/app/beta/components/beta-account-panel";
-import { BetaHistoryPanel } from "@/app/beta/components/beta-history-panel";
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function BetaPage() {
-  const [activePanel, setActivePanel] = useState<"shop" | "chat" | "login">("chat");
-  const [authMode, setAuthMode] = useState<AuthMode>("login");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [authSuccess, setAuthSuccess] = useState<string | null>(null);
-  const [profile, setProfile] = useState<MePayload | null>(null);
-
-  const loadProfile = useCallback(async () => {
-    try {
-      const res = await fetch("/api/me");
-      if (!res.ok) {
-        setProfile(null);
-        return null;
-      }
-
-      const payload = (await res.json()) as MePayload;
-      setProfile(payload);
-      return payload;
-    } catch {
-      setProfile(null);
-      return null;
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadProfile();
-  }, [loadProfile]);
-
-  useEffect(() => {
-    if (!profile && activePanel === "shop") {
-      setActivePanel("chat");
-    }
-  }, [profile, activePanel]);
-
-  const handleAuthSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (isSubmitting) return;
-
-    const emailTrimmed = email.trim();
-    if (!emailTrimmed || !password) {
-      setAuthError("Email and password are required.");
-      setAuthSuccess(null);
-      return;
-    }
-
-    setIsSubmitting(true);
-    setAuthError(null);
-    setAuthSuccess(null);
-
-    try {
-      const endpoint =
-        authMode === "register" ? "/api/auth/register" : "/api/auth/login";
-
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: emailTrimmed,
-          password,
-        }),
-      });
-
-      let payload: any = {};
-      try {
-        payload = await res.json();
-      } catch {
-        payload = {};
-      }
-
-      if (!res.ok) {
-        setAuthError(
-          typeof payload?.error === "string" && payload.error
-            ? payload.error
-            : "Authentication failed."
-        );
-        return;
-      }
-
-      setPassword("");
-      await loadProfile();
-      setAuthSuccess(
-        authMode === "register"
-          ? "Account created and signed in."
-          : "Signed in successfully."
-      );
-    } catch (error) {
-      console.error("Auth request failed:", error);
-      setAuthError("Network error while authenticating.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleLogout = async () => {
-    if (isSubmitting) return;
-
-    setIsSubmitting(true);
-    setAuthError(null);
-    setAuthSuccess(null);
-
-    try {
-      const res = await fetch("/api/auth/logout", { method: "POST" });
-      if (!res.ok) {
-        setAuthError("Unable to log out right now.");
-        return;
-      }
-
-      setProfile(null);
-      setAuthSuccess("Signed out successfully.");
-      setActivePanel("chat");
-    } catch {
-      setAuthError("Network error while logging out.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const isAuthenticated = Boolean(profile?.user?.id);
-
   return (
-    <>
-      <main className="beta-theme beta-canvas-gradient hidden min-[1367px]:flex min-h-screen items-center justify-center px-6">
-        <div className="w-full max-w-2xl rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] p-10 text-center shadow-sm">
-          <h1 className="text-3xl font-semibold text-[var(--beta-text-primary)]">
-            Desktop version coming soon
-          </h1>
-          <p className="mt-3 text-sm text-[var(--beta-text-secondary)]">
-            Please use your phone or tablet to access the beta for now.
+    <main className="beta-theme beta-canvas-gradient min-h-screen px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-4xl flex-col justify-center">
+        <section className="rounded-3xl border border-[var(--beta-border)] bg-[var(--beta-surface)] p-6 shadow-sm sm:p-10">
+          <p className="inline-flex rounded-full border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--beta-text-secondary)]">
+            Beta Access
           </p>
-        </div>
-      </main>
 
-      <main
-        className="
-          beta-theme
-          beta-canvas-gradient
-          min-[1367px]:hidden
-          flex min-h-screen flex-col min-[1400px]:flex-row
-          overflow-hidden
-          font-sans
-          max-w-[2200px] mx-auto px-3 sm:px-6
-        "
-      >
-        <BetaMobileNav
-          activePanel={activePanel}
-          setActivePanel={setActivePanel}
-          showHistory={isAuthenticated}
-          accountLabel={isAuthenticated ? "Profile" : "Account"}
-        />
+          <h1 className="mt-4 text-3xl font-semibold leading-tight text-[var(--beta-text-primary)] sm:text-5xl">
+            Try on any item in seconds.
+          </h1>
 
-        <div
-          className={`flex-1 items-center justify-center px-0 min-[1400px]:px-4 ${
-            activePanel === "shop" ? "flex" : "hidden min-[1400px]:flex"
-          }`}
-        >
-          <BetaHistoryPanel />
-        </div>
+          <p className="mt-4 max-w-2xl text-sm text-[var(--beta-text-secondary)] sm:text-base">
+            Upload your selfie, add a screenshot from any store or social app, and
+            instantly see how the look works on you before you buy.
+          </p>
 
-        <div
-          className={`${
-            activePanel === "chat" || activePanel === "login" ? "block" : "hidden"
-          } min-[1400px]:block w-full min-[1400px]:w-[25%]`}
-        >
-          <div className={activePanel === "login" ? "block" : "hidden"}>
-            <BetaAccountPanel
-              isAuthenticated={isAuthenticated}
-              profile={profile}
-              authMode={authMode}
-              onAuthModeChange={setAuthMode}
-              email={email}
-              onEmailChange={setEmail}
-              password={password}
-              onPasswordChange={setPassword}
-              isSubmitting={isSubmitting}
-              authError={authError}
-              authSuccess={authSuccess}
-              onSubmit={handleAuthSubmit}
-              onLogout={handleLogout}
-            />
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--beta-text-secondary)]">
+                Any Source
+              </p>
+              <p className="mt-1 text-sm text-[var(--beta-text-primary)]">
+                Product pages, IG, TikTok, screenshots.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--beta-text-secondary)]">
+                Fast Preview
+              </p>
+              <p className="mt-1 text-sm text-[var(--beta-text-primary)]">
+                Get your first visual in under a minute.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--beta-border)] bg-[var(--beta-surface-subtle)] px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--beta-text-secondary)]">
+                Weekly Credits
+              </p>
+              <p className="mt-1 text-sm text-[var(--beta-text-primary)]">
+                Sign in for free try-ons every week.
+              </p>
+            </div>
           </div>
-          <div className={activePanel === "chat" ? "block" : "hidden"}>
-            <TryOnGeneratorCard onAuthRequired={() => setActivePanel("login")} />
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="/beta/try-on"
+              className="inline-flex h-11 items-center justify-center rounded-4xl bg-[var(--beta-accent-strong)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--beta-accent)]"
+            >
+              Start Try-On Beta
+            </Link>
+            <p className="text-xs text-[var(--beta-text-muted)]">
+              No styling quiz. No long setup. Upload and test immediately.
+            </p>
           </div>
-        </div>
-      </main>
-    </>
+        </section>
+      </div>
+    </main>
   );
 }

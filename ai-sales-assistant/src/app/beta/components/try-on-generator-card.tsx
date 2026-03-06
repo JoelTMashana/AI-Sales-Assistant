@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TryOnOverlay } from "@/app/components/try-on-overlay";
+import { BetaTryOnOverlay } from "@/app/beta/components/beta-try-on-overlay";
 
 type TryOnGeneratorCardProps = {
   onAuthRequired?: () => void;
@@ -248,10 +248,10 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 p-4">
             <div className="w-full max-w-sm rounded-2xl bg-[var(--beta-surface)] p-5 shadow-xl border border-[var(--beta-border)]">
               <h3 className="text-base font-semibold text-[var(--beta-text-primary)]">
-                Glad you are enjoying the app
+                You are out of credits
               </h3>
               <p className="mt-2 text-sm text-[var(--beta-text-secondary)]">
-                Register for 10 free try-ons a week.
+                Register for 10 free credits a week.
               </p>
 
               <div className="mt-4 flex flex-col gap-2">
@@ -277,7 +277,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
           </div>
         )}
 
-        <TryOnOverlay
+        <BetaTryOnOverlay
           open={isOverlayOpen}
           imageBlob={tryOnBlob}
           onClose={() => setIsOverlayOpen(false)}
