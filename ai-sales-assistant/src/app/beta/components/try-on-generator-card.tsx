@@ -156,9 +156,9 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   </>
                 ) : (
                   <span className="flex flex-col items-center gap-1">
-                    <span>Upload selfie</span>
+                    <span>Tap to upload selfie</span>
                     <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
-                      Front-facing, good light. Full body works best
+                      Front-facing, good light
                     </span>
                   </span>
                 )}
@@ -193,7 +193,7 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
                   </>
                 ) : (
                   <span className="flex flex-col items-center gap-1">
-                    <span>Upload outfit screenshot</span>
+                    <span>Tap to upload outfit screenshot</span>
                     <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
                       Screenshot from any store/IG is fine
                     </span>
