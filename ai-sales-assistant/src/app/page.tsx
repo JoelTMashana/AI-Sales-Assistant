@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const shoppingAssistantController = useShoppingAssistantController();
-  const [activePanel, setActivePanel] = useState<"shop" | "chat" | "login">("chat");
+  const [activePanel, setActivePanel] = useState<"shop" | "chat">("chat");
   const [highlightBrowse, setHighlightBrowse] = useState(false);
   const hasHighlightedRef = useRef(false);
   const highlightDelayRef = useRef<number | null>(null);

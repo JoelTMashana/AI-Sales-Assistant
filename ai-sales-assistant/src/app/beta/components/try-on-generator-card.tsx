@@ -3,13 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { TryOnOverlay } from "@/app/components/try-on-overlay";
 
-export const TryOnGeneratorCard = () => {
+type TryOnGeneratorCardProps = {
+  onAuthRequired?: () => void;
+};
+
+export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) => {
   const [selfieImage, setSelfieImage] = useState<File | null>(null);
   const [garmentImage, setGarmentImage] = useState<File | null>(null);
   const [selfiePreviewUrl, setSelfiePreviewUrl] = useState<string | null>(null);
   const [garmentPreviewUrl, setGarmentPreviewUrl] = useState<string | null>(null);
   const [tryOnBlob, setTryOnBlob] = useState<Blob | null>(null);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+  const [isAuthPromptOpen, setIsAuthPromptOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusKind, setStatusKind] = useState<"error" | "success" | null>(null);
@@ -80,13 +85,22 @@ export const TryOnGeneratorCard = () => {
 
       if (!res.ok) {
         let errorMessage = "Try-on failed. Please try again.";
+        let requiresAuth = false;
         try {
           const data = await res.json();
           if (typeof data?.error === "string" && data.error.length > 0) {
             errorMessage = data.error;
           }
+          requiresAuth = Boolean(data?.requiresAuth);
         } catch {
           // Ignore parse errors and use fallback error message
+        }
+
+        if (requiresAuth) {
+          setIsAuthPromptOpen(true);
+          setStatusKind(null);
+          setStatusMessage(null);
+          return;
         }
 
         setStatusKind("error");
@@ -110,10 +124,10 @@ export const TryOnGeneratorCard = () => {
   return (
     <section className="w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
-        <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden p-4 sm:p-5">
-          <div className="h-full flex flex-col">
+        <div className="w-full h-full rounded-3xl min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden p-4 sm:p-5">
+          <div className="h-full min-h-0 flex flex-col">
             <div className="flex flex-col items-center gap-3">
-              <label className="relative w-[86%] max-w-[380px] aspect-square rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-neutral-700 flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-neutral-100 transition-colors overflow-hidden">
+              <label className="relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-neutral-700 flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-neutral-100 transition-colors overflow-hidden">
                 <input
                   ref={selfieInputRef}
                   type="file"
@@ -150,7 +164,7 @@ export const TryOnGeneratorCard = () => {
                 )}
               </label>
 
-              <label className="relative w-[86%] max-w-[380px] aspect-square rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-neutral-700 flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-neutral-100 transition-colors overflow-hidden">
+              <label className="relative w-[62%] max-w-[420px] aspect-square rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-neutral-700 flex items-center justify-center text-center text-sm font-medium px-3 cursor-pointer hover:bg-neutral-100 transition-colors overflow-hidden">
                 <input
                   ref={garmentInputRef}
                   type="file"
@@ -228,6 +242,39 @@ export const TryOnGeneratorCard = () => {
           </div>
         </div>
 
+        {isAuthPromptOpen && (
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 p-4">
+            <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-neutral-200">
+              <h3 className="text-base font-semibold text-neutral-900">
+                Glad you are enjoying the app
+              </h3>
+              <p className="mt-2 text-sm text-neutral-700">
+                Register for 10 free try-ons a week.
+              </p>
+
+              <div className="mt-4 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAuthPromptOpen(false);
+                    onAuthRequired?.();
+                  }}
+                  className="h-10 rounded-lg bg-neutral-900 text-white text-sm font-semibold hover:bg-neutral-800"
+                >
+                  Register / Login
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsAuthPromptOpen(false)}
+                  className="h-10 rounded-lg border border-neutral-300 bg-white text-neutral-900 text-sm font-semibold hover:bg-neutral-50"
+                >
+                  Not now
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         <TryOnOverlay
           open={isOverlayOpen}
           imageBlob={tryOnBlob}
@@ -237,3 +284,4 @@ export const TryOnGeneratorCard = () => {
     </section>
   );
 };
+

@@ -17,6 +17,35 @@ export const TryOnOverlay = ({
 }: TryOnOverlayProps) => {
   const [url, setUrl] = useState<string | null>(null);
 
+  const handleDownload = () => {
+    if (!imageBlob) return;
+
+    const extension =
+      imageBlob.type === "image/png"
+        ? "png"
+        : imageBlob.type === "image/webp"
+        ? "webp"
+        : "jpg";
+
+    const normalizedTitle = String(product?.title ?? "try-on-result")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 48);
+    const dateTag = new Date().toISOString().slice(0, 10);
+    const fileName = `${normalizedTitle || "try-on-result"}-${dateTag}.${extension}`;
+
+    const downloadUrl = URL.createObjectURL(imageBlob);
+    const anchor = document.createElement("a");
+    anchor.href = downloadUrl;
+    anchor.download = fileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  };
+
   useEffect(() => {
     if (!imageBlob) {
       setUrl(null);
@@ -51,8 +80,8 @@ export const TryOnOverlay = ({
           />
         </div>
 
-        {product && (
-          <div className="px-4 pb-4 pt-3 border-t">
+        <div className="px-4 pb-4 pt-3 border-t">
+          {product && (
             <div className="flex items-start justify-between gap-3 mb-2">
               <p className="text-sm text-gray-800 tracking-wider uppercase">
                 {product.title}
@@ -62,15 +91,25 @@ export const TryOnOverlay = ({
                 {product.price}
               </p>
             </div>
+          )}
 
+          <div className={`grid gap-2 ${product ? "grid-cols-2" : "grid-cols-1"}`}>
             <button
-              onClick={() => onAddToCart?.(product, 1)}
+              onClick={handleDownload}
               className="w-full rounded-md bg-black px-3 py-2 text-xs font-medium text-white transition hover:bg-gray-900"
             >
-              Add to Cart
+              Save
             </button>
+            {product && (
+              <button
+                onClick={() => onAddToCart?.(product, 1)}
+                className="w-full rounded-md bg-black px-3 py-2 text-xs font-medium text-white transition hover:bg-gray-900"
+              >
+                Add to Cart
+              </button>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

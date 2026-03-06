@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 import { ObjectId } from "mongodb";
+import type { Collection } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { findUserBySessionFromRequest } from "@/lib/auth";
 
@@ -10,6 +11,8 @@ const ai = new GoogleGenAI({
 });
 
 const DEFAULT_WEEKLY_LIMIT = Number(process.env.BETA_TRYON_WEEKLY_LIMIT ?? 10);
+const GUEST_TRYON_COOKIE_NAME = "beta_guest_tryon_used";
+const GUEST_TRYON_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365; // 1 year
 
 type WeeklyCreditsDoc = {
   _id?: ObjectId;
@@ -43,7 +46,7 @@ const toIsoWeekKey = (date = new Date()) => {
 async function consumeWeeklyTryOnCredit(userId: ObjectId) {
   const client = await clientPromise;
   const db = client.db("store");
-  const weeklyCredits = db.collection<WeeklyCreditsDoc>("weekly_credits");
+  const weeklyCredits = db.collection("weekly_credits") as Collection<WeeklyCreditsDoc>;
   const now = new Date();
   const weekKey = toIsoWeekKey(now);
 
@@ -106,11 +109,40 @@ async function consumeWeeklyTryOnCredit(userId: ObjectId) {
   };
 }
 
+function withGuestTryOnCookie(response: NextResponse, shouldSetCookie: boolean) {
+  if (!shouldSetCookie) return response;
+
+  response.cookies.set({
+    name: GUEST_TRYON_COOKIE_NAME,
+    value: "1",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: GUEST_TRYON_COOKIE_MAX_AGE_SECONDS,
+  });
+
+  return response;
+}
+
 export async function POST(req: NextRequest) {
+  let shouldMarkGuestTryOnUsed = false;
+
   try {
     const sessionState = await findUserBySessionFromRequest(req);
-    if (!sessionState) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const isAuthenticated = Boolean(sessionState);
+    const guestTryOnAlreadyUsed =
+      req.cookies.get(GUEST_TRYON_COOKIE_NAME)?.value === "1";
+
+    if (!isAuthenticated && guestTryOnAlreadyUsed) {
+      return NextResponse.json(
+        {
+          error:
+            "You used your guest try-on. Create a free account or log in to unlock 10 free try-ons each week.",
+          requiresAuth: true,
+        },
+        { status: 403 }
+      );
     }
 
     const formData = await req.formData();
@@ -158,20 +190,24 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const creditState = await consumeWeeklyTryOnCredit(sessionState.user._id);
-    if (!creditState.ok) {
-      return NextResponse.json(
-        {
-          error: "No try-on credits left this week.",
-          credits: {
-            weekKey: creditState.weekKey,
-            limit: creditState.limit,
-            used: creditState.used,
-            remaining: creditState.remaining,
+    if (!isAuthenticated) {
+      shouldMarkGuestTryOnUsed = true;
+    } else {
+      const creditState = await consumeWeeklyTryOnCredit(sessionState.user._id);
+      if (!creditState.ok) {
+        return NextResponse.json(
+          {
+            error: "No try-on credits left this week.",
+            credits: {
+              weekKey: creditState.weekKey,
+              limit: creditState.limit,
+              used: creditState.used,
+              remaining: creditState.remaining,
+            },
           },
-        },
-        { status: 403 }
-      );
+          { status: 403 }
+        );
+      }
     }
 
     // Convert selfie file to base64
@@ -308,21 +344,24 @@ export async function POST(req: NextRequest) {
     const imagePart = parts.find((p: any) => p.inlineData);
 
     if (!imagePart?.inlineData?.data) {
-      return NextResponse.json(
+      return withGuestTryOnCookie(
+        NextResponse.json(
         { error: "No image returned from try on model" },
         { status: 500 }
+        ),
+        shouldMarkGuestTryOnUsed
       );
     }
 
     // Decode base64 back to binary and return as image blob
     const imageBuffer = Buffer.from(imagePart.inlineData.data, "base64");
 
-    return new NextResponse(imageBuffer, {
+    return withGuestTryOnCookie(new NextResponse(imageBuffer, {
       status: 200,
       headers: {
         "Content-Type": imagePart.inlineData.mimeType ?? "image/png",
       },
-    });
+    }), shouldMarkGuestTryOnUsed);
 
   } catch (err: any) {
       console.error("Try-on error", err);
@@ -343,7 +382,10 @@ export async function POST(req: NextRequest) {
         message = "The try-on model is temporarily rate limited. Please try again in a moment.";
       }
 
-      return NextResponse.json({ error: message }, { status });
+      return withGuestTryOnCookie(
+        NextResponse.json({ error: message }, { status }),
+        shouldMarkGuestTryOnUsed
+      );
     }
 }
 

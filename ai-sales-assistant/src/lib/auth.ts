@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
+import type { Collection } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 
 export const AUTH_COOKIE_NAME = "beta_session";
@@ -85,7 +86,7 @@ export const clearSessionCookie = (response: NextResponse) => {
 export const createSession = async (userId: ObjectId) => {
   const client = await clientPromise;
   const db = client.db("store");
-  const sessions = db.collection<SessionDoc>("sessions");
+  const sessions = db.collection("sessions") as Collection<SessionDoc>;
 
   const token = generateSessionToken();
   const sessionTokenHash = hashSessionToken(token);
@@ -108,7 +109,7 @@ export const createSession = async (userId: ObjectId) => {
 export const destroySessionByRawToken = async (token: string) => {
   const client = await clientPromise;
   const db = client.db("store");
-  const sessions = db.collection<SessionDoc>("sessions");
+  const sessions = db.collection("sessions") as Collection<SessionDoc>;
   const sessionTokenHash = hashSessionToken(token);
 
   await sessions.deleteOne({ sessionTokenHash });
@@ -120,8 +121,8 @@ export const findUserBySessionFromRequest = async (req: NextRequest) => {
 
   const client = await clientPromise;
   const db = client.db("store");
-  const sessions = db.collection<SessionDoc>("sessions");
-  const users = db.collection<UserDoc>("users");
+  const sessions = db.collection("sessions") as Collection<SessionDoc>;
+  const users = db.collection("users") as Collection<UserDoc>;
   const sessionTokenHash = hashSessionToken(token);
 
   const session = await sessions.findOne({ sessionTokenHash });
@@ -145,4 +146,3 @@ export const findUserBySessionFromRequest = async (req: NextRequest) => {
     token,
   };
 };
-

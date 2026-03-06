@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
+import type { Collection } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { findUserBySessionFromRequest } from "@/lib/auth";
 
@@ -36,7 +37,7 @@ export async function GET(req: NextRequest) {
 
     const client = await clientPromise;
     const db = client.db("store");
-    const weeklyCredits = db.collection<WeeklyCreditsDoc>("weekly_credits");
+    const weeklyCredits = db.collection("weekly_credits") as Collection<WeeklyCreditsDoc>;
 
     const now = new Date();
     const weekKey = toIsoWeekKey(now);
