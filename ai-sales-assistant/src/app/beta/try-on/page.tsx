@@ -8,7 +8,7 @@ import {
   type AuthMode,
   type MePayload,
 } from "@/app/beta/components/beta-account-panel";
-import { BetaHistoryPanel } from "@/app/beta/components/beta-history-panel";
+import { BetaHistoryComingSoonPanel } from "@/app/beta/components/beta-history-coming-soon-panel";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 export default function BetaTryOnPage() {
@@ -173,7 +173,7 @@ export default function BetaTryOnPage() {
               activePanel === "shop" ? "block min-[1400px]:flex" : "hidden min-[1400px]:flex"
             }`}
           >
-            <BetaHistoryPanel />
+            <BetaHistoryComingSoonPanel />
           </div>
 
           <div
