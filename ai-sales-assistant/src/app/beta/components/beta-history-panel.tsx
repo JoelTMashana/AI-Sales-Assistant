@@ -102,7 +102,7 @@ export function BetaHistoryPanel() {
                   </h2>
                   <p className="mt-1 max-w-sm text-sm leading-6 text-[var(--beta-text-secondary)]">
                     A saved grid of fits you have already tested. Tap any card to
-                    open it full size.
+                    open it full size
                   </p>
                 </div>
                 <div className="shrink-0 rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.76)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--beta-text-secondary)]">

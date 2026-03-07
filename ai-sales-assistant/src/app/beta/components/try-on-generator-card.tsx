@@ -144,7 +144,7 @@ export const TryOnGeneratorCard = ({
                     Build your look
                   </h2>
                   <p className="mt-1 max-w-xs text-sm leading-6 text-[var(--beta-text-secondary)]">
-                    Load your selfie first, then add the outfit reference you want to test.
+                    Load your selfie first, then add the outfit reference you want to test
                   </p>
                 </div>
                 <div className="shrink-0 rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.74)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--beta-text-secondary)]">
@@ -164,7 +164,7 @@ export const TryOnGeneratorCard = ({
                       Your selfie
                     </h3>
                     <p className="mt-1 text-xs leading-5 text-[var(--beta-text-secondary)]">
-                      Front-facing, good light, face visible.
+                      Front-facing, good light, face visible
                     </p>
                   </div>
                   <span
@@ -210,7 +210,7 @@ export const TryOnGeneratorCard = ({
                     <span className="flex flex-col items-center gap-1">
                       <span>Tap to upload selfie</span>
                       <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
-                        JPG, PNG, HEIC
+                        JPG, PNG
                       </span>
                     </span>
                   )}
@@ -227,7 +227,7 @@ export const TryOnGeneratorCard = ({
                       Outfit reference
                     </h3>
                     <p className="mt-1 text-xs leading-5 text-[var(--beta-text-secondary)]">
-                      Screenshot the exact item or look you want to test.
+                      Screenshot the exact item or look you want to test
                     </p>
                   </div>
                   <span
@@ -289,8 +289,8 @@ export const TryOnGeneratorCard = ({
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[var(--beta-text-muted)]">
                     {canGenerate
-                      ? "Both images are in place. Generate when you are ready."
-                      : "Upload both images to unlock the generator."}
+                      ? "Both images are in place. Generate when you are ready"
+                      : "Upload both images to unlock the generator"}
                   </p>
                 </div>
               </div>
@@ -343,7 +343,7 @@ export const TryOnGeneratorCard = ({
                 You are out of credits
               </h3>
               <p className="mt-2 text-sm text-[var(--beta-text-secondary)]">
-                Register for 10 free credits a week.
+                Register for 10 free credits a week
               </p>
 
               <div className="mt-4 flex flex-col gap-2">

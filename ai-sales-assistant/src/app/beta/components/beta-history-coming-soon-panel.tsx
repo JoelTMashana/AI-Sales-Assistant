@@ -20,7 +20,7 @@ export function BetaHistoryComingSoonPanel() {
             </h2>
             <p className="mt-1 max-w-sm text-sm leading-6 text-[var(--beta-text-secondary)]">
               Saved try-ons are not live in this beta yet. Keep generating looks
-              for now and we will add your history in a later update.
+              for now and we will add your history in a later update
             </p>
           </div>
 
@@ -31,7 +31,7 @@ export function BetaHistoryComingSoonPanel() {
               </h3>
               <p className="mt-2 text-sm leading-6 text-[var(--beta-text-secondary)]">
                 Once history is live, this tab will show the looks you generated
-                while signed in.
+                while signed in
               </p>
             </div>
           </div>

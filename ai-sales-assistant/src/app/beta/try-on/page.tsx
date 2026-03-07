@@ -134,6 +134,7 @@ export default function BetaTryOnPage() {
   };
 
   const isAuthenticated = Boolean(profile?.user?.id);
+  const tryOnViewerKey = profile?.user?.id ?? "guest";
 
   useEffect(() => {
     const switchedToLogin =
@@ -199,6 +200,7 @@ export default function BetaTryOnPage() {
             </div>
             <div className={activePanel === "chat" ? "block" : "hidden"}>
               <TryOnGeneratorCard
+                key={tryOnViewerKey}
                 onAuthRequired={() => setActivePanel("login")}
                 onCreditsChanged={isAuthenticated ? loadProfile : undefined}
               />

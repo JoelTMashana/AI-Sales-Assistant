@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "db:init-beta-schema": "node scripts/init-beta-schema.mjs"
+    "db:init-beta-schema": "node scripts/init-beta-schema.mjs",
+    "db:seed-beta-user": "node scripts/seed-beta-user.mjs"
   },
   "dependencies": {
     "@chatscope/chat-ui-kit-react": "^2.1.1",
