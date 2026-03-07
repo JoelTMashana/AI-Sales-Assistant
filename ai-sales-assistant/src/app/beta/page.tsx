@@ -9,7 +9,7 @@ export default function BetaPage() {
       <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-end px-5 pb-6 pt-24 sm:px-8 sm:pb-10 sm:pt-28 lg:px-12 lg:pb-14">
         <div className="max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/68 sm:text-xs">
-            AI Sales Assistant Beta
+            Join Orbit Beta
           </p>
 
           <h1 className="mt-4 max-w-[11ch] text-5xl font-black leading-[0.92] tracking-[-0.05em] text-white sm:text-7xl lg:text-8xl">
