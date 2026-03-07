@@ -24,6 +24,7 @@ export const TryOnGeneratorCard = ({
   const [statusKind, setStatusKind] = useState<"error" | "success" | null>(null);
   const selfieInputRef = useRef<HTMLInputElement | null>(null);
   const garmentInputRef = useRef<HTMLInputElement | null>(null);
+  const statusHideTimeoutRef = useRef<number | null>(null);
 
   const canGenerate = Boolean(selfieImage && garmentImage) && !isGenerating;
   const canViewTryOn = Boolean(tryOnBlob);
@@ -66,6 +67,30 @@ export const TryOnGeneratorCard = ({
 
     return () => URL.revokeObjectURL(nextUrl);
   }, [garmentImage]);
+
+  useEffect(() => {
+    if (statusHideTimeoutRef.current) {
+      window.clearTimeout(statusHideTimeoutRef.current);
+      statusHideTimeoutRef.current = null;
+    }
+
+    if (statusKind !== "success" || !statusMessage) {
+      return;
+    }
+
+    statusHideTimeoutRef.current = window.setTimeout(() => {
+      setStatusMessage(null);
+      setStatusKind(null);
+      statusHideTimeoutRef.current = null;
+    }, 10000);
+
+    return () => {
+      if (statusHideTimeoutRef.current) {
+        window.clearTimeout(statusHideTimeoutRef.current);
+        statusHideTimeoutRef.current = null;
+      }
+    };
+  }, [statusKind, statusMessage]);
 
   const handleGenerate = async () => {
     if (!selfieImage || !garmentImage || isGenerating) {
@@ -116,11 +141,11 @@ export const TryOnGeneratorCard = ({
       const blob = await res.blob();
       setTryOnBlob(blob);
       setStatusKind("success");
-      setStatusMessage("Try-on generated successfully.");
+      setStatusMessage("Your look is ready");
     } catch (error) {
       console.error("Try-on request failed:", error);
       setStatusKind("error");
-      setStatusMessage("Network error while generating try-on.");
+      setStatusMessage("Network error while generating try-on");
     } finally {
       setIsGenerating(false);
       if (onCreditsChanged) {
@@ -144,7 +169,7 @@ export const TryOnGeneratorCard = ({
                     Build your look
                   </h2>
                   <p className="mt-1 max-w-xs text-sm leading-6 text-[var(--beta-text-secondary)]">
-                    Load your selfie first, then add the outfit reference you want to test
+                    Add your selfie and the look you want to try
                   </p>
                 </div>
                 <div className="shrink-0 rounded-full border border-[rgba(203,213,225,0.72)] bg-[rgba(255,255,255,0.74)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--beta-text-secondary)]">
@@ -224,10 +249,10 @@ export const TryOnGeneratorCard = ({
                       Step 2
                     </p>
                     <h3 className="mt-1 text-base font-semibold text-[var(--beta-text-primary)]">
-                      Outfit reference
+                      Outfit
                     </h3>
                     <p className="mt-1 text-xs leading-5 text-[var(--beta-text-secondary)]">
-                      Screenshot the exact item or look you want to test
+                      Screenshot the exact item or look you want
                     </p>
                   </div>
                   <span
@@ -289,7 +314,7 @@ export const TryOnGeneratorCard = ({
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[var(--beta-text-muted)]">
                     {canGenerate
-                      ? "Both images are in place. Generate when you are ready"
+                      ? "Everything’s set, generate your try-on"
                       : "Upload both images to unlock the generator"}
                   </p>
                 </div>
@@ -321,20 +346,22 @@ export const TryOnGeneratorCard = ({
                       : "border border-[rgba(203,213,225,0.66)] bg-[rgba(241,245,249,0.82)] text-[var(--beta-text-muted)] cursor-not-allowed"
                   }`}
                 >
-                  See result
+                  Open result
                 </button>
               </div>
-              {statusMessage && (
-                <p
-                  className={`mt-2 text-xs text-center ${
-                    statusKind === "error"
-                      ? "text-[var(--beta-error)]"
-                      : "text-[var(--beta-success)]"
-                  }`}
-                >
-                  {statusMessage}
-                </p>
-              )}
+              <div className="mt-2 flex min-h-10 items-start justify-center">
+                {statusMessage && (
+                  <p
+                    className={`text-center text-xs leading-5 ${
+                      statusKind === "error"
+                        ? "text-[var(--beta-error)]"
+                        : "text-[var(--beta-success)]"
+                    }`}
+                  >
+                    {statusMessage}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>
