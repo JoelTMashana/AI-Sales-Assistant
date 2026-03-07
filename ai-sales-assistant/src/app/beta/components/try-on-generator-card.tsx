@@ -5,9 +5,13 @@ import { BetaTryOnOverlay } from "@/app/beta/components/beta-try-on-overlay";
 
 type TryOnGeneratorCardProps = {
   onAuthRequired?: () => void;
+  onCreditsChanged?: () => Promise<unknown> | void;
 };
 
-export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) => {
+export const TryOnGeneratorCard = ({
+  onAuthRequired,
+  onCreditsChanged,
+}: TryOnGeneratorCardProps) => {
   const [selfieImage, setSelfieImage] = useState<File | null>(null);
   const [garmentImage, setGarmentImage] = useState<File | null>(null);
   const [selfiePreviewUrl, setSelfiePreviewUrl] = useState<string | null>(null);
@@ -119,11 +123,14 @@ export const TryOnGeneratorCard = ({ onAuthRequired }: TryOnGeneratorCardProps) 
       setStatusMessage("Network error while generating try-on.");
     } finally {
       setIsGenerating(false);
+      if (onCreditsChanged) {
+        await onCreditsChanged();
+      }
     }
   };
 
   return (
-    <section className="w-full chat-shell min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
+    <section className="beta-app-shell w-full min-[1400px]:h-screen flex flex-col justify-start min-[1400px]:justify-center px-0 min-[1400px]:px-4">
       <div className="relative w-full h-full min-[1400px]:h-[80vh] min-[1400px]:max-h-[80vh]">
         <div className="beta-panel w-full h-full rounded-3xl min-[1400px]:rounded-3xl border overflow-hidden p-4 sm:p-5">
           <div className="h-full min-h-0 flex flex-col">

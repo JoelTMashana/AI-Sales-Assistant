@@ -1,13 +1,10 @@
-"use client";
-
-import "../style.css";
-import Home from "../page";
+import { LegacyAssistantHome } from "@/app/components/legacy-assistant-home";
 
 export default function EmbedPage() {
   // Minimal wrapper so it behaves nicely in an iframe
   return (
     <div className="w-full h-screen overflow-hidden">
-      <Home />
+      <LegacyAssistantHome />
     </div>
   );
 }

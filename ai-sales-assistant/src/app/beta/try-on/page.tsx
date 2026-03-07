@@ -10,7 +10,7 @@ import {
   type MePayload,
 } from "@/app/beta/components/beta-account-panel";
 import { BetaHistoryComingSoonPanel } from "@/app/beta/components/beta-history-coming-soon-panel";
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 export default function BetaTryOnPage() {
   const [activePanel, setActivePanel] = useState<"shop" | "chat" | "login">("chat");
@@ -21,10 +21,11 @@ export default function BetaTryOnPage() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [authSuccess, setAuthSuccess] = useState<string | null>(null);
   const [profile, setProfile] = useState<MePayload | null>(null);
+  const previousActivePanelRef = useRef<"shop" | "chat" | "login">("chat");
 
   const loadProfile = useCallback(async () => {
     try {
-      const res = await fetch("/api/me");
+      const res = await fetch("/api/me", { cache: "no-store" });
       if (!res.ok) {
         setProfile(null);
         return null;
@@ -134,18 +135,28 @@ export default function BetaTryOnPage() {
 
   const isAuthenticated = Boolean(profile?.user?.id);
 
+  useEffect(() => {
+    const switchedToLogin =
+      previousActivePanelRef.current !== "login" && activePanel === "login";
+    previousActivePanelRef.current = activePanel;
+
+    if (switchedToLogin && isAuthenticated) {
+      void loadProfile();
+    }
+  }, [activePanel, isAuthenticated, loadProfile]);
+
   return (
     <>
       <BetaDesktopComingSoon className="hidden min-[1367px]:block" />
 
-      <main className="beta-theme beta-brand-gradient relative isolate min-[1367px]:hidden min-h-screen overflow-hidden">
+      <main className="beta-theme beta-brand-gradient relative isolate min-[1367px]:hidden min-h-[100svh] overflow-hidden">
         <BetaAppAtmosphere />
 
         <div
           className="
             relative z-10
-            mx-auto flex min-h-screen w-full max-w-[2200px] flex-col min-[1400px]:flex-row
-            px-3 sm:px-6
+            mx-auto flex min-h-[100svh] w-full max-w-[2200px] flex-col min-[1400px]:flex-row
+            px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6
             font-sans
           "
         >
@@ -187,9 +198,16 @@ export default function BetaTryOnPage() {
               />
             </div>
             <div className={activePanel === "chat" ? "block" : "hidden"}>
-              <TryOnGeneratorCard onAuthRequired={() => setActivePanel("login")} />
+              <TryOnGeneratorCard
+                onAuthRequired={() => setActivePanel("login")}
+                onCreditsChanged={isAuthenticated ? loadProfile : undefined}
+              />
             </div>
           </div>
+
+          <footer className="mt-3 text-center text-[11px] text-white/46 sm:text-xs">
+            &copy; 2026 Orbit
+          </footer>
         </div>
       </main>
     </>

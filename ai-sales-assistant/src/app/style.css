@@ -41,6 +41,16 @@ body {
   }
 }
 
+.beta-app-shell {
+  height: calc(100vh - 8.5rem);
+}
+
+@supports (height: 100svh) {
+  .beta-app-shell {
+    height: calc(100svh - 8.5rem);
+  }
+}
+
 /* =========================================================
    CHATSC0PE – GLOBAL OVERRIDES
    ========================================================= */
