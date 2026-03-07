@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="brand-gradient" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#031826" />
+      <stop offset="0.48" stop-color="#064454" />
+      <stop offset="1" stop-color="#14B8A6" />
+    </linearGradient>
+    <radialGradient
+      id="highlight"
+      cx="0"
+      cy="0"
+      r="1"
+      gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(24 21) rotate(39.5) scale(19.7588)"
+    >
+      <stop stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="24" fill="url(#brand-gradient)" />
+  <circle cx="32" cy="32" r="24" fill="url(#highlight)" />
+</svg>
