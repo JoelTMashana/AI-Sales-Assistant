@@ -26,9 +26,6 @@ export function BetaHistoryComingSoonPanel() {
 
           <div className="flex min-h-0 flex-1 items-center justify-center px-5 py-6 sm:px-6">
             <div className="beta-panel-subtle w-full max-w-md rounded-[28px] border p-6 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--beta-accent-soft)] text-lg font-semibold text-[var(--beta-accent-strong)]">
-                01
-              </div>
               <h3 className="mt-4 text-lg font-semibold text-[var(--beta-text-primary)]">
                 Saved results are on the way
               </h3>
