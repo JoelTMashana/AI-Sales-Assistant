@@ -300,8 +300,11 @@ export const TryOnGeneratorCard = ({
                   type="button"
                   onClick={handleGenerate}
                   disabled={!canGenerate}
+                  aria-busy={isGenerating}
                   className={`w-full h-11 rounded-4xl text-sm font-semibold transition-colors ${
-                    canGenerate
+                    isGenerating
+                      ? "beta-generate-button-loading"
+                      : canGenerate
                       ? "bg-[var(--beta-accent-strong)] text-white hover:bg-[var(--beta-accent)]"
                       : "bg-[var(--beta-border)] text-[var(--beta-text-muted)] cursor-not-allowed"
                   }`}
