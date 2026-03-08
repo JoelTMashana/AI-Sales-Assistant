@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BetaTryOnOverlay } from "@/app/beta/components/beta-try-on-overlay";
+import { validateSelfieFile } from "@/lib/vision/selfie-validator";
 
 type TryOnGeneratorCardProps = {
   onAuthRequired?: () => void;
@@ -20,18 +21,24 @@ export const TryOnGeneratorCard = ({
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
   const [isAuthPromptOpen, setIsAuthPromptOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isSelfieValidating, setIsSelfieValidating] = useState(false);
+  const [selfieValidationError, setSelfieValidationError] = useState<string | null>(
+    null
+  );
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusKind, setStatusKind] = useState<"error" | "success" | null>(null);
   const selfieInputRef = useRef<HTMLInputElement | null>(null);
   const garmentInputRef = useRef<HTMLInputElement | null>(null);
   const statusHideTimeoutRef = useRef<number | null>(null);
 
-  const canGenerate = Boolean(selfieImage && garmentImage) && !isGenerating;
+  const canGenerate =
+    Boolean(selfieImage && garmentImage) && !isGenerating && !isSelfieValidating;
   const canViewTryOn = Boolean(tryOnBlob);
   const uploadCount = Number(Boolean(selfieImage)) + Number(Boolean(garmentImage));
 
   const clearSelfieImage = () => {
     setSelfieImage(null);
+    setSelfieValidationError(null);
     if (selfieInputRef.current) {
       selfieInputRef.current.value = "";
     }
@@ -91,6 +98,41 @@ export const TryOnGeneratorCard = ({
       }
     };
   }, [statusKind, statusMessage]);
+
+  const handleSelfieFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const nextFile = e.target.files?.[0] ?? null;
+
+    if (!nextFile) {
+      setSelfieValidationError(null);
+      return;
+    }
+
+    setIsSelfieValidating(true);
+    setSelfieValidationError(null);
+
+    try {
+      const result = await validateSelfieFile(nextFile);
+
+      if (!result.valid) {
+        setSelfieValidationError(result.message);
+        e.target.value = "";
+        return;
+      }
+
+      setSelfieImage(nextFile);
+      setSelfieValidationError(null);
+    } catch (error) {
+      console.error("Selfie validation failed:", error);
+      setSelfieValidationError(
+        "We couldn't verify that selfie right now. Please try again."
+      );
+      e.target.value = "";
+    } finally {
+      setIsSelfieValidating(false);
+    }
+  };
 
   const handleGenerate = async () => {
     if (!selfieImage || !garmentImage || isGenerating) {
@@ -194,22 +236,35 @@ export const TryOnGeneratorCard = ({
                   </div>
                   <span
                     className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
-                      selfiePreviewUrl
+                      isSelfieValidating
+                        ? "bg-white/80 text-[var(--beta-text-secondary)]"
+                        : selfiePreviewUrl
                         ? "bg-[var(--beta-accent-soft)] text-[var(--beta-accent-strong)]"
                         : "bg-white/70 text-[var(--beta-text-muted)]"
                     }`}
                   >
-                    {selfiePreviewUrl ? "Loaded" : "Needed"}
+                    {isSelfieValidating
+                      ? "Checking"
+                      : selfiePreviewUrl
+                      ? "Loaded"
+                      : "Needed"}
                   </span>
                 </div>
 
-                <label className="relative mt-3 flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[var(--beta-border-strong)] bg-[rgba(255,255,255,0.76)] px-3 text-center text-sm font-medium text-[var(--beta-text-secondary)] transition-colors hover:bg-[rgba(255,255,255,0.88)]">
+                <label
+                  className={`relative mt-3 flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[var(--beta-border-strong)] bg-[rgba(255,255,255,0.76)] px-3 text-center text-sm font-medium text-[var(--beta-text-secondary)] transition-colors ${
+                    isSelfieValidating
+                      ? "cursor-wait opacity-80"
+                      : "hover:bg-[rgba(255,255,255,0.88)]"
+                  }`}
+                >
                   <input
                     ref={selfieInputRef}
                     type="file"
                     accept="image/*"
+                    disabled={isSelfieValidating}
                     className="hidden rounded-4xl"
-                    onChange={(e) => setSelfieImage(e.target.files?.[0] ?? null)}
+                    onChange={handleSelfieFileChange}
                   />
                   {selfiePreviewUrl ? (
                     <>
@@ -233,13 +288,20 @@ export const TryOnGeneratorCard = ({
                     </>
                   ) : (
                     <span className="flex flex-col items-center gap-1">
-                      <span>Tap to upload selfie</span>
+                      <span>
+                        {isSelfieValidating ? "Checking selfie..." : "Tap to upload selfie"}
+                      </span>
                       <span className="text-[11px] font-normal text-[var(--beta-text-muted)]">
                         JPG, PNG
                       </span>
                     </span>
                   )}
                 </label>
+                {selfieValidationError && (
+                  <p className="mt-2 text-xs leading-5 text-[var(--beta-error)]">
+                    {selfieValidationError}
+                  </p>
+                )}
               </article>
 
               <article className="rounded-[28px] border border-[rgba(203,213,225,0.7)] bg-[rgba(241,245,249,0.84)] p-3 shadow-[0_10px_24px_rgba(15,23,42,0.04)] sm:p-4">
@@ -313,7 +375,9 @@ export const TryOnGeneratorCard = ({
                     Generate Preview
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[var(--beta-text-muted)]">
-                    {canGenerate
+                    {isSelfieValidating
+                      ? "Checking your selfie before unlock"
+                      : canGenerate
                       ? "Everything’s set, generate your try-on"
                       : "Upload both images to unlock the generator"}
                   </p>

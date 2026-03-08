@@ -17,6 +17,7 @@
     "@langchain/community": "^0.3.57",
     "@langchain/langgraph": "^0.4.9",
     "@langchain/openai": "^0.6.14",
+    "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
     "bcryptjs": "^2.4.3",
     "csv-parse": "^6.1.0",
     "lucide-react": "^0.545.0",

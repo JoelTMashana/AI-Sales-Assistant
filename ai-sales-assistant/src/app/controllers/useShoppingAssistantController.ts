@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
 import { brandConfig } from "@/config/brand-config";
+import { validateSelfieFile } from "@/lib/vision/selfie-validator";
 
 type Product = any;
 
@@ -54,6 +55,7 @@ export function useShoppingAssistantController() {
     mode, setMode,
     isTryingOn,
     setUserImage,
+    setToast,
   } = useAppStore();
 
   const initialLoadRef = useRef(true);
@@ -76,6 +78,28 @@ export function useShoppingAssistantController() {
     setTryOnProduct(product);
     setTryOnBlob(blob);
     setIsTryOnOverlayOpen(true);
+  };
+
+  const handleAttachUserImage = async (file: File) => {
+    try {
+      const result = await validateSelfieFile(file);
+
+      if (!result.valid) {
+        setToast({
+          type: "error",
+          message: result.message,
+        });
+        return;
+      }
+
+      setUserImage(file);
+    } catch (error) {
+      console.error("User selfie validation failed:", error);
+      setToast({
+        type: "error",
+        message: "We couldn't verify that selfie right now. Please try again.",
+      });
+    }
   };
 
   const handleCloseTryOnOverlay = () => {
@@ -404,6 +428,7 @@ export function useShoppingAssistantController() {
     sendItemToBasket,
     handleProductClick,
     handleCloseOverlay,
+    handleAttachUserImage,
     handleTryOnReady,
     handleCloseTryOnOverlay,
   };

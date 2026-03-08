@@ -16,7 +16,7 @@ type ChatSectionProps = {
   query: string;
   setQuery: (val: string) => void;
   sendChat: (message?: string) => void;
-  onAttachImage?: (file: File) => void;
+  onAttachImage?: (file: File) => void | Promise<void>;
   onClose?: () => void;
 };
 
@@ -46,7 +46,10 @@ export const ChatSection = (props: ChatSectionProps) => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) props.onAttachImage?.(file);
+    if (file) {
+      void props.onAttachImage?.(file);
+    }
+    e.target.value = "";
   };
 
   const handleCloseClick =

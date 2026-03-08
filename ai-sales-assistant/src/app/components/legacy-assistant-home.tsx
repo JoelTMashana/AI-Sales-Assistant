@@ -155,7 +155,7 @@ export function LegacyAssistantHome() {
             query={shoppingAssistantController.query}
             setQuery={shoppingAssistantController.setQuery}
             sendChat={shoppingAssistantController.sendChat}
-            onAttachImage={shoppingAssistantController.setUserImage}
+            onAttachImage={shoppingAssistantController.handleAttachUserImage}
             onClose={handleCloseClick}
           />
         </div>
