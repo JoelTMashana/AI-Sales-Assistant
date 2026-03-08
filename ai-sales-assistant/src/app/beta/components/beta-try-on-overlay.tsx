@@ -83,7 +83,7 @@ export function BetaTryOnOverlay({
               onClick={handleDownload}
               className="h-10 rounded-4xl bg-[var(--beta-accent-strong)] px-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--beta-accent)]"
             >
-              Save
+              Download
             </button>
             <button
               type="button"
