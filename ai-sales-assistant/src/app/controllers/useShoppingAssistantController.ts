@@ -1,7 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { brandConfig } from "@/config/brand-config";
+import { validateSelfieFile } from "@/lib/vision/selfie-validator";
 
 type Product = any;
 
@@ -52,6 +54,8 @@ export function useShoppingAssistantController() {
     isTyping, setIsTyping,
     mode, setMode,
     isTryingOn,
+    setUserImage,
+    setToast,
   } = useAppStore();
 
   const initialLoadRef = useRef(true);
@@ -74,6 +78,28 @@ export function useShoppingAssistantController() {
     setTryOnProduct(product);
     setTryOnBlob(blob);
     setIsTryOnOverlayOpen(true);
+  };
+
+  const handleAttachUserImage = async (file: File) => {
+    try {
+      const result = await validateSelfieFile(file);
+
+      if (!result.valid) {
+        setToast({
+          type: "error",
+          message: result.message,
+        });
+        return;
+      }
+
+      setUserImage(file);
+    } catch (error) {
+      console.error("User selfie validation failed:", error);
+      setToast({
+        type: "error",
+        message: "We couldn't verify that selfie right now. Please try again.",
+      });
+    }
   };
 
   const handleCloseTryOnOverlay = () => {
@@ -112,7 +138,10 @@ export function useShoppingAssistantController() {
   };
 
   const loadInitialProducts = async () => {
-    const queries = ["tees", "trousers"];
+    const queries =
+      brandConfig.defaultSearchQueries.length > 0
+        ? brandConfig.defaultSearchQueries
+        : ["hoodies", "tees", "trousers"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
     try {
@@ -146,8 +175,7 @@ export function useShoppingAssistantController() {
     await sleep(300);
 
     const welcome = {
-      message:
-        "I’m your stylist. Tell me the look and I’ll curate it. Upload a selfie any time to see it on you",
+      message: brandConfig.welcomeMessage,
       sentTime: new Date().toISOString(),
       sender: "AI Assistant",
       direction: "incoming",
@@ -354,8 +382,8 @@ export function useShoppingAssistantController() {
   };
 
   const typingTextByMode: Record<string, string> = {
-    search: "Working on your request…",
-    "try-on": "Working on your request…",
+    search: "Working on your requestâ€¦",
+    "try-on": "Working on your requestâ€¦",
   };
 
   const placeholderByMode: Record<string, string> = {
@@ -374,6 +402,7 @@ export function useShoppingAssistantController() {
     isTryingOn,
     mode,
     setMode,
+    setUserImage,
     visibleResults,
     incomingResults,
     isTransitioning,
@@ -399,7 +428,9 @@ export function useShoppingAssistantController() {
     sendItemToBasket,
     handleProductClick,
     handleCloseOverlay,
+    handleAttachUserImage,
     handleTryOnReady,
     handleCloseTryOnOverlay,
   };
 }
+

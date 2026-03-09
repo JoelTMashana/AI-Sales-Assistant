@@ -6,9 +6,7 @@ import {
   MessageInput,
 } from "@chatscope/chat-ui-kit-react";
 import ReactMarkdown from "react-markdown";
-import { useRef, useEffect, useCallback } from "react";
-import { useAppStore } from "@/lib/store";
-import { useVoiceAssistant } from "@/app/controllers/useVoiceAssistant";
+import { useRef, useEffect } from "react";
 
 
 type ChatSectionProps = {
@@ -18,6 +16,7 @@ type ChatSectionProps = {
   query: string;
   setQuery: (val: string) => void;
   sendChat: (message?: string) => void;
+  onAttachImage?: (file: File) => void | Promise<void>;
   onClose?: () => void;
 };
 
@@ -25,14 +24,8 @@ export const ChatSection = (props: ChatSectionProps) => {
   const { isTyping, messages, placeholderText, query, setQuery, sendChat } =
     props;
 
-  const sendChatRef = useRef(sendChat);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const setUserImage = useAppStore((s) => s.setUserImage);
   const scrollTrapRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    sendChatRef.current = sendChat;
-  }, [sendChat]);
 
   useEffect(() => {
     const el = scrollTrapRef.current;
@@ -51,20 +44,12 @@ export const ChatSection = (props: ChatSectionProps) => {
     };
   }, []);
 
-  const handleTranscript = useCallback((text: string) => {
-    if (!text.trim()) return;
-    sendChatRef.current?.(text);
-  }, []);
-
-  useVoiceAssistant({
-    enableAssistantReply: false,
-    onTranscript: handleTranscript,
-  });
-
-
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) setUserImage(file);
+    if (file) {
+      void props.onAttachImage?.(file);
+    }
+    e.target.value = "";
   };
 
   const handleCloseClick =
@@ -95,7 +80,7 @@ export const ChatSection = (props: ChatSectionProps) => {
               flex items-center justify-center
               w-8 h-8 rounded-full
               border border-neutral-200
-              bg-white/95 text-neutral-500
+              bg-white text-neutral-500
               hover:bg-neutral-50 hover:text-neutral-900
               shadow-sm text-sm
               cursor-pointer
@@ -104,7 +89,7 @@ export const ChatSection = (props: ChatSectionProps) => {
             ✕
           </button>
         {/* Rounded chat card */}
-        <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white/90 shadow-sm overflow-hidden">
+        <div className="w-full h-full rounded-b-3xl rounded-t-none min-[1400px]:rounded-3xl border border-neutral-200 bg-white shadow-sm overflow-hidden">
           <MainContainer style={{ height: "100%", width: "100%" }}>
             <ChatContainer>
               <MessageList autoScrollToBottom>

@@ -3,7 +3,7 @@
    ========================================================= */
 
 body {
-  background: transparent;
+  background: transparent
 }
 
 html,
@@ -38,6 +38,16 @@ body {
 @supports (height: 100dvh) {
   .chat-shell {
     height: calc(100dvh - 5.5rem);
+  }
+}
+
+.beta-app-shell {
+  height: calc(100vh - 8.5rem);
+}
+
+@supports (height: 100svh) {
+  .beta-app-shell {
+    height: calc(100svh - 8.5rem);
   }
 }
 
@@ -411,7 +421,7 @@ body {
 /* Outer chat card styling */
 .cs-main-container {
   border-radius: 24px;
-  background: #f9fafb;
+  background: #fff;
   padding: 8px;
 }
 
@@ -610,12 +620,57 @@ body {
   animation: tryon-progress 1.2s linear infinite;
 }
 
+.beta-generate-button-loading {
+  color: #ffffff;
+  cursor: not-allowed;
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.22), transparent 26%),
+    linear-gradient(120deg, #0f766e, #14b8a6, #2dd4bf, #0f766e);
+  background-size: auto, 220% 100%;
+  box-shadow:
+    0 14px 32px rgba(13, 148, 136, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation:
+    beta-generate-button-flow 3s ease-in-out infinite,
+    beta-generate-button-pulse 3.4s ease-in-out infinite;
+}
+
 @keyframes tryon-progress {
   0% {
     background-position: 0% 50%;
   }
   100% {
     background-position: 100% 50%;
+  }
+}
+
+@keyframes beta-generate-button-flow {
+  0% {
+    background-position: center, 12% 50%;
+  }
+  50% {
+    background-position: center, 88% 50%;
+  }
+  100% {
+    background-position: center, 12% 50%;
+  }
+}
+
+@keyframes beta-generate-button-pulse {
+  0% {
+    box-shadow:
+      0 12px 28px rgba(13, 148, 136, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 16px 36px rgba(13, 148, 136, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  100% {
+    box-shadow:
+      0 12px 28px rgba(13, 148, 136, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 }
 
