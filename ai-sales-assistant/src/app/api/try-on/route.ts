@@ -6,6 +6,10 @@ import type { Collection } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { findUserBySessionFromRequest } from "@/lib/auth";
 import {
+  GarmentValidationServiceError,
+  validateGarmentImageWithGemini,
+} from "@/lib/vision/server-garment-validator";
+import {
   SelfieValidationServiceError,
   validateSelfieImageWithGemini,
 } from "@/lib/vision/server-selfie-validator";
@@ -33,7 +37,15 @@ async function fetchAsBase64(url: string) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch image: ${res.status}`);
   const buffer = Buffer.from(await res.arrayBuffer());
-  return buffer.toString("base64");
+  const mimeTypeHeader = res.headers.get("content-type")?.split(";")[0]?.trim();
+
+  return {
+    data: buffer.toString("base64"),
+    mimeType:
+      mimeTypeHeader && mimeTypeHeader.startsWith("image/")
+        ? mimeTypeHeader
+        : "image/jpeg",
+  };
 }
 
 const toIsoWeekKey = (date = new Date()) => {
@@ -215,6 +227,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let garmentB64 = "";
+    let garmentMimeType = "image/jpeg";
+
+    if (garmentFile) {
+      const garmentArrayBuffer = await garmentFile.arrayBuffer();
+      garmentB64 = Buffer.from(garmentArrayBuffer).toString("base64");
+      garmentMimeType = garmentFile.type || "image/jpeg";
+    } else if (hasGarmentUrl) {
+      const garmentImageData = await fetchAsBase64(garmentImageUrl);
+      garmentB64 = garmentImageData.data;
+      garmentMimeType = garmentImageData.mimeType;
+    } else {
+      return NextResponse.json(
+        { error: "Missing garment image input." },
+        { status: 400 }
+      );
+    }
+
+    const garmentValidation = await validateGarmentImageWithGemini({
+      ai,
+      mimeType: garmentMimeType,
+      data: garmentB64,
+      garmentPrompt,
+    });
+
+    if (!garmentValidation.valid) {
+      return NextResponse.json(
+        {
+          error:
+            garmentValidation.errorMessage ||
+            "Upload an outfit image that clearly shows clothing or footwear.",
+        },
+        { status: 400 }
+      );
+    }
+
     if (!isAuthenticated) {
       shouldMarkGuestTryOnUsed = true;
     } else {
@@ -233,22 +281,6 @@ export async function POST(req: NextRequest) {
           { status: 403 }
         );
       }
-    }
-
-    let garmentB64 = "";
-    let garmentMimeType = "image/jpeg";
-
-    if (garmentFile) {
-      const garmentArrayBuffer = await garmentFile.arrayBuffer();
-      garmentB64 = Buffer.from(garmentArrayBuffer).toString("base64");
-      garmentMimeType = garmentFile.type || "image/jpeg";
-    } else if (hasGarmentUrl) {
-      garmentB64 = await fetchAsBase64(garmentImageUrl);
-    } else {
-      return NextResponse.json(
-        { error: "Missing garment image input." },
-        { status: 400 }
-      );
     }
 
     /**
@@ -391,6 +423,13 @@ export async function POST(req: NextRequest) {
       let message = "Something went wrong with try-on.";
 
       if (err instanceof SelfieValidationServiceError) {
+        return withGuestTryOnCookie(
+          NextResponse.json({ error: err.message }, { status: err.status }),
+          shouldMarkGuestTryOnUsed
+        );
+      }
+
+      if (err instanceof GarmentValidationServiceError) {
         return withGuestTryOnCookie(
           NextResponse.json({ error: err.message }, { status: err.status }),
           shouldMarkGuestTryOnUsed

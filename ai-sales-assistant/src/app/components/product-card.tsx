@@ -70,6 +70,10 @@ export const ProductCard = ({
         }
       }
 
+      setToast({
+        type: "error",
+        message,
+      });
       console.error("try-on failed", res.status, message);
       return;
     }
@@ -84,6 +88,10 @@ export const ProductCard = ({
       // setToast({ type: "success", message: "Try-on ready!" });
     } catch (err) {
       console.error("try-on error", err);
+      setToast({
+        type: "error",
+        message: "Network error while generating try-on.",
+      });
     } finally {
       setIsTryingOn(false);
     }
