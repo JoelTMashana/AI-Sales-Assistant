@@ -5,6 +5,10 @@ import { ObjectId } from "mongodb";
 import type { Collection } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { findUserBySessionFromRequest } from "@/lib/auth";
+import {
+  SelfieValidationServiceError,
+  validateSelfieImageWithGemini,
+} from "@/lib/vision/server-selfie-validator";
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY!,
@@ -190,6 +194,27 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const selfieArrayBuffer = await userImage.arrayBuffer();
+    const selfieB64 = Buffer.from(selfieArrayBuffer).toString("base64");
+    const selfieMimeType = userImage.type || "image/jpeg";
+
+    const selfieValidation = await validateSelfieImageWithGemini({
+      ai,
+      mimeType: selfieMimeType,
+      data: selfieB64,
+    });
+
+    if (!selfieValidation.valid) {
+      return NextResponse.json(
+        {
+          error:
+            selfieValidation.errorMessage ||
+            "Upload a clear selfie with one visible human face.",
+        },
+        { status: 400 }
+      );
+    }
+
     if (!isAuthenticated) {
       shouldMarkGuestTryOnUsed = true;
     } else {
@@ -209,10 +234,6 @@ export async function POST(req: NextRequest) {
         );
       }
     }
-
-    // Convert selfie file to base64
-    const selfieArrayBuffer = await userImage.arrayBuffer();
-    const selfieB64 = Buffer.from(selfieArrayBuffer).toString("base64");
 
     let garmentB64 = "";
     let garmentMimeType = "image/jpeg";
@@ -368,6 +389,13 @@ export async function POST(req: NextRequest) {
 
       let status = 500;
       let message = "Something went wrong with try-on.";
+
+      if (err instanceof SelfieValidationServiceError) {
+        return withGuestTryOnCookie(
+          NextResponse.json({ error: err.message }, { status: err.status }),
+          shouldMarkGuestTryOnUsed
+        );
+      }
 
       const rawMessage = String(err?.message ?? "").toLowerCase();
 
