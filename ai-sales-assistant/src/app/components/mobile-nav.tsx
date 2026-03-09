@@ -43,7 +43,7 @@ export const MobileNav = ({
             }
           `}
         >
-          Style
+        Style
         </button>
         <button
           type="button"
