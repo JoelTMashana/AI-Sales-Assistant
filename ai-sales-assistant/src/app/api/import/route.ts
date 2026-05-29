@@ -4,6 +4,8 @@ import { parse } from "csv-parse/sync";
 import clientPromise from "@/lib/mongodb";
 import { OpenAIEmbeddings } from "@langchain/openai";
 
+const DB_NAME = process.env.MONGO_DB_NAME || "store";
+
 const expectedHeaders = [
   "slug",
   "title",
@@ -182,7 +184,7 @@ export async function POST(req: Request) {
     }));
 
     const client = await clientPromise;
-    const db = client.db("store");
+    const db = client.db(DB_NAME);
     const col = db.collection("products");
 
     // Delete previous catalogue for this store only

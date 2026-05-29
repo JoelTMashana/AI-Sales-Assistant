@@ -140,12 +140,22 @@ This script creates the beta-related MongoDB collections and indexes:
 
 The search flow expects a MongoDB Atlas Vector Search index named `products_vector_index` on the `products` collection.
 
+Use the bootstrap script:
+
+```bash
+npm run db:init-product-index
+```
+
+This creates the index via Atlas Search, not the regular MongoDB index list.
+
 Use:
 
 - vector field: `embedding`
 - dimensions: `1536`
 - similarity: `cosine`
-- filterable fields: `category`, `price`, `option1_value`
+- filterable fields: `category`, `price`, `option1_value`, `storeId`, `gender`
+
+If you inspect Atlas manually, check the `Search Indexes` tab for the `products` collection. It will not appear under the standard `Indexes` tab.
 
 Without that index, `/api/search` and chat-driven catalogue search will fail.
 

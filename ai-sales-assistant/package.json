@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:init-beta-schema": "node scripts/init-beta-schema.mjs",
+    "db:init-product-index": "node scripts/init-product-search-index.mjs",
     "db:seed-beta-user": "node scripts/seed-beta-user.mjs"
   },
   "dependencies": {

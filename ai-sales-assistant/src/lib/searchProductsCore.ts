@@ -4,6 +4,9 @@ import { OpenAIEmbeddings } from "@langchain/openai";
 const SEARCH_DEBUG_PREFIX = "[searchProductsCore]";
 const SEARCH_DEBUG_ENABLED =
   process.env.SEARCH_DEBUG === "true" || process.env.SEARCH_DEBUG === "1";
+const DB_NAME = process.env.MONGO_DB_NAME || "store";
+const VECTOR_INDEX_NAME =
+  process.env.MONGO_VECTOR_INDEX_NAME || "products_vector_index";
 
 const debugLog = (...args: unknown[]) => {
   if (SEARCH_DEBUG_ENABLED) {
@@ -26,6 +29,44 @@ const summarizeValueCounts = (values: unknown[]) => {
     .sort((a, b) => b.count - a.count);
 };
 
+const buildVectorSearchStage = ({
+  queryVector,
+  vectorLimit,
+  filter,
+}: {
+  queryVector: number[];
+  vectorLimit: number;
+  filter?: Record<string, unknown>;
+}) => ({
+  $vectorSearch: {
+    index: VECTOR_INDEX_NAME,
+    queryVector,
+    path: "embedding",
+    numCandidates: 100,
+    limit: vectorLimit,
+    ...(filter && Object.keys(filter).length > 0 ? { filter } : {}),
+  },
+});
+
+const projectionStage = {
+  $project: {
+    _id: 0,
+    id: 1,
+    sku: 1,
+    slug: 1,
+    title: 1,
+    description: 1,
+    gender: 1,
+    category: 1,
+    price: 1,
+    stock: 1,
+    image: 1,
+    option1_name: 1,
+    option1_value: 1,
+    score: { $meta: "vectorSearchScore" },
+  },
+};
+
 export async function searchProductsCore(query) {
     const traceId = buildTraceId();
     const startedAt = Date.now();
@@ -42,7 +83,7 @@ export async function searchProductsCore(query) {
     }
 
     const client = await clientPromise;
-    const db = client.db("store");
+    const db = client.db(DB_NAME);
     const col = db.collection("products");
 
     const embeddings = new OpenAIEmbeddings({
@@ -83,22 +124,20 @@ export async function searchProductsCore(query) {
 
     debugLog(`${SEARCH_DEBUG_PREFIX} db-filter`, {
       traceId,
+      dbName: DB_NAME,
+      vectorIndexName: VECTOR_INDEX_NAME,
       vectorLimit,
       numCandidates: 100,
       filter,
     });
 
     const pipeline: any[] = [
-      {
-        $vectorSearch: {
-          index: "products_vector_index",
-          queryVector,
-          path: "embedding",
-          numCandidates: 100,
-          limit: vectorLimit,
-          ...(Object.keys(filter).length > 0 && { filter })
-        },
-      },
+      buildVectorSearchStage({
+        queryVector,
+        vectorLimit,
+        filter,
+      }),
+      projectionStage,
     ];
 
     debugLog(`${SEARCH_DEBUG_PREFIX} pipeline`, {
@@ -106,28 +145,27 @@ export async function searchProductsCore(query) {
       pipeline,
     });
 
-    pipeline.push({
-      $project: {
-        _id: 0,
-        id: 1,
-        sku: 1,
-        slug: 1,
-        title: 1,
-        description: 1,
-        gender: 1,
-        category: 1,
-        price: 1,
-        stock: 1,
-        image: 1,
-        option1_name: 1,
-        option1_value: 1,
-        score: { $meta: "vectorSearchScore" },
-      }
-    });
+    let results = await col.aggregate(pipeline).toArray();
+    let usedUnfilteredFallback = false;
 
-    const results = await col
-      .aggregate(pipeline)
-      .toArray();
+    if (results.length === 0 && Object.keys(filter).length > 0) {
+      usedUnfilteredFallback = true;
+
+      debugLog(`${SEARCH_DEBUG_PREFIX} filtered-search-empty-fallback`, {
+        traceId,
+        filter,
+      });
+
+      results = await col
+        .aggregate([
+          buildVectorSearchStage({
+            queryVector,
+            vectorLimit,
+          }),
+          projectionStage,
+        ])
+        .toArray();
+    }
 
     if (SEARCH_DEBUG_ENABLED) {
       const colorBreakdown = summarizeValueCounts(results.map((r: any) => r.option1_value));
@@ -144,6 +182,7 @@ export async function searchProductsCore(query) {
         traceId,
         elapsedMs: Date.now() - startedAt,
         resultCount: results.length,
+        usedUnfilteredFallback,
         parsedColor: color,
         exactColorMatches,
         colorBreakdown: colorBreakdown.slice(0, 12),
