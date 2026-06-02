@@ -88,7 +88,7 @@ export function LegacyAssistantHome() {
         flex flex-col min-[1400px]:flex-row
         overflow-hidden
         bg-transparent font-sans
-        max-w-[2200px] mx-auto px-3 sm:px-6
+        max-w-[2200px] mx-auto px-3 sm:px-6 lg:pt-5
       "
     >
       <MobileNav

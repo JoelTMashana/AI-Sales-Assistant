@@ -65,6 +65,7 @@ export function useChatAssistantController() {
         body: JSON.stringify({
           message: userMessage.message,
           history: outgoingHistory,
+          storeId: brandConfig.storeId,
         }),
       });
 

@@ -4,7 +4,7 @@
   //   return;
   // }
 
-  const IFRAME_URL = "https://ai-sales-assistant-brown.vercel.app/embed";
+  const IFRAME_URL = "https://www.joinorbit.co.uk/embed";
   const IFRAME_ORIGIN = new URL(IFRAME_URL).origin;
 
   // ---- BUBBLE (launcher) ----

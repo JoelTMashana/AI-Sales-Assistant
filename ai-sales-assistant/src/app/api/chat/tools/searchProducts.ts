@@ -24,13 +24,21 @@ const summarizeValueCounts = (values: unknown[]) => {
     .sort((a, b) => b.count - a.count);
 };
 
-export const createSearchProductsTool = (lastSearchResults: unknown[]) => {
+export const createSearchProductsTool = (
+  lastSearchResults: unknown[],
+  options: { storeId?: string | null } = {}
+) => {
   return tool(
     async ({ query }) => {
       const startedAt = Date.now();
-      debugLog(`${SEARCH_TOOL_DEBUG_PREFIX} invoke`, { query });
+      debugLog(`${SEARCH_TOOL_DEBUG_PREFIX} invoke`, {
+        query,
+        storeId: options.storeId ?? null,
+      });
 
-      const data = await searchProductsCore(query);
+      const data = await searchProductsCore(query, {
+        storeId: options.storeId,
+      });
 
       lastSearchResults.splice(
         0,
@@ -71,7 +79,7 @@ export const createSearchProductsTool = (lastSearchResults: unknown[]) => {
         query: z
           .string()
           .describe(
-            "Natural-language shopping query, e.g. 'black hoodies', 'smart casual summer outfits', or 'clothes that go well with beige chinos'."
+            "Natural-language shopping query, e.g. 'black jackets', 'cream trousers', or 'tops that go with brown tailoring'."
           ),
       }),
     }

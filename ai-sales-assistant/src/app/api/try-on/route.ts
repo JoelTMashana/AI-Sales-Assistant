@@ -145,22 +145,6 @@ export async function POST(req: NextRequest) {
   let shouldMarkGuestTryOnUsed = false;
 
   try {
-    const sessionState = await findUserBySessionFromRequest(req);
-    const isAuthenticated = Boolean(sessionState);
-    const guestTryOnAlreadyUsed =
-      req.cookies.get(GUEST_TRYON_COOKIE_NAME)?.value === "1";
-
-    if (!isAuthenticated && guestTryOnAlreadyUsed) {
-      return NextResponse.json(
-        {
-          error:
-            "You used your guest try-on. Create a free account or log in to unlock 10 free try-ons each week.",
-          requiresAuth: true,
-        },
-        { status: 403 }
-      );
-    }
-
     const formData = await req.formData();
 
     const userImage = formData.get("userImage");
@@ -202,6 +186,31 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           { error: garmentUrlError },
           { status: 400 }
+        );
+      }
+    }
+
+    // Storefront/embed try-on uses a product image URL from the catalogue.
+    // Beta try-on uploads an arbitrary garment image file and keeps auth/credit gating.
+    const isStorefrontTryOn = hasGarmentUrl && !hasGarmentFile;
+
+    let sessionState = null;
+    let isAuthenticated = false;
+
+    if (!isStorefrontTryOn) {
+      sessionState = await findUserBySessionFromRequest(req);
+      isAuthenticated = Boolean(sessionState);
+      const guestTryOnAlreadyUsed =
+        req.cookies.get(GUEST_TRYON_COOKIE_NAME)?.value === "1";
+
+      if (!isAuthenticated && guestTryOnAlreadyUsed) {
+        return NextResponse.json(
+          {
+            error:
+              "You used your guest try-on. Create a free account or log in to unlock 10 free try-ons each week.",
+            requiresAuth: true,
+          },
+          { status: 403 }
         );
       }
     }
@@ -263,23 +272,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!isAuthenticated) {
-      shouldMarkGuestTryOnUsed = true;
-    } else {
-      const creditState = await consumeWeeklyTryOnCredit(sessionState.user._id);
-      if (!creditState.ok) {
-        return NextResponse.json(
-          {
-            error: "No try-on credits left this week.",
-            credits: {
-              weekKey: creditState.weekKey,
-              limit: creditState.limit,
-              used: creditState.used,
-              remaining: creditState.remaining,
+    if (!isStorefrontTryOn) {
+      if (!isAuthenticated) {
+        shouldMarkGuestTryOnUsed = true;
+      } else {
+        const creditState = await consumeWeeklyTryOnCredit(sessionState.user._id);
+        if (!creditState.ok) {
+          return NextResponse.json(
+            {
+              error: "No try-on credits left this week.",
+              credits: {
+                weekKey: creditState.weekKey,
+                limit: creditState.limit,
+                used: creditState.used,
+                remaining: creditState.remaining,
+              },
             },
-          },
-          { status: 403 }
-        );
+            { status: 403 }
+          );
+        }
       }
     }
 

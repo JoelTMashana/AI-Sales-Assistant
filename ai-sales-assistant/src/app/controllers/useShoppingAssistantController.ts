@@ -141,14 +141,17 @@ export function useShoppingAssistantController() {
     const queries =
       brandConfig.defaultSearchQueries.length > 0
         ? brandConfig.defaultSearchQueries
-        : ["hoodies", "tees", "trousers"];
+        : ["jackets", "t-shirts", "trousers"];
     const randomQuery = queries[Math.floor(Math.random() * queries.length)];
 
     try {
       const res = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: randomQuery }),
+        body: JSON.stringify({
+          query: randomQuery,
+          storeId: brandConfig.storeId,
+        }),
       });
 
       const data = await res.json();
@@ -281,6 +284,7 @@ export function useShoppingAssistantController() {
         body: JSON.stringify({
           message: userMessage.message,
           history: outgoingHistory,
+          storeId: brandConfig.storeId,
           mode,
           productContext: selectedProduct
             ? {
@@ -288,7 +292,7 @@ export function useShoppingAssistantController() {
                 title: selectedProduct.title,
                 description: selectedProduct.description,
                 price: selectedProduct.price,
-                color: selectedProduct.color,
+                color: selectedProduct.option1_value,
                 category: selectedProduct.category,
               }
             : null,

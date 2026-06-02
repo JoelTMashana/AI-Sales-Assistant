@@ -1,8 +1,9 @@
 // app/api/import/route.ts
 import { NextResponse } from "next/server";
 import { parse } from "csv-parse/sync";
-import clientPromise from "@/lib/mongodb";
 import { OpenAIEmbeddings } from "@langchain/openai";
+import { brandConfig } from "@/config/brand-config";
+import clientPromise from "@/lib/mongodb";
 
 const DB_NAME = process.env.MONGO_DB_NAME || "store";
 
@@ -22,25 +23,19 @@ const expectedHeaders = [
   "id",
 ];
 
-// ---- helpers ported from your Python script ----
-
 function cleanTitle(raw: any): string | null {
   if (raw == null) return null;
-  // collapse any whitespace (incl. newlines) into a single space
   return String(raw).replace(/\s+/g, " ").trim() || null;
 }
 
 function cleanPrice(raw: any): number | null {
   if (raw == null) return null;
-  const cleaned = String(raw).replace(/[^\d.]/g, ""); // remove currency + commas
+  const cleaned = String(raw).replace(/[^\d.]/g, "");
   if (!cleaned) return null;
 
-  let num: number;
-  if (cleaned.includes(".")) {
-    num = parseFloat(cleaned);
-  } else {
-    num = parseInt(cleaned, 10);
-  }
+  const num = cleaned.includes(".")
+    ? parseFloat(cleaned)
+    : parseInt(cleaned, 10);
 
   return Number.isNaN(num) ? null : num;
 }
@@ -61,7 +56,7 @@ export async function POST(req: Request) {
   try {
     const formData = await req.formData();
     const file = formData.get("file");
-    const mode = (formData.get("mode") as string) || "validate"; // "validate" | "import"
+    const mode = (formData.get("mode") as string) || "validate";
 
     if (!(file instanceof File)) {
       return NextResponse.json(
@@ -111,16 +106,13 @@ export async function POST(req: Request) {
       sampleRow: records[0],
     };
 
-    // If we're only validating or headers are wrong, stop here
     if (mode === "validate" || !ok) {
       return NextResponse.json(basePayload);
     }
 
-    // ---------- IMPORT BRANCH (with cleaning + embeddings) ----------
+    const requestedStoreId = String(formData.get("storeId") || "").trim();
+    const storeId = requestedStoreId || brandConfig.storeId;
 
-    const storeId = "demo-store"; // TODO: later derive from auth/session
-
-    // 1) Clean fields like the Python script
     const cleanedRecords = records.map((r: any) => {
       const title = cleanTitle(r.title);
       const price = cleanPrice(r.price);
@@ -136,7 +128,6 @@ export async function POST(req: Request) {
       };
     });
 
-    // 2) Build embedding text per product (same structure as Python)
     const texts = cleanedRecords.map((product) => {
       const parts = [
         `Title: ${product.title ?? ""}`,
@@ -144,24 +135,23 @@ export async function POST(req: Request) {
         `Category: ${product.category ?? ""}`,
         `Color: ${product.option1_value ?? ""}`,
         `Gender: ${product.gender ?? ""}`,
-        `Price: £${product.price ?? ""}`,
+        `Price: GBP ${product.price ?? ""}`,
         `Stock: ${product.stock ?? ""}`,
       ];
+
       return parts
         .filter((p) => p && p.trim() !== "|")
         .join(" | ")
         .trim();
     });
 
-    // 3) Get embeddings from OpenAI
     const embeddings = new OpenAIEmbeddings({
       apiKey: process.env.OPENAI_API_KEY!,
-      model: "text-embedding-3-small", // same as your Python script
+      model: "text-embedding-3-small",
     });
 
     const vectors = await embeddings.embedDocuments(texts);
 
-    // 4) Build Mongo docs with embedding + storeId
     const docs = cleanedRecords.map((product, i) => ({
       storeId,
       slug: product.slug,
@@ -169,10 +159,10 @@ export async function POST(req: Request) {
       description: product.description,
       gender: product.gender,
       category: product.category,
-      price: product.price, // number | null
+      price: product.price,
       option1_name: product.option1_name,
       option1_value: product.option1_value,
-      stock: product.stock, // number | null
+      stock: product.stock,
       image: product.image,
       url: product.url,
       sku: product.sku,
@@ -187,7 +177,6 @@ export async function POST(req: Request) {
     const db = client.db(DB_NAME);
     const col = db.collection("products");
 
-    // Delete previous catalogue for this store only
     await col.deleteMany({ storeId });
 
     const insertResult = await col.insertMany(docs);
@@ -196,6 +185,7 @@ export async function POST(req: Request) {
       ...basePayload,
       imported: true,
       insertedCount: insertResult.insertedCount,
+      storeId,
     });
   } catch (err) {
     console.error("Unexpected error in /api/import:", err);

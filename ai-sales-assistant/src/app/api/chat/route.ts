@@ -7,10 +7,10 @@ import {
 } from "@langchain/core/prompts";
 import {
   basePrompt,
-  episodesCuratorPrompt,
-  episodesCuratorStyleLock,
-  episodesClothingGuard,
-  episodesCuratorFewShotExamples,
+  clothingGuard,
+  curatorFewShotExamples,
+  curatorPrompt,
+  curatorStyleLock,
 } from "./prompts/prompts";
 import { createSearchProductsTool } from "./tools/searchProducts";
 
@@ -51,7 +51,7 @@ const curatorExamplePrompt = ChatPromptTemplate.fromMessages([
 ]);
 
 const curatorFewShotPrompt = new FewShotChatMessagePromptTemplate({
-  examples: episodesCuratorFewShotExamples,
+  examples: curatorFewShotExamples,
   examplePrompt: curatorExamplePrompt,
   inputVariables: [],
 });
@@ -61,15 +61,17 @@ const CHAT_MODEL = process.env.OPENAI_CHAT_MODEL || "gpt-4o";
 export async function POST(req: Request) {
   const traceId = buildTraceId();
   const startedAt = Date.now();
-  const { message, history = [], productContext } = (await req.json()) as {
+  const { message, history = [], productContext, storeId } = (await req.json()) as {
     message: string;
     history?: ChatHistoryItem[];
     productContext?: unknown;
+    storeId?: string;
   };
 
   debugLog(`${CHAT_ROUTE_DEBUG_PREFIX} request`, {
     traceId,
     message,
+    storeId,
     messageLength: typeof message === "string" ? message.length : null,
     historyCount: history.length,
     hasProductContext: Boolean(productContext),
@@ -77,14 +79,16 @@ export async function POST(req: Request) {
 
   const llm = new ChatOpenAI({ modelName: CHAT_MODEL, temperature: 0.2 });
   const lastSearchResults: unknown[] = [];
-  const searchProducts = createSearchProductsTool(lastSearchResults);
+  const searchProducts = createSearchProductsTool(lastSearchResults, {
+    storeId,
+  });
   const toolsByName = { searchProducts };
 
   const systemPromptBlocks = [
     basePrompt,
-    episodesCuratorPrompt,
-    episodesCuratorStyleLock,
-    episodesClothingGuard,
+    curatorPrompt,
+    curatorStyleLock,
+    clothingGuard,
   ];
 
   if (productContext) {

@@ -64,9 +64,13 @@ async function loadImageElement(file: File) {
       nextImage.src = objectUrl;
     });
 
-    return image;
-  } finally {
+    return {
+      image,
+      revoke: () => URL.revokeObjectURL(objectUrl),
+    };
+  } catch (error) {
     URL.revokeObjectURL(objectUrl);
+    throw error;
   }
 }
 
@@ -112,9 +116,12 @@ export async function validateSelfieFile(
   }
 
   let image: HTMLImageElement;
+  let revokeImageUrl: (() => void) | null = null;
 
   try {
-    image = await loadImageElement(file);
+    const loaded = await loadImageElement(file);
+    image = loaded.image;
+    revokeImageUrl = loaded.revoke;
   } catch {
     return buildValidationResult("invalid_image", {
       faceCount: 0,
@@ -129,7 +136,8 @@ export async function validateSelfieFile(
   try {
     detector = await getFaceDetector();
   } catch (error) {
-    console.error("Failed to initialize MediaPipe FaceDetector:", error);
+    console.warn("Failed to initialize MediaPipe FaceDetector:", error);
+    revokeImageUrl?.();
     return buildValidationResult("validation_unavailable", {
       faceCount: 0,
       detectionScore: null,
@@ -199,12 +207,14 @@ export async function validateSelfieFile(
       faceHeightRatio,
     });
   } catch (error) {
-    console.error("MediaPipe face detection failed:", error);
+    console.warn("MediaPipe face detection failed:", error);
     return buildValidationResult("validation_unavailable", {
       faceCount: 0,
       detectionScore: null,
       faceWidthRatio: null,
       faceHeightRatio: null,
     });
+  } finally {
+    revokeImageUrl?.();
   }
 }

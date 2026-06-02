@@ -32,15 +32,16 @@ export async function POST(req) {
   const startedAt = Date.now();
 
   try {
-    const { query } = await req.json();
+    const { query, storeId } = await req.json();
     debugLog(`${SEARCH_ROUTE_DEBUG_PREFIX} request`, {
       traceId,
       query,
+      storeId,
       queryType: typeof query,
       queryLength: typeof query === "string" ? query.length : null,
     });
 
-    const data = await searchProductsCore(query);
+    const data = await searchProductsCore(query, { storeId });
     if (SEARCH_DEBUG_ENABLED) {
       const results = Array.isArray(data?.results) ? data.results : [];
       debugLog(`${SEARCH_ROUTE_DEBUG_PREFIX} response`, {
